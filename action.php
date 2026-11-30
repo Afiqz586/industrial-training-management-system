@@ -135,9 +135,10 @@ if (isset($_POST['add_user'])) {
     }
 
     $photoPath = savePhotoUpload($_FILES['photo'] ?? null, 'user_photos');
+    $passwordHash = password_hash($password, PASSWORD_DEFAULT);
     $stmt = mysqli_prepare($dbconn,
         "INSERT INTO users (username, worker_id, password, role, department, photo) VALUES (?, ?, ?, ?, ?, ?)");
-    mysqli_stmt_bind_param($stmt, "sissss", $username, $worker_id, $password, $role, $department, $photoPath);
+    mysqli_stmt_bind_param($stmt, "sissss", $username, $worker_id, $passwordHash, $role, $department, $photoPath);
 
     if (mysqli_stmt_execute($stmt)) {
         $recipientRole = getOppositeAccountRole($_SESSION['role'] ?? '');
@@ -205,9 +206,10 @@ if (isset($_POST['update_user'])) {
             "UPDATE users SET username = ?, role = ?, department = ?, status = ?, photo = ? WHERE worker_id = ?");
         mysqli_stmt_bind_param($stmt, "sssssi", $username, $role, $department, $status, $photoPath, $worker_id);
     } else {
+        $passwordHash = password_hash($password, PASSWORD_DEFAULT);
         $stmt = mysqli_prepare($dbconn,
             "UPDATE users SET username = ?, password = ?, role = ?, department = ?, status = ?, photo = ? WHERE worker_id = ?");
-        mysqli_stmt_bind_param($stmt, "ssssssi", $username, $password, $role, $department, $status, $photoPath, $worker_id);
+        mysqli_stmt_bind_param($stmt, "ssssssi", $username, $passwordHash, $role, $department, $status, $photoPath, $worker_id);
     }
 
     if (mysqli_stmt_execute($stmt)) {

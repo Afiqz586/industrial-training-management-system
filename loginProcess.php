@@ -17,12 +17,8 @@ if (!isset($_POST['Submit'])) {
     exit;
 }
 
-$username = isset($_POST['username']) && is_string($_POST['username'])
-    ? trim($_POST['username'])
-    : '';
-$password = isset($_POST['password']) && is_string($_POST['password'])
-    ? $_POST['password']
-    : '';
+$username = trim((string) filter_input(INPUT_POST, 'username'));
+$password = (string) filter_input(INPUT_POST, 'password');
 
 $stmt = mysqli_prepare(
     $dbconn,
@@ -36,10 +32,23 @@ mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 $user = mysqli_fetch_assoc($result);
 
-if (!$user || $user['password'] !== $password) {
+$isPlain = $user && empty(password_get_info($user['password'])['algo']);
+$valid = $user && ($isPlain
+    ? hash_equals($user['password'], $password)
+    : password_verify($password, $user['password']));
+
+if (!$valid) {
     $_SESSION['login_error'] = $L['invalid username or password'];
     header("Location: login.php");
     exit;
+}
+
+// old plain-text password: hash it now
+if ($isPlain) {
+    $hash = password_hash($password, PASSWORD_DEFAULT);
+    $update = mysqli_prepare($dbconn, "UPDATE users SET password = ? WHERE user_id = ?");
+    mysqli_stmt_bind_param($update, "si", $hash, $user['user_id']);
+    mysqli_stmt_execute($update);
 }
 
 if ($user['status'] !== 'Active') {
