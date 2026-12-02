@@ -26,7 +26,6 @@ mysqli_stmt_bind_param($stmt, "sssii", $like, $status, $status, $limit, $offset)
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 
-
 $filterUrl = function ($selectedStatus) use ($search) {
     return '?' . http_build_query([
         'search' => $search,

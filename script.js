@@ -31,7 +31,7 @@ if (profile && profileButton) {
     const setProfileExpanded = expanded => {
         profileButton.setAttribute("aria-expanded", String(expanded));
     };
-
+    
     profile.addEventListener("pointerenter", () => setProfileExpanded(true));
     profile.addEventListener("pointerleave", () => {
         setProfileExpanded(profile.contains(document.activeElement));

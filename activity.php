@@ -11,11 +11,9 @@ if (!in_array($role, ['', 'Chief Clerk', 'Super Admin'], true)) {
 $like = "%$search%";
 
 
-
 $from  = "FROM activity_logs a JOIN users u ON u.user_id = a.user_id";
 $where = "WHERE CONCAT_WS(' ', u.user_id, u.worker_id, u.username, u.role, a.log_id, a.activity, a.description) LIKE ?
           AND (? = '' OR u.role = ?)";
-
 
 $stmt = mysqli_prepare($dbconn, "SELECT COUNT(*) $from $where");
 mysqli_stmt_bind_param($stmt, "sss", $like, $role, $role);
@@ -37,6 +35,7 @@ $filterUrl = function ($selectedRole) use ($search) {
         'role' => $selectedRole,
     ]);
 };
+
 $pageUrl = function ($selectedPage) use ($search, $role) {
     return '?' . http_build_query([
         'page' => $selectedPage,
@@ -45,7 +44,6 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
     ]);
 };
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">

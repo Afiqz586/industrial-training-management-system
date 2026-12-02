@@ -1,5 +1,6 @@
 <?php
 include("dbconn.php");
+date_default_timezone_set('Asia/Kuala_Lumpur');
 $limit  = 5;
 $page   = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
 $search = trim($_GET['search'] ?? '');
@@ -9,7 +10,6 @@ if (!in_array($type, ['', 'MC', 'Leave'], true)) {
 }
 $like   = "%$search%";
 
-// leave_mc only stores student_id, so join students to get number/name/department
 $from  = "FROM leave_mc l JOIN students s ON s.student_id = l.student_id";
 $where = "WHERE CONCAT_WS(' ', l.leave_mc_id, s.student_no, s.name, s.department, l.type, l.start_date, l.end_date, l.remarks) LIKE ?
           AND (? = '' OR l.type = ?)";
