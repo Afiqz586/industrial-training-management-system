@@ -537,6 +537,19 @@ a.dropdown-item:hover {
     display: block;
 }
 
+.dropdown-label {
+    display: block;
+    padding: 6px 12px 2px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #7c7575;
+    text-transform: uppercase;
+}
+.dropdown-item.active {
+    font-weight: 700;
+    background: #f0f0f0;
+}
+
 .btnadd {
     display: inline-block;
     padding: 8px 16px;

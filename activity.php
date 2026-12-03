@@ -3,20 +3,28 @@ include("dbconn.php");
 $limit  = 10;
 $page   = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
 $search = trim($_GET['search'] ?? '');
-$role = $_GET['role'] ?? '';
+$role     = $_GET['role'] ?? '';
+$activity = $_GET['activity'] ?? '';
+
 if (!in_array($role, ['', 'Chief Clerk', 'Super Admin'], true)) {
     $role = '';
+}
+if (!in_array($activity, ['', 'Add', 'Update', 'Delete', 'Create'], true)) {
+    $activity = '';
 }
 
 $like = "%$search%";
 
-
 $from  = "FROM activity_logs a JOIN users u ON u.user_id = a.user_id";
-$where = "WHERE CONCAT_WS(' ', u.user_id, u.worker_id, u.username, u.role, a.log_id, a.activity, a.description) LIKE ?
-          AND (? = '' OR u.role = ?)";
+$where = "WHERE CONCAT_WS(' ', a.log_id, u.worker_id, u.username, u.role, a.activity, a.description, a.created_at) LIKE ?
+          AND (? = '' OR u.role = ?)
+          AND (? = '' OR a.activity LIKE CONCAT(?, '%'))";
+// If activity column stores e.g. "Add Student", use this line instead:
+// AND (? = '' OR a.activity LIKE CONCAT(?, '%'))
 
+// COUNT
 $stmt = mysqli_prepare($dbconn, "SELECT COUNT(*) $from $where");
-mysqli_stmt_bind_param($stmt, "sss", $like, $role, $role);
+mysqli_stmt_bind_param($stmt, "sssss", $like, $role, $role, $activity, $activity);
 mysqli_stmt_execute($stmt);
 $total_rows = mysqli_fetch_row(mysqli_stmt_get_result($stmt))[0];
 
@@ -24,24 +32,20 @@ $total_pages = max(1, ceil($total_rows / $limit));
 if ($page > $total_pages) $page = $total_pages;
 $offset = ($page - 1) * $limit;
 
-$stmt = mysqli_prepare($dbconn, "SELECT a.*, u.username, u.role $from $where ORDER BY a.log_id DESC LIMIT ? OFFSET ?");
-mysqli_stmt_bind_param($stmt, "sssii", $like, $role, $role, $limit, $offset);
+// SELECT
+$stmt = mysqli_prepare($dbconn, "SELECT a.*, u.worker_id, u.username, u.role $from $where ORDER BY a.log_id DESC LIMIT ? OFFSET ?");
+mysqli_stmt_bind_param($stmt, "sssssii", $like, $role, $role, $activity, $activity, $limit, $offset);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 
-$filterUrl = function ($selectedRole) use ($search) {
-    return '?' . http_build_query([
-        'search' => $search,
-        'role' => $selectedRole,
-    ]);
-};
-
-$pageUrl = function ($selectedPage) use ($search, $role) {
-    return '?' . http_build_query([
-        'page' => $selectedPage,
-        'search' => $search,
-        'role' => $role,
-    ]);
+// One URL helper that keeps search + role + activity together
+$url = function (array $changes) use ($search, $role, $activity) {
+    return '?' . http_build_query(array_merge([
+        'search'   => $search,
+        'role'     => $role,
+        'activity' => $activity,
+        'page'     => 1,
+    ], $changes));
 };
 ?>
 
@@ -62,6 +66,20 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
         <?php include 'includes/header.php';?>
         <?php include 'includes/adminsidebar.php';?>
 
+    <?php    
+    $activityOptions = [
+    ''       => $L['all activities'],
+    'Add'    => $L['add'],
+    'Update' => $L['update'],
+    'Delete' => $L['delete'],
+    'Create' => $L['create'],
+    ];
+    $roleOptions = [
+    ''            => $L['all roles'] ?? 'All Roles',
+    'Chief Clerk' => 'Chief Clerk',
+    'Super Admin' => 'Super Admin',
+    ];
+    ?>
         <main class="main-content">
             <div class="page-heading">
                 <h1><?= htmlspecialchars($L['activity logs']) ?></h1>
@@ -69,19 +87,30 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
             <div class="toolbar">
                 <div class="filter">
                     <button class="filter-button" type="button" aria-label="Filter" aria-expanded="false" aria-controls="filterDropdown">
-                    <i class="fa-solid fa-sliders" style="color: rgb(124, 117, 117);"></i>    
+                        <i class="fa-solid fa-sliders" style="color: rgb(124, 117, 117);"></i>
                     </button>
                     <div id="filterDropdown" class="dropdown-content filter-dropdown">
-                    <a class="dropdown-item" href="<?php echo htmlspecialchars($filterUrl(''));?>"><?= htmlspecialchars($L['all role']) ?></a>
-                    <a class="dropdown-item" href="<?php echo htmlspecialchars($filterUrl('Chief Clerk'));?>"><?= htmlspecialchars($L['chief clerk']) ?></a>
-                    <a class="dropdown-item" href="<?php echo htmlspecialchars($filterUrl('Super Admin'));?>"><?= htmlspecialchars($L['super admin']) ?></a>
+
+                        <span class="dropdown-label"><?= htmlspecialchars($L['activity']) ?></span>
+                        <?php foreach ($activityOptions as $val => $label) { ?>
+                            <a class="dropdown-item <?= $activity === $val ? 'active' : '' ?>"
+                               href="<?= htmlspecialchars($url(['activity' => $val])) ?>"><?= htmlspecialchars($label) ?></a>
+                        <?php } ?>
+
+                        <span class="dropdown-label"><?= htmlspecialchars($L['role']) ?></span>
+                        <?php foreach ($roleOptions as $val => $label) { ?>
+                            <a class="dropdown-item <?= $role === $val ? 'active' : '' ?>"
+                               href="<?= htmlspecialchars($url(['role' => $val])) ?>"><?= htmlspecialchars($label) ?></a>
+                        <?php } ?>
+
                     </div>
                 </div>
                 <form method="get" class="search-bar">
-                    <input type="hidden" name="role" value="<?php echo htmlspecialchars($role); ?>">
+                    <input type="hidden" name="role" value="<?= htmlspecialchars($role) ?>">
+                    <input type="hidden" name="activity" value="<?= htmlspecialchars($activity) ?>">
                     <i class="fa-solid fa-magnifying-glass"></i>
                     <input type="text" name="search" placeholder="<?= htmlspecialchars($L['search']) ?>"
-                        value="<?php echo htmlspecialchars($search); ?>">
+                        value="<?= htmlspecialchars($search) ?>">
                     <button type="submit" class="btnsearch"><?= htmlspecialchars($L['search']) ?></button>
                 </form>
             </div>
@@ -92,23 +121,21 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                             <th class="table_th"><?= htmlspecialchars($L['worker ID']) ?></th>
                             <th class="table_th"><?= htmlspecialchars($L['username']) ?></th>
                             <th class="table_th"><?= htmlspecialchars($L['role']) ?></th>
-                            <th class="table_th"><?= htmlspecialchars($L['activity ID']) ?></th>
                             <th class="table_th"><?= htmlspecialchars($L['activity']) ?></th>
-                            <th class="table_th"><?= htmlspecialchars($L['description']) ?></th>
+                            <th class="table_th"><?= htmlspecialchars($L['date']) ?></th>
                         </tr>
                     </thead>
                     <tbody>
-                        <?php if($result->num_rows === 0){?>
-                        <tr><td colspan ="7"><?= htmlspecialchars($L['no record found']) ?></td></tr>
+                        <?php if ($result->num_rows === 0) { ?>
+                        <tr><td colspan="5"><?= htmlspecialchars($L['no record found']) ?></td></tr>
                         <?php } ?>
-                        <?php while($info = $result ->fetch_assoc()) {?>
+                        <?php while ($info = $result->fetch_assoc()) { ?>
                         <tr>
-                        <td class="table_td"><?php echo htmlspecialchars($info['worker_id']);?></td>    
-                        <td class="table_td"><?php echo htmlspecialchars($info['username']);?></td>
-                        <td class="table_td"><?php echo htmlspecialchars($info['role']);?></td>
-                        <td class="table_td"><?php echo htmlspecialchars($info['activity_id']);?></td>
-                        <td class="table_td"><?php echo htmlspecialchars($info['activity']);?></td>
-                        <td class="table_td"><?php echo htmlspecialchars($info['description']);?></td>
+                            <td class="table_td"><?= htmlspecialchars($info['worker_id']) ?></td>
+                            <td class="table_td"><?= htmlspecialchars($info['username']) ?></td>
+                            <td class="table_td"><?= htmlspecialchars($info['role']) ?></td>
+                            <td class="table_td"><?= htmlspecialchars($info['description']) ?></td>
+                            <td class="table_td"><?= htmlspecialchars($info['created_at']) ?></td>
                         </tr>
                         <?php } ?>
                     </tbody>
@@ -117,13 +144,13 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                 <div class="pagination">
                     <ul>
                     <?php if ($page > 1) { ?>
-                        <li><a href="<?php echo htmlspecialchars($pageUrl($page - 1)); ?>">&laquo; <?= htmlspecialchars($L['previous']) ?></a></li>
+                        <li><a href="<?= htmlspecialchars($url(['page' => $page - 1])) ?>">&laquo; <?= htmlspecialchars($L['previous']) ?></a></li>
                     <?php } ?>
                     <?php for ($i = 1; $i <= $total_pages; $i++) { ?>
-                        <li class="<?php echo $i == $page ? 'active' : ''; ?>"><a href="<?php echo htmlspecialchars($pageUrl($i)); ?>"><?php echo $i; ?></a></li>
+                        <li class="<?= $i == $page ? 'active' : '' ?>"><a href="<?= htmlspecialchars($url(['page' => $i])) ?>"><?= $i ?></a></li>
                     <?php } ?>
                     <?php if ($page < $total_pages) { ?>
-                        <li><a href="<?php echo htmlspecialchars($pageUrl($page + 1)); ?>"><?= htmlspecialchars($L['next']) ?> &raquo;</a></li>
+                        <li><a href="<?= htmlspecialchars($url(['page' => $page + 1])) ?>"><?= htmlspecialchars($L['next']) ?> &raquo;</a></li>
                     <?php } ?>
                     </ul>
                 </div>

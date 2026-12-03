@@ -22,7 +22,17 @@ $allowedDepartments = [];
 foreach ($departmentKeys as $departmentKey) {
     $allowedDepartments[] = $lang['en'][$departmentKey];
 }
+function logActivity($dbconn, $user_id, $activity, $description) {
+    $stmt = mysqli_prepare($dbconn,
+        "INSERT INTO activity_logs (user_id, activity, description) VALUES (?, ?, ?)");
+    mysqli_stmt_bind_param($stmt, "iss", $user_id, $activity, $description);
+    mysqli_stmt_execute($stmt);
+}
 
+logActivity($dbconn, $_SESSION['user_id'], 'Add Student', 'Added a new student');
+logActivity($dbconn, $_SESSION['user_id'], 'Delete Student', 'Deleted a student');
+logActivity($dbconn, $_SESSION['user_id'], 'Add Leave', 'Added a new leave record');
+logActivity($dbconn, $_SESSION['user_id'], 'Delete User', 'Deleted a user account');
 function savePhotoUpload(?array $upload, string $folder): ?string
 {
     if (!in_array($folder, ['student_photos', 'user_photos'], true)) {
@@ -164,6 +174,8 @@ if (isset($_POST['add_user'])) {
                 );
             }
         }
+        $username = htmlspecialchars($username, ENT_QUOTES, 'UTF-8');
+        logActivity($dbconn, $_SESSION['user_id'] ?? null, "User Created", "A new user account <strong>{$username}</strong> was created.");
         header("Location: user.php");
         exit;
     } else {
