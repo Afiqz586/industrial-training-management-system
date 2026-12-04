@@ -29,10 +29,6 @@ function logActivity($dbconn, $user_id, $activity, $description) {
     mysqli_stmt_execute($stmt);
 }
 
-logActivity($dbconn, $_SESSION['user_id'], 'Add Student', 'Added a new student');
-logActivity($dbconn, $_SESSION['user_id'], 'Delete Student', 'Deleted a student');
-logActivity($dbconn, $_SESSION['user_id'], 'Add Leave', 'Added a new leave record');
-logActivity($dbconn, $_SESSION['user_id'], 'Delete User', 'Deleted a user account');
 function savePhotoUpload(?array $upload, string $folder): ?string
 {
     if (!in_array($folder, ['student_photos', 'user_photos'], true)) {
@@ -184,16 +180,18 @@ if (isset($_POST['add_user'])) {
     }
 }
 
-// ===== Update User =====
+// ===== Edit User =====
 if (isset($_POST['update_user'])) {
     $username  = trim($_POST['username'] ?? '');
     $worker_id = filter_var($_POST['worker_id'] ?? '', FILTER_VALIDATE_INT);
+    $original_worker_id = filter_var($_POST['original_worker_id'] ?? '', FILTER_VALIDATE_INT);
     $password  = $_POST['password'] ?? '';
     $department = trim($_POST['department'] ?? '');
     $role      = $_POST['role'] ?? '';
     $status    = $_POST['status'] ?? '';
 
     if ($username === '' || $worker_id === false || $worker_id < 1 ||
+        $original_worker_id === false || $original_worker_id < 1 ||
         !in_array($department, $allowedDepartments, true) ||
         !in_array($role, ['Chief Clerk', 'Super Admin'], true) ||
         !in_array($status, ['Active', 'Inactive'], true)) {
@@ -202,7 +200,7 @@ if (isset($_POST['update_user'])) {
     }
 
     $currentStmt = mysqli_prepare($dbconn, "SELECT user_id, photo FROM users WHERE worker_id = ?");
-    mysqli_stmt_bind_param($currentStmt, "i", $worker_id);
+    mysqli_stmt_bind_param($currentStmt, "i", $original_worker_id);
     mysqli_stmt_execute($currentStmt);
     $currentUser = mysqli_fetch_assoc(mysqli_stmt_get_result($currentStmt));
     if (!$currentUser) {
@@ -210,18 +208,28 @@ if (isset($_POST['update_user'])) {
         exit("User not found.");
     }
 
+    $duplicateStmt = mysqli_prepare($dbconn,
+        "SELECT user_id FROM users WHERE worker_id = ? AND user_id <> ?");
+    $currentUserId = (int) $currentUser['user_id'];
+    mysqli_stmt_bind_param($duplicateStmt, "ii", $worker_id, $currentUserId);
+    mysqli_stmt_execute($duplicateStmt);
+    if (mysqli_fetch_assoc(mysqli_stmt_get_result($duplicateStmt))) {
+        http_response_code(409);
+        exit("That Worker ID is already in use.");
+    }
+
     $newPhotoPath = savePhotoUpload($_FILES['photo'] ?? null, 'user_photos');
     $photoPath = $newPhotoPath ?? $currentUser['photo'];
 
     if ($password === '') {
         $stmt = mysqli_prepare($dbconn,
-            "UPDATE users SET username = ?, role = ?, department = ?, status = ?, photo = ? WHERE worker_id = ?");
-        mysqli_stmt_bind_param($stmt, "sssssi", $username, $role, $department, $status, $photoPath, $worker_id);
+            "UPDATE users SET username = ?, worker_id = ?, role = ?, department = ?, status = ?, photo = ? WHERE worker_id = ?");
+        mysqli_stmt_bind_param($stmt, "sissssi", $username, $worker_id, $role, $department, $status, $photoPath, $original_worker_id);
     } else {
         $passwordHash = password_hash($password, PASSWORD_DEFAULT);
         $stmt = mysqli_prepare($dbconn,
-            "UPDATE users SET username = ?, password = ?, role = ?, department = ?, status = ?, photo = ? WHERE worker_id = ?");
-        mysqli_stmt_bind_param($stmt, "ssssssi", $username, $passwordHash, $role, $department, $status, $photoPath, $worker_id);
+            "UPDATE users SET username = ?, password = ?, worker_id = ?, role = ?, department = ?, status = ?, photo = ? WHERE worker_id = ?");
+        mysqli_stmt_bind_param($stmt, "ssissssi", $username, $passwordHash, $worker_id, $role, $department, $status, $photoPath, $original_worker_id);
     }
 
     if (mysqli_stmt_execute($stmt)) {
@@ -335,6 +343,10 @@ if (isset($_POST['add_leave'])) {
         $student_id, $type, $_POST['start_date'], $_POST['end_date'], $_POST['remarks']);
 
     if (mysqli_stmt_execute($stmt)) {
+        $studentName = trim($_POST['name'] ?? '');
+        logActivity($dbconn, $_SESSION['user_id'], 'Add Leave', 'Added a new leave/MC record [' . htmlspecialchars($studentName, ENT_QUOTES, 'UTF-8') . ']');
+
+        $_SESSION['toast_flash'] = 'leave_added';
         sendCrossNotification($dbconn, $_SESSION['role'], $_SESSION['username'], "added a leave/MC record");
         header("Location: leave.php");
         exit;
@@ -343,6 +355,7 @@ if (isset($_POST['add_leave'])) {
     }
 }
 
+// ===== Delete Leave/MC =====
 if (isset($_GET['delete_leave'])) {
     $leave_mc_id = filter_var($_GET['delete_leave'], FILTER_VALIDATE_INT);
     if ($leave_mc_id === false || $leave_mc_id < 1) {
@@ -354,6 +367,10 @@ if (isset($_GET['delete_leave'])) {
     mysqli_stmt_bind_param($stmt, "i", $leave_mc_id);
 
     if (mysqli_stmt_execute($stmt)) {
+        $studentName = trim($_POST['name'] ?? '');
+        logActivity($dbconn, $_SESSION['user_id'], 'Delete Leave', 'Deleted a leave/MC record [' . htmlspecialchars($studentName, ENT_QUOTES, 'UTF-8') . ']');
+
+
         if (mysqli_stmt_affected_rows($stmt) > 0) {
             $_SESSION['toast_flash'] = 'record_deleted';
             sendCrossNotification($dbconn, $_SESSION['role'], $_SESSION['username'], "deleted a leave/MC record");
@@ -365,6 +382,7 @@ if (isset($_GET['delete_leave'])) {
     }
 }
 
+// ===== Add Student =====
 if (isset($_POST['add'])) {
     $photoPath = savePhotoUpload($_FILES['photo'] ?? null, 'student_photos');
     $stmt = mysqli_prepare($dbconn,
@@ -377,6 +395,9 @@ if (isset($_POST['add'])) {
         $_POST['start_date'], $_POST['end_date'], $_POST['status'], $photoPath);
 
     if (mysqli_stmt_execute($stmt)) {
+        $studentName = trim($_POST['name'] ?? '');
+        logActivity($dbconn, $_SESSION['user_id'], 'Add Student', "Added a new student [$studentName]");
+
         $_SESSION['toast_flash'] = 'student_added';
         sendCrossNotification($dbconn, $_SESSION['role'], $_SESSION['username'], "added a new student");
         header("Location: students.php");
@@ -387,6 +408,7 @@ if (isset($_POST['add'])) {
     }
 }
 
+// ===== Edit Student =====
 if (isset($_POST['update'])) {
     $studentId = filter_var($_POST['student_id'] ?? '', FILTER_VALIDATE_INT);
     if ($studentId === false || $studentId < 1) {
@@ -430,6 +452,7 @@ if (isset($_POST['update'])) {
     }
 }
 
+// ===== Delete Student =====
 if (isset($_GET['delete'])) {
     $student_id = filter_var($_GET['delete'], FILTER_VALIDATE_INT);
     if ($student_id === false || $student_id < 1) {
@@ -442,6 +465,9 @@ if (isset($_GET['delete'])) {
 
     if (mysqli_stmt_execute($stmt)) {
         if (mysqli_stmt_affected_rows($stmt) > 0) {
+            $studentName = trim($_POST['name'] ?? '');
+            logActivity($dbconn, $_SESSION['user_id'], 'Delete Student', 'Deleted a student [' . htmlspecialchars($studentName, ENT_QUOTES, 'UTF-8') . ']');
+            
             $_SESSION['toast_flash'] = 'record_deleted';
             sendCrossNotification($dbconn, $_SESSION['role'], $_SESSION['username'], "deleted a student record");
         }

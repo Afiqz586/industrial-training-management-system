@@ -26,6 +26,12 @@ mysqli_stmt_bind_param($stmt, "sssii", $like, $status, $status, $limit, $offset)
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 
+$departmentKeys = [];
+$departmentResult = mysqli_query($dbconn, "SELECT DISTINCT department FROM students WHERE department IS NOT NULL AND department <> '' ORDER BY department");
+while ($departmentRow = mysqli_fetch_assoc($departmentResult)) {
+    $departmentKeys[] = $departmentRow['department'];
+}
+
 $filterUrl = function ($selectedStatus) use ($search) {
     return '?' . http_build_query([
         'search' => $search,
@@ -182,7 +188,12 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                                 <option value="Ongoing"><?= htmlspecialchars($L['ongoing']) ?></option>
                                 <option value="Completed"><?= htmlspecialchars($L['completed']) ?></option>
                             </select>
-                            <input type="text" name="department" placeholder="<?= htmlspecialchars($L['department']) ?>" required>
+                            <select name="department" required>
+                                <option value="" disabled selected><?= htmlspecialchars($L['department']) ?></option>
+                                <?php foreach ($departmentKeys as $departmentKey) { ?>
+                                    <option value="<?= htmlspecialchars($departmentKey, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($L[$departmentKey] ?? $departmentKey, ENT_QUOTES, 'UTF-8') ?></option>
+                                <?php } ?>
+                            </select>
                             <div class="file-upload">
                                 <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-label="Choose a student photo" onchange="previewImage(event)">
                                 <span class="file-upload-content">
@@ -300,7 +311,12 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                         <option value="Ongoing"><?= htmlspecialchars($L['ongoing']) ?></option>
                         <option value="Completed"><?= htmlspecialchars($L['completed']) ?></option>
                     </select>
-                <input type="text" name="department" placeholder="<?= htmlspecialchars($L['department']) ?>" data-field="department" required>
+                    <select name="department" required>
+                        <option value="" disabled selected><?= htmlspecialchars($L['department']) ?></option>
+                        <?php foreach ($departmentKeys as $departmentKey) { ?>
+                        <option value="<?= htmlspecialchars($departmentKey, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($L[$departmentKey] ?? $departmentKey, ENT_QUOTES, 'UTF-8') ?></option>
+                        <?php } ?>
+                    </select>
                 <div class="file-upload">
                     <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-label="Choose a new student photo" onchange="previewImage(event)">
                     <span class="file-upload-content">

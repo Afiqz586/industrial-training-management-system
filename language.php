@@ -60,6 +60,7 @@ $lang = [
         'absent' => 'Absent',
         'view all' => 'View All',
         'save all' => 'Save All',
+        'save' => 'Save',
         'next' => 'Next',
         'log in' => 'Login',
         'logout' => 'Logout',
@@ -179,6 +180,7 @@ $lang = [
         'absent' => 'Tidak Hadir',
         'view all' => 'Lihat Semua',
         'save all' => 'Simpan Semua',
+        'save' => 'Simpan',
         'next' => 'Seterusnya',
         'log in' => 'Log Masuk',
         'logout' => 'Log Keluar',
@@ -262,5 +264,4 @@ $departmentKeys = [
     'secretarial department',
     'department of project management and facilities',
     'integral unit',
-
 ];

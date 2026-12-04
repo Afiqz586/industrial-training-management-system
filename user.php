@@ -22,7 +22,7 @@ $total_pages = max(1, ceil($total_rows / $limit));
 if ($page > $total_pages) $page = $total_pages;
 $offset = ($page - 1) * $limit;
 
-$stmt = mysqli_prepare($dbconn, "SELECT worker_id, username, role, department, status, photo FROM users $where LIMIT ? OFFSET ?");
+$stmt = mysqli_prepare($dbconn, "SELECT user_id, worker_id, username, role, department, status, photo FROM users $where LIMIT ? OFFSET ?");
 mysqli_stmt_bind_param($stmt, "sssii", $like, $role, $role, $limit, $offset);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
@@ -129,6 +129,7 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                                     data-status_display="<?php echo htmlspecialchars($info['status'] === 'Active' ? $L['active'] : $L['inactive']); ?>"
                                     data-photo="<?php echo htmlspecialchars($info['photo'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"><i class="fa-solid fa-eye" style="color: rgb(147, 156, 151);"></i></a>
                                 <a href="#" class="icon-edit open-modal" data-modal-target="userEditModal" aria-label="Edit <?php echo htmlspecialchars($info['username']); ?>"
+                                    data-user_id="<?php echo (int)$info['user_id']; ?>"
                                     data-username="<?php echo htmlspecialchars($info['username']); ?>"
                                     data-worker_id="<?php echo htmlspecialchars((int)$info['worker_id']); ?>"
                                     data-role="<?php echo htmlspecialchars($info['role']); ?>"
@@ -136,7 +137,7 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                                     data-status="<?php echo htmlspecialchars($info['status']); ?>"
                                     data-photo="<?php echo htmlspecialchars($info['photo'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
                                     <i class="fa-solid fa-pencil" style="color: rgb(53, 157, 232);"></i></a>
-                                <a href="action.php?delete_user=<?php echo (int)$info['worker_id']; ?>" class="icon-delete" aria-label="Delete <?php echo htmlspecialchars($info['username']); ?>" onclick="return confirm('Are you sure you want to delete this user?')"><i class="fa-solid fa-trash" style="color: rgb(250, 1, 1);"></i></a>
+                                <a href="action.php?delete_user=<?php echo (int)$info['user_id']; ?>" class="icon-delete" aria-label="Delete <?php echo htmlspecialchars($info['username']); ?>" onclick="return confirm('Are you sure you want to delete this user?')"><i class="fa-solid fa-trash" style="color: rgb(250, 1, 1);"></i></a>
                             </div>
                         </td>
                     </tr>
@@ -247,7 +248,7 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
             <div class="form-wrapper">
                 <h1><?= htmlspecialchars($L['edit user']) ?></h1>
                     <form method="POST" action="action.php" enctype="multipart/form-data">
-                    <input type="hidden" name="worker_id" data-field="worker_id">
+                    <input type="hidden" name="user_id" data-field="user_id">
                     <button type="button" class="photo-preview-button" aria-label="Adjust user photo crop" hidden>
                         <img class="photo-preview" data-field="photo" alt="Current user photo">
                         <span>Click photo to adjust crop</span>
@@ -275,6 +276,7 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                         <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
                     </span>
                 </div>
+                <input type="text" name="worker_id" placeholder="<?= htmlspecialchars($L['worker ID']) ?>" data-field="worker_id" required>
             <div class="form-buttons">
                 <button type="submit" class="btnedit" name="update_user"><?= htmlspecialchars($L['update']) ?></button>
                 <button type="button" onclick="window.location.href='user.php';" class="btncancel"><?= htmlspecialchars($L['cancel']) ?></button>

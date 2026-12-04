@@ -154,7 +154,6 @@ $url = function (array $changes) use ($search, $role, $activity) {
                     <?php } ?>
                     </ul>
                 </div>
-
             </div>
         </main>
 
