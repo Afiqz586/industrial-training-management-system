@@ -29,6 +29,20 @@ function logActivity($dbconn, $user_id, $activity, $description) {
     mysqli_stmt_execute($stmt);
 }
 
+// Look up a single name by ID (returns escaped text, safe for the activity log)
+function getName($dbconn, $sql, $id) {
+    $stmt = mysqli_prepare($dbconn, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $id);
+    mysqli_stmt_execute($stmt);
+    $row = mysqli_fetch_row(mysqli_stmt_get_result($stmt));
+    mysqli_stmt_close($stmt);
+    return htmlspecialchars($row[0] ?? 'Unknown', ENT_QUOTES, 'UTF-8');
+}
+
+const SQL_STUDENT_NAME = "SELECT name FROM students WHERE student_id = ?";
+const SQL_LEAVE_NAME   = "SELECT s.name FROM leave_mc l JOIN students s ON s.student_id = l.student_id WHERE l.leave_mc_id = ?";
+const SQL_USER_NAME    = "SELECT username FROM users WHERE worker_id = ?";
+
 function savePhotoUpload(?array $upload, string $folder): ?string
 {
     if (!in_array($folder, ['student_photos', 'user_photos'], true)) {
@@ -248,6 +262,7 @@ if (isset($_POST['update_user'])) {
                 "Your account was updated by {$actorUsername}."
             );
         }
+        logActivity($dbconn, $_SESSION['user_id'], "User Updated", "User account <strong>" . htmlspecialchars($username, ENT_QUOTES, 'UTF-8') . "</strong> was updated.");
         header("Location: user.php");
         exit;
     } else {
@@ -269,6 +284,7 @@ if (isset($_GET['delete_user'])) {
     mysqli_stmt_execute($photoStmt);
     $userPhoto = mysqli_fetch_assoc(mysqli_stmt_get_result($photoStmt));
 
+    $deletedName = getName($dbconn, SQL_USER_NAME, $worker_id);
     $stmt = mysqli_prepare($dbconn, "DELETE FROM users WHERE worker_id = ?");
     mysqli_stmt_bind_param($stmt, "i", $worker_id);
 
@@ -277,6 +293,7 @@ if (isset($_GET['delete_user'])) {
             removeUploadedPhoto($userPhoto['photo'], 'user_photos');
         }
         if (mysqli_stmt_affected_rows($stmt) > 0) {
+            logActivity($dbconn, $_SESSION['user_id'], "User Deleted", "User account <strong>{$deletedName}</strong> was deleted.");
             $_SESSION['toast_flash'] = 'record_deleted';
             sendCrossNotification($dbconn, $_SESSION['role'], $_SESSION['username'], "deleted a user account");
         }
@@ -312,6 +329,8 @@ if (isset($_POST['update_leave'])) {
 
     if (mysqli_stmt_execute($stmt)) {
         if (mysqli_stmt_affected_rows($stmt) > 0) {
+            $studentName = getName($dbconn, SQL_LEAVE_NAME, $leave_mc_id);
+            logActivity($dbconn, $_SESSION['user_id'], 'Update Leave', "Updated a leave/MC record [$studentName]");
             sendCrossNotification($dbconn, $_SESSION['role'], $_SESSION['username'], "updated a leave/MC record");
         }
         header("Location: leave.php");
@@ -343,8 +362,8 @@ if (isset($_POST['add_leave'])) {
         $student_id, $type, $_POST['start_date'], $_POST['end_date'], $_POST['remarks']);
 
     if (mysqli_stmt_execute($stmt)) {
-        $studentName = trim($_POST['name'] ?? '');
-        logActivity($dbconn, $_SESSION['user_id'], 'Add Leave', 'Added a new leave/MC record [' . htmlspecialchars($studentName, ENT_QUOTES, 'UTF-8') . ']');
+        $studentName = getName($dbconn, SQL_STUDENT_NAME, $student_id);
+        logActivity($dbconn, $_SESSION['user_id'], 'Add Leave', "Added a new leave/MC record [$studentName]");
 
         $_SESSION['toast_flash'] = 'leave_added';
         sendCrossNotification($dbconn, $_SESSION['role'], $_SESSION['username'], "added a leave/MC record");
@@ -363,15 +382,13 @@ if (isset($_GET['delete_leave'])) {
         exit("Invalid leave record ID.");
     }
 
+    $studentName = getName($dbconn, SQL_LEAVE_NAME, $leave_mc_id);
     $stmt = mysqli_prepare($dbconn, "DELETE FROM leave_mc WHERE leave_mc_id = ?");
     mysqli_stmt_bind_param($stmt, "i", $leave_mc_id);
 
     if (mysqli_stmt_execute($stmt)) {
-        $studentName = trim($_POST['name'] ?? '');
-        logActivity($dbconn, $_SESSION['user_id'], 'Delete Leave', 'Deleted a leave/MC record [' . htmlspecialchars($studentName, ENT_QUOTES, 'UTF-8') . ']');
-
-
         if (mysqli_stmt_affected_rows($stmt) > 0) {
+            logActivity($dbconn, $_SESSION['user_id'], 'Delete Leave', "Deleted a leave/MC record [$studentName]");
             $_SESSION['toast_flash'] = 'record_deleted';
             sendCrossNotification($dbconn, $_SESSION['role'], $_SESSION['username'], "deleted a leave/MC record");
         }
@@ -395,7 +412,7 @@ if (isset($_POST['add'])) {
         $_POST['start_date'], $_POST['end_date'], $_POST['status'], $photoPath);
 
     if (mysqli_stmt_execute($stmt)) {
-        $studentName = trim($_POST['name'] ?? '');
+        $studentName = htmlspecialchars(trim($_POST['name'] ?? ''), ENT_QUOTES, 'UTF-8');
         logActivity($dbconn, $_SESSION['user_id'], 'Add Student', "Added a new student [$studentName]");
 
         $_SESSION['toast_flash'] = 'student_added';
@@ -439,6 +456,8 @@ if (isset($_POST['update'])) {
 
     if (mysqli_stmt_execute($stmt)) {
         if (mysqli_stmt_affected_rows($stmt) > 0) {
+            $studentName = htmlspecialchars(trim($_POST['name'] ?? ''), ENT_QUOTES, 'UTF-8');
+            logActivity($dbconn, $_SESSION['user_id'], 'Update Student', "Updated student details [$studentName]");
             sendCrossNotification($dbconn, $_SESSION['role'], $_SESSION['username'], "updated student details");
         }
         if ($newPhotoPath !== null) {
@@ -460,14 +479,14 @@ if (isset($_GET['delete'])) {
         exit("Invalid student ID.");
     }
 
+    $studentName = getName($dbconn, SQL_STUDENT_NAME, $student_id);
     $stmt = mysqli_prepare($dbconn, "DELETE FROM students WHERE student_id=?");
     mysqli_stmt_bind_param($stmt, "i", $student_id);
 
     if (mysqli_stmt_execute($stmt)) {
         if (mysqli_stmt_affected_rows($stmt) > 0) {
-            $studentName = trim($_POST['name'] ?? '');
-            logActivity($dbconn, $_SESSION['user_id'], 'Delete Student', 'Deleted a student [' . htmlspecialchars($studentName, ENT_QUOTES, 'UTF-8') . ']');
-            
+            logActivity($dbconn, $_SESSION['user_id'], 'Delete Student', "Deleted a student [$studentName]");
+
             $_SESSION['toast_flash'] = 'record_deleted';
             sendCrossNotification($dbconn, $_SESSION['role'], $_SESSION['username'], "deleted a student record");
         }

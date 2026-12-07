@@ -43,7 +43,7 @@ if (!$valid) {
     exit;
 }
 
-// old plain-text password: hash it now
+// hash password
 if ($isPlain) {
     $hash = password_hash($password, PASSWORD_DEFAULT);
     $update = mysqli_prepare($dbconn, "UPDATE users SET password = ? WHERE user_id = ?");

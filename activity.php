@@ -118,6 +118,7 @@ $url = function (array $changes) use ($search, $role, $activity) {
                 <table border="1">
                     <thead>
                         <tr>
+                            <th class="table_th"><?= htmlspecialchars($L['activity ID']) ?></th>
                             <th class="table_th"><?= htmlspecialchars($L['worker ID']) ?></th>
                             <th class="table_th"><?= htmlspecialchars($L['username']) ?></th>
                             <th class="table_th"><?= htmlspecialchars($L['role']) ?></th>
@@ -131,6 +132,7 @@ $url = function (array $changes) use ($search, $role, $activity) {
                         <?php } ?>
                         <?php while ($info = $result->fetch_assoc()) { ?>
                         <tr>
+                            <td class="table_td"><?= htmlspecialchars($info['log_id']) ?></td>
                             <td class="table_td"><?= htmlspecialchars($info['worker_id']) ?></td>
                             <td class="table_td"><?= htmlspecialchars($info['username']) ?></td>
                             <td class="table_td"><?= htmlspecialchars($info['role']) ?></td>

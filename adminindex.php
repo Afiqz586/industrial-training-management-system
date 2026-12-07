@@ -51,7 +51,7 @@ mysqli_stmt_execute($stmt);
 $total_rows = mysqli_fetch_row(mysqli_stmt_get_result($stmt))[0];
 
 
-$stmt = mysqli_prepare($dbconn, "SELECT a.*, u.username, u.role $from $where ORDER BY a.log_id DESC LIMIT ? OFFSET ?");
+$stmt = mysqli_prepare($dbconn, "SELECT a.*,u.worker_id, u.username, u.role $from $where ORDER BY a.log_id DESC LIMIT ? OFFSET ?");
 mysqli_stmt_bind_param($stmt, "sii", $like, $limit, $offset);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
@@ -104,10 +104,10 @@ $result = mysqli_stmt_get_result($stmt);
             <table border="1">
                 <thead>
                     <tr>
+                        <th class="table_th"><?= htmlspecialchars($L['activity ID']) ?></th>
                         <th class="table_th"><?= htmlspecialchars($L['worker ID']) ?></th>
                         <th class="table_th"><?= htmlspecialchars($L['username']) ?></th>
                         <th class="table_th"><?= htmlspecialchars($L['role']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['activity ID']) ?></th>
                         <th class="table_th"><?= htmlspecialchars($L['activity']) ?></th>
                         <th class="table_th"><?= htmlspecialchars($L['description']) ?></th>
                     </tr>
@@ -118,10 +118,10 @@ $result = mysqli_stmt_get_result($stmt);
                     <?php } ?>
                     <?php while ($info = $result->fetch_assoc()) { ?>
                     <tr>
-                        <td class="table_td"><?php echo htmlspecialchars($info['user_id']); ?></td>
+                        <td class="table_td"><?php echo htmlspecialchars($info['log_id']); ?></td>
+                        <td class="table_td"><?php echo htmlspecialchars($info['worker_id']); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($info['username']); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($info['role']); ?></td>
-                        <td class="table_td"><?php echo htmlspecialchars($info['log_id']); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($info['activity']); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($info['description']); ?></td>
                     </tr>
