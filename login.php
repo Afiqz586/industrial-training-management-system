@@ -53,13 +53,15 @@ $htmlLang = $currentLang === 'bm' ? 'ms' : 'en';
                 <p class="login-error" role="alert"><?php echo htmlspecialchars($loginError, ENT_QUOTES, 'UTF-8'); ?></p>
             <?php } ?>
             <form name="form" method="post" action="loginProcess.php">
+                <p div class="outer-placeholder"><?= htmlspecialchars($L['username'], ENT_QUOTES, 'UTF-8') ?></p>
                 <div class="input-box">
                     <i class="fa-solid fa-user" style="color: rgb(0, 0, 0)"></i>
-                    <input type="text" name="username" placeholder="<?= htmlspecialchars($L['username'], ENT_QUOTES, 'UTF-8') ?>" required>
+                    <input type="text" name="username" placeholder="" required>
                 </div>
+                <p div class="outer-placeholder"><?= htmlspecialchars($L['password'], ENT_QUOTES, 'UTF-8') ?></p>
                 <div class="input-box">
                     <i class="fa-solid fa-lock" style="color: rgb(0, 0, 0)"></i>
-                    <input type="password" id="myPassword" name="password" placeholder="<?= htmlspecialchars($L['password'], ENT_QUOTES, 'UTF-8') ?>" required>
+                    <input type="password" id="myPassword" name="password" placeholder="" required>
                     <button type="button" class="toggle-password" onclick="showPassword(this)" aria-label="Show password" aria-pressed="false">
                         <i class="fa-regular fa-eye" aria-hidden="true"></i>
                     </button>

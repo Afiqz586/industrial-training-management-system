@@ -1068,7 +1068,7 @@ a.dropdown-item:hover {
     width: 100%;
     margin: 0 0 16px;
     padding: 0 14px;
-    background: lightgrey;
+    background: #F1F5F9;
     border-radius: 6px;
 }
 
@@ -1087,6 +1087,12 @@ a.dropdown-item:hover {
     line-height: 1;
     font-size: 1.1em;
     color: #555;
+}
+
+.login .outer-placeholder {
+    position: static;
+    margin: 0;
+    padding-bottom: 4px;
 }
 
 .login .toggle-password {
