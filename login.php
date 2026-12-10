@@ -53,12 +53,12 @@ $htmlLang = $currentLang === 'bm' ? 'ms' : 'en';
                 <p class="login-error" role="alert"><?php echo htmlspecialchars($loginError, ENT_QUOTES, 'UTF-8'); ?></p>
             <?php } ?>
             <form name="form" method="post" action="loginProcess.php">
-                <p div class="outer-placeholder"><?= htmlspecialchars($L['username'], ENT_QUOTES, 'UTF-8') ?></p>
+                <p class="outer-placeholder"><?= htmlspecialchars($L['username'], ENT_QUOTES, 'UTF-8') ?></p>
                 <div class="input-box">
                     <i class="fa-solid fa-user" style="color: rgb(0, 0, 0)"></i>
                     <input type="text" name="username" placeholder="" required>
                 </div>
-                <p div class="outer-placeholder"><?= htmlspecialchars($L['password'], ENT_QUOTES, 'UTF-8') ?></p>
+                <p class="outer-placeholder"><?= htmlspecialchars($L['password'], ENT_QUOTES, 'UTF-8') ?></p>
                 <div class="input-box">
                     <i class="fa-solid fa-lock" style="color: rgb(0, 0, 0)"></i>
                     <input type="password" id="myPassword" name="password" placeholder="" required>
@@ -73,8 +73,15 @@ $htmlLang = $currentLang === 'bm' ? 'ms' : 'en';
                 </div>
                 <button type="submit" name="Submit" class="btnsubmit"><?= htmlspecialchars($L['log in'], ENT_QUOTES, 'UTF-8') ?></button>
             </form>
+            <div class="footer-note">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                <p><?= htmlspecialchars($L['login security note'], ENT_QUOTES, 'UTF-8') ?></p>
+            </div>
         </div>
     </div>
+    <footer class="login-footer">
+        <p>&copy; 2026 Hak Cipta Terpelihara Majlis Perbandaran Selayang (MPS)</p>
+    </footer>
     <script src="script.js"></script>
 </body>
 </html>

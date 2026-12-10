@@ -926,7 +926,8 @@ a.dropdown-item:hover {
 /* ========== LOGIN (login.php) ========== */
 .login {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    justify-content: space-between;
     align-items: center;
     min-height: 100vh;
 }
@@ -958,7 +959,10 @@ a.dropdown-item:hover {
 .login .wrapper {
     position: relative;
     width: 1000px;
+    height: 500px;
     max-width: 92%;
+    margin-top: auto;
+    margin-bottom: auto;
     min-height: 500px;
     background: #fff;
     border: 1px solid var(--color-border-hr);
@@ -981,6 +985,7 @@ a.dropdown-item:hover {
     align-items: center;
     justify-content: center;
     padding: 40px;
+    background: #EFF6FF;
 }
 
 .login .login-side::after {
@@ -990,8 +995,17 @@ a.dropdown-item:hover {
     top: 50%;
     transform: translateY(-50%);
     width: 3px;
-    height: 80%;
+    height: 100%;
     background: var(--color-border-hr);
+}
+
+.login .form-box.login-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    height: 100%;
+    background: #FFFFFF;
 }
 
 .login .login-side-text {
@@ -1005,14 +1019,14 @@ a.dropdown-item:hover {
 .login .login-side-text h1 {
     font-size: 20px;
     font-weight: 600;
-    color: rgb(89, 152, 234);
+    color: #2563EB;
     margin: 0;
 }
 
 .login .login-side-text h2 {
     font-size: 22px;
     font-weight: 700;
-    color: rgb(43, 56, 232);
+    color: #1E3A8A;
     margin: 0;
     padding-top: 20px;
 }
@@ -1020,7 +1034,7 @@ a.dropdown-item:hover {
 .login .login-side .description {
     font-size: 13px;
     font-weight: 400;
-    color: rgb(113, 119, 126);
+    color: #4b5563;
     text-align: center;
     position: absolute;
     top: 73%;
@@ -1044,14 +1058,15 @@ a.dropdown-item:hover {
     font-weight: 700;
     text-align: left;
     padding-right: 0;
-    color: rgb(0, 0, 0);
+    color: #000;
     margin-bottom: 5px;
 }
 
 .login .form-box p {
-    font-size: 0.9em;
-    color: rgb(113, 119, 126);
+    font-size: 14px;
+    color: #78808c;
     text-align: left;
+    font-weight: 400;
 }
 
 .login-error {
@@ -1089,10 +1104,13 @@ a.dropdown-item:hover {
     color: #555;
 }
 
-.login .outer-placeholder {
+.login .form-box .outer-placeholder {
     position: static;
     margin: 0;
     padding-bottom: 4px;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 600;
 }
 
 .login .toggle-password {
@@ -1138,6 +1156,41 @@ a.dropdown-item:hover {
 
 .btnsubmit:hover {
     background-color: rgb(70, 130, 215);
+}
+
+.login .footer-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+    color: #313743;
+}
+
+.login .footer-note i {
+    flex: 0 0 auto;
+    margin-top: 2px;
+    color: #2f855a;
+}
+
+.login .footer-note p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.login-footer {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 16px 12px;
+    color: #4b5563;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.login-footer p {
+    margin: 0;
 }
 
 @media (max-width: 720px) {

@@ -120,9 +120,10 @@ $lang = [
         'department of project management and facilities' => 'Department of Project Management and Facilities',
         'integral unit' => 'Integral Unit',
         'industrial training management system' => 'Industrial Training Management System',
-        'ITMS' => 'I.T.M.S',
+        'ITMS' => 'ITMS',
         'use the form below to log in' => 'Use the form below to log in',
         'forgot password?' => 'Forgot Password?',
+        'login security note' => 'For authorized users only. All activity is recorded.',
         'system_description' => 'Industrial Training Student Attendance and Information Management',
     ],
 
@@ -245,9 +246,10 @@ $lang = [
         'department of project management and facilities' => 'Jabatan Pengurusan Projek dan Fasiliti',
         'integral unit' => 'Unit Integriti',
         'industrial training management system' => 'Sistem Pengurusan Latihan Industri',
-        'ITMS' => 'I.T.M.S',
+        'ITMS' => 'ITMS',
         'use the form below to log in' => 'Gunakan borang di bawah untuk log masuk',
         'forgot password?' => 'Lupa Kata Laluan?',
+        'login security note' => 'Untuk pengguna yang dibenarkan sahaja. Semua aktiviti direkodkan.',
         'system_description' => 'Pengurusan kehadiran dan maklumat pelajar latihan industri'
     ]
 ];
