@@ -333,7 +333,7 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
         </div>
     </div>
     </div>
-
+    
             <div class="pagination">
                 <ul>
                     <?php if ($page > 1) { ?>

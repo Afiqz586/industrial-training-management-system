@@ -36,29 +36,52 @@ $htmlLang = $currentLang === 'bm' ? 'ms' : 'en';
         </div>
     </div>
     <div class="wrapper">
-        <img src="images/MPSLogo.png" class="login-logo" alt="MPS Logo">
+        <div class="login-side">
+            <img src="images/MPSLogo.png" class="login-logo" alt="MPS Logo">
+            <div class="login-side-text">
+                <h1><?= htmlspecialchars($L['industrial training management system'], ENT_QUOTES, 'UTF-8') ?></h1>
+                <h2><?= htmlspecialchars($L['ITMS'], ENT_QUOTES, 'UTF-8') ?></h2>
+            </div>
+            <div class="description">
+                <p><?= htmlspecialchars($L['system_description'], ENT_QUOTES, 'UTF-8') ?></p>
+            </div>
+        </div>
         <div class="form-box login-form">
             <h1><?= htmlspecialchars($L['log in'], ENT_QUOTES, 'UTF-8') ?></h1>
+            <p><?= htmlspecialchars($L['use the form below to log in'], ENT_QUOTES, 'UTF-8') ?></p>
             <?php if ($loginError !== '') { ?>
                 <p class="login-error" role="alert"><?php echo htmlspecialchars($loginError, ENT_QUOTES, 'UTF-8'); ?></p>
             <?php } ?>
             <form name="form" method="post" action="loginProcess.php">
+                <p class="outer-placeholder"><?= htmlspecialchars($L['username'], ENT_QUOTES, 'UTF-8') ?></p>
                 <div class="input-box">
                     <i class="fa-solid fa-user" style="color: rgb(0, 0, 0)"></i>
-                    <input type="text" name="username" placeholder="<?= htmlspecialchars($L['username'], ENT_QUOTES, 'UTF-8') ?>" required>
+                    <input type="text" name="username" placeholder="" required>
                 </div>
+                <p class="outer-placeholder"><?= htmlspecialchars($L['password'], ENT_QUOTES, 'UTF-8') ?></p>
                 <div class="input-box">
                     <i class="fa-solid fa-lock" style="color: rgb(0, 0, 0)"></i>
-                    <input type="password" id="myPassword" name="password" placeholder="<?= htmlspecialchars($L['password'], ENT_QUOTES, 'UTF-8') ?>" required>
+                    <input type="password" id="myPassword" name="password" placeholder="" required>
                     <button type="button" class="toggle-password" onclick="showPassword(this)" aria-label="Show password" aria-pressed="false">
                         <i class="fa-regular fa-eye" aria-hidden="true"></i>
                     </button>
                 </div>
-
+                <div class="forgot-pass">
+                <p onclick="window.location.href='forgotPassword.php'">
+                    <?= htmlspecialchars($L['forgot password?'], ENT_QUOTES, 'UTF-8') ?>
+                </p>
+                </div>
                 <button type="submit" name="Submit" class="btnsubmit"><?= htmlspecialchars($L['log in'], ENT_QUOTES, 'UTF-8') ?></button>
             </form>
+            <div class="footer-note">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                <p><?= htmlspecialchars($L['login security note'], ENT_QUOTES, 'UTF-8') ?></p>
+            </div>
         </div>
     </div>
+    <footer class="login-footer">
+        <p>&copy; 2026 Hak Cipta Terpelihara Majlis Perbandaran Selayang (MPS)</p>
+    </footer>
     <script src="script.js"></script>
 </body>
 </html>

@@ -926,7 +926,8 @@ a.dropdown-item:hover {
 /* ========== LOGIN (login.php) ========== */
 .login {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    justify-content: space-between;
     align-items: center;
     min-height: 100vh;
 }
@@ -957,38 +958,115 @@ a.dropdown-item:hover {
 
 .login .wrapper {
     position: relative;
-    width: 900px;
+    width: 1000px;
+    height: 500px;
     max-width: 92%;
-    min-height: 400px;
-    background: transparent;
-    border: 2px solid rgba(255, 255, 255, .5);
+    margin-top: auto;
+    margin-bottom: auto;
+    min-height: 500px;
+    background: #fff;
+    border: 1px solid var(--color-border-hr);
     border-radius: 40px;
-    backdrop-filter: blur(20px);
-    box-shadow: 0 0 30px rgba(0, 0, 0, .5);
+    box-shadow: 0 0 30px rgba(0, 0, 0, .15);
     display: flex;
-    justify-content: center;
-    align-items: center;
+    align-items: stretch;
+    overflow: hidden;
 }
 
-.login-logo{
-    height:400px;
-    width: 400px;
-    gap: 0;
-    padding-left: 40px;
+.login .login-side,
+.login .form-box {
+    flex: 1;
+    min-width: 0;
+}
+
+.login .login-side {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: #EFF6FF;
+}
+
+.login .login-side::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 100%;
+    background: var(--color-border-hr);
+}
+
+.login .form-box.login-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    height: 100%;
+    background: #FFFFFF;
+}
+
+.login .login-side-text {
+    font-size: 0.65em;
+    top: 55%;
+    margin: 20px;
+    text-align: center;
+    position: absolute;
+}
+
+.login .login-side-text h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #2563EB;
+    margin: 0;
+}
+
+.login .login-side-text h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1E3A8A;
+    margin: 0;
+    padding-top: 20px;
+}
+
+.login .login-side .description {
+    font-size: 13px;
+    font-weight: 400;
+    color: #4b5563;
+    text-align: center;
+    position: absolute;
+    top: 73%;
+}
+
+.login-logo {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    position: absolute;
+    top: 15%;
+    text-align: center;
 }
 
 .login .form-box {
-    width: 100%;
-    padding: 40px;
-    padding-right: 40px;
+    padding: 100px 56px;
 }
 
 .login .form-box h1 {
-    font-size: 2.5em;
-    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    text-align: left;
     padding-right: 0;
-    color: rgb(0, 0, 0);
-    margin: 20px;
+    color: #000;
+    margin-bottom: 5px;
+}
+
+.login .form-box p {
+    font-size: 14px;
+    color: #78808c;
+    text-align: left;
+    font-weight: 400;
 }
 
 .login-error {
@@ -1005,7 +1083,7 @@ a.dropdown-item:hover {
     width: 100%;
     margin: 0 0 16px;
     padding: 0 14px;
-    background: lightgrey;
+    background: #F1F5F9;
     border-radius: 6px;
 }
 
@@ -1026,6 +1104,15 @@ a.dropdown-item:hover {
     color: #555;
 }
 
+.login .form-box .outer-placeholder {
+    position: static;
+    margin: 0;
+    padding-bottom: 4px;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
 .login .toggle-password {
     display: flex;
     align-items: center;
@@ -1040,6 +1127,16 @@ a.dropdown-item:hover {
     outline: 2px solid #1d4ed8;
     outline-offset: 2px;
     border-radius: 4px;
+}
+
+.login .forgot-pass p{
+    display: block;
+    margin: 0 0 16px;
+    font-size: 0.9em;
+    color: rgb(89, 152, 234);
+    text-decoration: none;
+    text-align: right;
+    cursor: pointer;
 }
 
 .btnsubmit {
@@ -1059,6 +1156,52 @@ a.dropdown-item:hover {
 
 .btnsubmit:hover {
     background-color: rgb(70, 130, 215);
+}
+
+.login .footer-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+    color: #313743;
+}
+
+.login .footer-note i {
+    flex: 0 0 auto;
+    margin-top: 2px;
+    color: #2f855a;
+}
+
+.login .footer-note p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.login-footer {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 16px 12px;
+    color: #4b5563;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.login-footer p {
+    margin: 0;
+}
+
+@media (max-width: 720px) {
+    .login .wrapper { flex-direction: column; }
+    .login .login-side {
+        border-bottom: 1px solid var(--color-border-hr);
+        padding: 24px;
+    }
+    .login .login-side::after { display: none; }
+    .login .form-box { padding: 30px 24px; }
+    .login-logo { max-width: 120px; }
 }
 
 /* ========== ADD STUDENT FORM ========== */

@@ -126,13 +126,14 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                         <th class="table_th"><?= htmlspecialchars($L['leave type']) ?></th>
                         <th class="table_th"><?= htmlspecialchars($L['start date']) ?></th>
                         <th class="table_th"><?= htmlspecialchars($L['end date']) ?></th>
+                        <th class="table_th"><?= htmlspecialchars($L['remarks']) ?></th>
                         <th class="table_th"><?= htmlspecialchars($L['Document']) ?></th>
                         <th class="table_th"><?= htmlspecialchars($L['actions']) ?></th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php if ($result->num_rows === 0) { ?>
-                    <tr><td colspan="8"><?= htmlspecialchars($L['no record found']) ?></td></tr>
+                    <tr><td colspan="9"><?= htmlspecialchars($L['no record found']) ?></td></tr>
                     <?php } ?>
                     <?php while ($info = $result->fetch_assoc()) { ?>
                     <tr>
@@ -147,14 +148,24 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                         <?php endif; ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($info['start_date']); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($info['end_date']); ?></td>
-                        <td class="table_td"></td>
+                        <td class="table_td"><?php echo htmlspecialchars($info['remarks']); ?></td>
+                        <td class="table_td">
+                        <?php if (!empty($info['document'])): ?>
+                            <a href="<?= htmlspecialchars($info['document']) ?>" target="_blank">
+                                <i class="fa-solid fa-file"></i> View
+                            </a>
+                        <?php else: ?>
+                            -
+                        <?php endif; ?>
+                        </td>
                         <td class="table_td">
                             <div class="action-icons">
                                 <a href="#" class="icon-edit open-modal" data-modal-target="leaveEditModal" aria-label="Edit leave record for <?php echo htmlspecialchars($info['name'], ENT_QUOTES, 'UTF-8'); ?>"
                                     data-leave_mc_id="<?php echo (int)$info['leave_mc_id']; ?>"
                                     data-type="<?php echo htmlspecialchars($info['type']); ?>"
                                     data-start_date="<?php echo htmlspecialchars($info['start_date']); ?>"
-                                    data-end_date="<?php echo htmlspecialchars($info['end_date']); ?>"><i class="fa-solid fa-pencil" style="color: rgb(53, 157, 232);"></i></a>
+                                    data-end_date="<?php echo htmlspecialchars($info['end_date']); ?>"
+                                    data-remarks="<?php echo htmlspecialchars($info['remarks'], ENT_QUOTES, 'UTF-8'); ?>"><i class="fa-solid fa-pencil" style="color: rgb(53, 157, 232);"></i></a>
                                 <a href="action.php?delete_leave=<?php echo (int)$info['leave_mc_id']; ?>" class="icon-delete" aria-label="Delete leave record for <?php echo htmlspecialchars($info['name'], ENT_QUOTES, 'UTF-8'); ?>" onclick="return confirm('Are you sure you want to delete this leave record?')"><i class="fa-solid fa-trash" style="color: rgb(250, 1, 1);"></i></a>
                             </div>
                         </td>
@@ -169,7 +180,7 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                     <div class="wrapper">
                         <div class="form-wrapper">
                             <h1><?= htmlspecialchars($L['add student mc_leave']) ?></h1>
-                            <form method="POST" action="action.php">
+                            <form method="POST" action="action.php" enctype="multipart/form-data">
                                 <select name="student_id" id="studentSelect" required>
                                     <option value="">Search student...</option>
                                     <?php while ($st = mysqli_fetch_assoc($students)) { ?>
@@ -185,9 +196,9 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                                 </select>
                                 <input type="date" name="start_date" required>
                                 <input type="date" name="end_date" required>
-                                <input type="text" name="remarks" placeholder="Remarks" required>
+                                <input type="text" name="remarks" placeholder="<?= htmlspecialchars($L['remarks']) ?>" required>
                                 <div class="file-upload">
-                                <input type="file" id="photo-upload" accept="image/*" aria-label="Choose an image" onchange="previewImage(event)">
+                                <input type="file" name="document" id="photo-upload" accept="image/*,.pdf" aria-label="Choose a file" onchange="previewImage(event)">
                                 <span class="file-upload-content">
                                     <span class="file-upload-button"><?= htmlspecialchars($L['choose file']) ?></span>
                                     <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
@@ -210,7 +221,7 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                     <div class="wrapper">
                         <div class="form-wrapper">
                             <h1><?= htmlspecialchars($L['edit leave_mc record']) ?></h1>
-                            <form method="POST" action="action.php">
+                            <form method="POST" action="action.php" enctype="multipart/form-data">
                                 <input type="hidden" name="leave_mc_id" data-field="leave_mc_id">
                                 <select name="type" data-field="type" required>
                                     <option value="Leave"><?= htmlspecialchars($L['leave']) ?></option>
@@ -219,8 +230,15 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                                 <input type="date" name="start_date" data-field="start_date" required>
                                 <input type="date" name="end_date" data-field="end_date" required>
                                 <input type="text" name="remarks" data-field="remarks" placeholder="<?= htmlspecialchars($L['remarks']) ?>" required>
+                                <div class="file-upload">
+                                    <input type="file" name="document" id="edit-photo-upload" accept="image/*,.pdf" aria-label="Choose a new file" onchange="previewImage(event)">
+                                    <span class="file-upload-content">
+                                        <span class="file-upload-button"><?= htmlspecialchars($L['choose file']) ?></span>
+                                        <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
+                                    </span>
+                                </div>
                                 <div class="form-buttons">
-                                    <button type="button" class="btncancel" id="cancelModalBtn"><?= htmlspecialchars($L['cancel']) ?></button>
+                                    <button type="button" class="btncancel" id="cancelEditModalBtn"><?= htmlspecialchars($L['cancel']) ?></button>
                                     <button type="submit" class="btnadd2" name="update_leave"><?= htmlspecialchars($L['save']) ?></button>
                                 </div>
                             </form>
