@@ -108,6 +108,64 @@ function removeUploadedPhoto(?string $photoPath, string $folder): void
     }
 }
 
+// ===== Leave/MC document upload (image or PDF) =====
+function saveLeaveDocument(?array $upload): ?string
+{
+    if ($upload === null || $upload['error'] === UPLOAD_ERR_NO_FILE) {
+        return null;
+    }
+
+    if ($upload['error'] !== UPLOAD_ERR_OK) {
+        http_response_code(400);
+        exit("The document upload failed (error code {$upload['error']}). Please try again.");
+    }
+
+    if ($upload['size'] > 5 * 1024 * 1024) {
+        http_response_code(400);
+        exit("The document must be 5 MB or smaller.");
+    }
+
+    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($upload['tmp_name']);
+    $extensions = [
+        'image/jpeg'      => 'jpg',
+        'image/png'       => 'png',
+        'image/webp'      => 'webp',
+        'application/pdf' => 'pdf',
+    ];
+
+    if (!isset($extensions[$mime])) {
+        http_response_code(400);
+        exit("Choose a JPG, PNG, WebP or PDF file.");
+    }
+
+    // creates C:\xampp\htdocs\ITMS\uploads\leave automatically if missing
+    $directory = __DIR__ . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'leave';
+    if (!is_dir($directory) && !mkdir($directory, 0755, true) && !is_dir($directory)) {
+        http_response_code(500);
+        exit("The document upload folder could not be created.");
+    }
+
+    $filename = bin2hex(random_bytes(16)) . '.' . $extensions[$mime];
+    if (!move_uploaded_file($upload['tmp_name'], $directory . DIRECTORY_SEPARATOR . $filename)) {
+        http_response_code(500);
+        exit("The document could not be saved.");
+    }
+
+    return 'uploads/leave/' . $filename;
+}
+
+function removeLeaveDocument(?string $docPath): void
+{
+    if ($docPath === null || !preg_match('~\Auploads/leave/[A-Za-z0-9_.]+\.(?:jpg|jpeg|png|webp|pdf)\z~', $docPath)) {
+        return;
+    }
+
+    $fullPath = __DIR__ . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $docPath);
+    if (is_file($fullPath)) {
+        unlink($fullPath);
+    }
+}
+
 function getOppositeAccountRole(string $role): ?string
 {
     if ($role === 'Super Admin') {
@@ -322,12 +380,28 @@ if (isset($_POST['update_leave'])) {
         exit("Enter valid dates and remarks.");
     }
 
+    // get the current document so we can keep or replace it
+    $currentStmt = mysqli_prepare($dbconn, "SELECT document FROM leave_mc WHERE leave_mc_id = ?");
+    mysqli_stmt_bind_param($currentStmt, "i", $leave_mc_id);
+    mysqli_stmt_execute($currentStmt);
+    $currentLeave = mysqli_fetch_assoc(mysqli_stmt_get_result($currentStmt));
+    if (!$currentLeave) {
+        http_response_code(404);
+        exit("Leave record not found.");
+    }
+
+    $newDocPath = saveLeaveDocument($_FILES['document'] ?? null);
+    $docPath = $newDocPath ?? $currentLeave['document'];
+
     $stmt = mysqli_prepare($dbconn,
-        "UPDATE leave_mc SET type = ?, start_date = ?, end_date = ?, remarks = ?
+        "UPDATE leave_mc SET type = ?, start_date = ?, end_date = ?, remarks = ?, document = ?
          WHERE leave_mc_id = ?");
-    mysqli_stmt_bind_param($stmt, "ssssi", $type, $start_date, $end_date, $remarks, $leave_mc_id);
+    mysqli_stmt_bind_param($stmt, "sssssi", $type, $start_date, $end_date, $remarks, $docPath, $leave_mc_id);
 
     if (mysqli_stmt_execute($stmt)) {
+        if ($newDocPath !== null) {
+            removeLeaveDocument($currentLeave['document']);
+        }
         if (mysqli_stmt_affected_rows($stmt) > 0) {
             $studentName = getName($dbconn, SQL_LEAVE_NAME, $leave_mc_id);
             logActivity($dbconn, $_SESSION['user_id'], 'Update Leave', "Updated a leave/MC record [$studentName]");
@@ -336,6 +410,7 @@ if (isset($_POST['update_leave'])) {
         header("Location: leave.php");
         exit;
     } else {
+        removeLeaveDocument($newDocPath);
         die("Error: " . mysqli_stmt_error($stmt));
     }
 }
@@ -344,32 +419,35 @@ if (isset($_POST['update_leave'])) {
 if (isset($_POST['add_leave'])) {
     $student_id = filter_var($_POST['student_id'] ?? '', FILTER_VALIDATE_INT);
     $type       = $_POST['type'] ?? '';
+    $start_date = $_POST['start_date'] ?? '';
+    $end_date   = $_POST['end_date'] ?? '';
+    $remarks    = trim($_POST['remarks'] ?? '');
 
     if ($student_id === false || $student_id < 1 || !in_array($type, ['Leave', 'MC'], true)) {
         http_response_code(400);
-        exit("Invalid student or type.");
+        exit("Invalid student or leave type.");
     }
 
-    if ($_POST['end_date'] < $_POST['start_date']) {
-        exit("End date cannot be before start date.");
+    if ($start_date === '' || $end_date === '' || $end_date < $start_date || $remarks === '') {
+        http_response_code(400);
+        exit("Enter valid dates and remarks.");
     }
+
+    $docPath = saveLeaveDocument($_FILES['document'] ?? null);
 
     $stmt = mysqli_prepare($dbconn,
-        "INSERT INTO leave_mc (student_id, type, start_date, end_date, remarks)
-         VALUES (?, ?, ?, ?, ?)");
-
-    mysqli_stmt_bind_param($stmt, "issss",
-        $student_id, $type, $_POST['start_date'], $_POST['end_date'], $_POST['remarks']);
+        "INSERT INTO leave_mc (student_id, type, start_date, end_date, remarks, document)
+         VALUES (?, ?, ?, ?, ?, ?)");
+    mysqli_stmt_bind_param($stmt, "isssss", $student_id, $type, $start_date, $end_date, $remarks, $docPath);
 
     if (mysqli_stmt_execute($stmt)) {
         $studentName = getName($dbconn, SQL_STUDENT_NAME, $student_id);
-        logActivity($dbconn, $_SESSION['user_id'], 'Add Leave', "Added a new leave/MC record [$studentName]");
-
-        $_SESSION['toast_flash'] = 'leave_added';
+        logActivity($dbconn, $_SESSION['user_id'], 'Add Leave', "Added a leave/MC record [$studentName]");
         sendCrossNotification($dbconn, $_SESSION['role'], $_SESSION['username'], "added a leave/MC record");
         header("Location: leave.php");
         exit;
     } else {
+        removeLeaveDocument($docPath);
         die("Error: " . mysqli_stmt_error($stmt));
     }
 }
@@ -382,11 +460,20 @@ if (isset($_GET['delete_leave'])) {
         exit("Invalid leave record ID.");
     }
 
+    // get the document before deleting the row
+    $docStmt = mysqli_prepare($dbconn, "SELECT document FROM leave_mc WHERE leave_mc_id = ?");
+    mysqli_stmt_bind_param($docStmt, "i", $leave_mc_id);
+    mysqli_stmt_execute($docStmt);
+    $leaveDoc = mysqli_fetch_assoc(mysqli_stmt_get_result($docStmt));
+
     $studentName = getName($dbconn, SQL_LEAVE_NAME, $leave_mc_id);
     $stmt = mysqli_prepare($dbconn, "DELETE FROM leave_mc WHERE leave_mc_id = ?");
     mysqli_stmt_bind_param($stmt, "i", $leave_mc_id);
 
     if (mysqli_stmt_execute($stmt)) {
+        if ($leaveDoc) {
+            removeLeaveDocument($leaveDoc['document']);
+        }
         if (mysqli_stmt_affected_rows($stmt) > 0) {
             logActivity($dbconn, $_SESSION['user_id'], 'Delete Leave', "Deleted a leave/MC record [$studentName]");
             $_SESSION['toast_flash'] = 'record_deleted';

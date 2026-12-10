@@ -255,6 +255,7 @@ function previewImage(event) {
     }
 }
 
+// ===== Photo Crop =====
 const photoCropModal = document.getElementById("profilePhotoCropModal");
 const photoCropButtons = document.querySelectorAll(".photo-preview-button");
 const photoCropCanvas = photoCropModal?.querySelector(".photo-crop-canvas");
@@ -386,6 +387,13 @@ if (photoCropModal && photoCropButtons.length && photoCropCanvas && photoCropZoo
     });
 }
 
+function previewImage(event) {
+        const input = event.target;
+        const nameEl = input.closest('.file-upload').querySelector('.file-upload-name');
+        nameEl.textContent = input.files.length ? input.files[0].name : 'No file chosen';
+    }
+
+
 // ===== Popup modal (only runs on pages that have one) =====
 const modals = document.querySelectorAll(".modal");
 const openBtns = document.querySelectorAll("#modalBtn, .open-modal");
@@ -429,6 +437,12 @@ if (modals.length && openBtns.length) {
 
     modals.forEach(modal => {
         modal.querySelectorAll(".close, #cancelModalBtn").forEach(btn => {
+            btn.addEventListener("click", () => closeModal(modal));
+        });
+    });
+
+    modals.forEach(modal => {
+        modal.querySelectorAll(".close, #cancelEditModalBtn").forEach(btn => {
             btn.addEventListener("click", () => closeModal(modal));
         });
     });
