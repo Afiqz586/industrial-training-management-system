@@ -242,8 +242,7 @@ if (isset($_POST['add_user'])) {
                 );
             }
         }
-        $username = htmlspecialchars($username, ENT_QUOTES, 'UTF-8');
-        logActivity($dbconn, $_SESSION['user_id'] ?? null, "User Created", "A new user account <strong>{$username}</strong> was created.");
+        logActivity($dbconn, $_SESSION['user_id'] ?? null, "User Created", "A new user account [[{$username}]] was created.");
         header("Location: user.php");
         exit;
     } else {
@@ -256,14 +255,14 @@ if (isset($_POST['add_user'])) {
 if (isset($_POST['update_user'])) {
     $username  = trim($_POST['username'] ?? '');
     $worker_id = filter_var($_POST['worker_id'] ?? '', FILTER_VALIDATE_INT);
-    $original_worker_id = filter_var($_POST['original_worker_id'] ?? '', FILTER_VALIDATE_INT);
+    $user_id = filter_var($_POST['user_id'] ?? '', FILTER_VALIDATE_INT);
     $password  = $_POST['password'] ?? '';
     $department = trim($_POST['department'] ?? '');
     $role      = $_POST['role'] ?? '';
     $status    = $_POST['status'] ?? '';
 
     if ($username === '' || $worker_id === false || $worker_id < 1 ||
-        $original_worker_id === false || $original_worker_id < 1 ||
+        $user_id === false || $user_id < 1 ||
         !in_array($department, $allowedDepartments, true) ||
         !in_array($role, ['Chief Clerk', 'Super Admin'], true) ||
         !in_array($status, ['Active', 'Inactive'], true)) {
@@ -271,8 +270,8 @@ if (isset($_POST['update_user'])) {
         exit("Enter valid user details.");
     }
 
-    $currentStmt = mysqli_prepare($dbconn, "SELECT user_id, photo FROM users WHERE worker_id = ?");
-    mysqli_stmt_bind_param($currentStmt, "i", $original_worker_id);
+    $currentStmt = mysqli_prepare($dbconn, "SELECT user_id, photo FROM users WHERE user_id = ?");
+    mysqli_stmt_bind_param($currentStmt, "i", $user_id);
     mysqli_stmt_execute($currentStmt);
     $currentUser = mysqli_fetch_assoc(mysqli_stmt_get_result($currentStmt));
     if (!$currentUser) {
@@ -295,13 +294,13 @@ if (isset($_POST['update_user'])) {
 
     if ($password === '') {
         $stmt = mysqli_prepare($dbconn,
-            "UPDATE users SET username = ?, worker_id = ?, role = ?, department = ?, status = ?, photo = ? WHERE worker_id = ?");
-        mysqli_stmt_bind_param($stmt, "sissssi", $username, $worker_id, $role, $department, $status, $photoPath, $original_worker_id);
+            "UPDATE users SET username = ?, worker_id = ?, role = ?, department = ?, status = ?, photo = ? WHERE user_id = ?");
+        mysqli_stmt_bind_param($stmt, "sissssi", $username, $worker_id, $role, $department, $status, $photoPath, $user_id);
     } else {
         $passwordHash = password_hash($password, PASSWORD_DEFAULT);
         $stmt = mysqli_prepare($dbconn,
-            "UPDATE users SET username = ?, password = ?, worker_id = ?, role = ?, department = ?, status = ?, photo = ? WHERE worker_id = ?");
-        mysqli_stmt_bind_param($stmt, "ssissssi", $username, $passwordHash, $worker_id, $role, $department, $status, $photoPath, $original_worker_id);
+            "UPDATE users SET username = ?, password = ?, worker_id = ?, role = ?, department = ?, status = ?, photo = ? WHERE user_id = ?");
+        mysqli_stmt_bind_param($stmt, "ssissssi", $username, $passwordHash, $worker_id, $role, $department, $status, $photoPath, $user_id);
     }
 
     if (mysqli_stmt_execute($stmt)) {
@@ -320,7 +319,7 @@ if (isset($_POST['update_user'])) {
                 "Your account was updated by {$actorUsername}."
             );
         }
-        logActivity($dbconn, $_SESSION['user_id'], "User Updated", "User account <strong>" . htmlspecialchars($username, ENT_QUOTES, 'UTF-8') . "</strong> was updated.");
+        logActivity($dbconn, $_SESSION['user_id'], "User Updated", "User account [[{$username}]] was updated.");
         header("Location: user.php");
         exit;
     } else {
@@ -351,7 +350,7 @@ if (isset($_GET['delete_user'])) {
             removeUploadedPhoto($userPhoto['photo'], 'user_photos');
         }
         if (mysqli_stmt_affected_rows($stmt) > 0) {
-            logActivity($dbconn, $_SESSION['user_id'], "User Deleted", "User account <strong>{$deletedName}</strong> was deleted.");
+            logActivity($dbconn, $_SESSION['user_id'], "User Deleted", "User account {$deletedName} was deleted.");
             $_SESSION['toast_flash'] = 'record_deleted';
             sendCrossNotification($dbconn, $_SESSION['role'], $_SESSION['username'], "deleted a user account");
         }

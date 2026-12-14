@@ -22,6 +22,7 @@ $htmlLang = $currentLang === 'bm' ? 'ms' : 'en';
     <title><?= htmlspecialchars($L['log in'], ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body class="login">
     <div class="filter login-language-selector">
@@ -49,9 +50,6 @@ $htmlLang = $currentLang === 'bm' ? 'ms' : 'en';
         <div class="form-box login-form">
             <h1><?= htmlspecialchars($L['log in'], ENT_QUOTES, 'UTF-8') ?></h1>
             <p><?= htmlspecialchars($L['use the form below to log in'], ENT_QUOTES, 'UTF-8') ?></p>
-            <?php if ($loginError !== '') { ?>
-                <p class="login-error" role="alert"><?php echo htmlspecialchars($loginError, ENT_QUOTES, 'UTF-8'); ?></p>
-            <?php } ?>
             <form name="form" method="post" action="loginProcess.php">
                 <p class="outer-placeholder"><?= htmlspecialchars($L['username'], ENT_QUOTES, 'UTF-8') ?></p>
                 <div class="input-box">
@@ -83,5 +81,16 @@ $htmlLang = $currentLang === 'bm' ? 'ms' : 'en';
         <p>&copy; 2026 Hak Cipta Terpelihara Majlis Perbandaran Selayang (MPS)</p>
     </footer>
     <script src="script.js"></script>
+    <?php if ($loginError !== ''): ?>
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: <?= json_encode($L['log in'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+                text: <?= json_encode($loginError, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+                confirmButtonText: <?= json_encode($L['close'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+                confirmButtonColor: '#dc2626'
+            });
+        </script>
+    <?php endif; ?>
 </body>
 </html>

@@ -290,12 +290,14 @@ if (photoCropModal && photoCropButtons.length && photoCropCanvas && photoCropZoo
         button.addEventListener("click", () => {
             const photoInput = button.form?.querySelector('input[type="file"][name="photo"]');
             const file = photoInput?.files?.[0];
-            if (!file || !photoInput) return;
+            const preview = button.querySelector(".photo-preview");
+            const previewSource = preview?.getAttribute("src");
+            if (!photoInput || (!file && !previewSource)) return;
             activeCropButton = button;
             activePhotoInput = photoInput;
-            const imageUrl = URL.createObjectURL(file);
+            const imageUrl = file ? URL.createObjectURL(file) : previewSource;
             cropImage.onload = () => {
-                URL.revokeObjectURL(imageUrl);
+                if (file) URL.revokeObjectURL(imageUrl);
                 const canvasSize = photoCropCanvas.width;
                 cropScale.base = Math.max(canvasSize / cropImage.naturalWidth, canvasSize / cropImage.naturalHeight);
                 cropScale.current = cropScale.base;
@@ -307,7 +309,7 @@ if (photoCropModal && photoCropButtons.length && photoCropCanvas && photoCropZoo
                 cropCancelButton.focus();
             };
             cropImage.onerror = () => {
-                URL.revokeObjectURL(imageUrl);
+                if (file) URL.revokeObjectURL(imageUrl);
                 showToast('<i class="fa-solid fa-circle-xmark"></i> Could not open this photo. Please choose another file.', true);
             };
             cropImage.src = imageUrl;
@@ -386,13 +388,6 @@ if (photoCropModal && photoCropButtons.length && photoCropCanvas && photoCropZoo
         if (event.key === "Escape" && !photoCropModal.hidden) closeCropEditor();
     });
 }
-
-function previewImage(event) {
-        const input = event.target;
-        const nameEl = input.closest('.file-upload').querySelector('.file-upload-name');
-        nameEl.textContent = input.files.length ? input.files[0].name : 'No file chosen';
-    }
-
 
 // ===== Popup modal (only runs on pages that have one) =====
 const modals = document.querySelectorAll(".modal");

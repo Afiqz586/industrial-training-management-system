@@ -131,12 +131,18 @@ $url = function (array $changes) use ($search, $role, $activity) {
                         <tr><td colspan="5"><?= htmlspecialchars($L['no record found']) ?></td></tr>
                         <?php } ?>
                         <?php while ($info = $result->fetch_assoc()) { ?>
+                        <?php
+                        $description = htmlspecialchars($info['description'], ENT_QUOTES, 'UTF-8');
+                        $description = preg_replace_callback('/\[\[(.*?)\]\]/', function ($matches) {
+                            return '<strong>' . $matches[1] . '</strong>';
+                        }, $description);
+                        ?>
                         <tr>
                             <td class="table_td"><?= htmlspecialchars($info['log_id']) ?></td>
                             <td class="table_td"><?= htmlspecialchars($info['worker_id']) ?></td>
                             <td class="table_td"><?= htmlspecialchars($info['username']) ?></td>
                             <td class="table_td"><?= htmlspecialchars($info['role']) ?></td>
-                            <td class="table_td"><?= htmlspecialchars($info['description']) ?></td>
+                            <td class="table_td"><?= $description ?></td>
                             <td class="table_td"><?= htmlspecialchars($info['created_at']) ?></td>
                         </tr>
                         <?php } ?>
