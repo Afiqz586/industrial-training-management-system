@@ -1,5 +1,12 @@
 <?php
 include("dbconn.php");
+session_start();
+if (!isset($_SESSION['user_id'])) {
+    http_response_code(401);
+    echo json_encode(['ok' => false]);
+    exit;
+}
+require __DIR__ . '/includes/auth_check.php';
 date_default_timezone_set('Asia/Kuala_Lumpur');
 header('Content-Type: application/json');
 
