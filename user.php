@@ -137,7 +137,7 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                                     data-status="<?php echo htmlspecialchars($info['status']); ?>"
                                     data-photo="<?php echo htmlspecialchars($info['photo'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
                                     <i class="fa-solid fa-pencil" style="color: rgb(53, 157, 232);"></i></a>
-                                <a href="action.php?delete_user=<?php echo (int)$info['worker_id']; ?>" class="icon-delete" aria-label="Delete <?php echo htmlspecialchars($info['username']); ?>" onclick="return confirm('Are you sure you want to delete this user?')"><i class="fa-solid fa-trash" style="color: rgb(250, 1, 1);"></i></a>
+                                <a href="action.php?delete_user=<?php echo (int)$info['user_id']; ?>" class="icon-delete" aria-label="Delete <?php echo htmlspecialchars($info['username']); ?>" onclick="return confirm('Are you sure you want to delete this user?')"><i class="fa-solid fa-trash" style="color: rgb(250, 1, 1);"></i></a>
                             </div>
                         </td>
                     </tr>

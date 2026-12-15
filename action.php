@@ -41,7 +41,7 @@ function getName($dbconn, $sql, $id) {
 
 const SQL_STUDENT_NAME = "SELECT name FROM students WHERE student_id = ?";
 const SQL_LEAVE_NAME   = "SELECT s.name FROM leave_mc l JOIN students s ON s.student_id = l.student_id WHERE l.leave_mc_id = ?";
-const SQL_USER_NAME    = "SELECT username FROM users WHERE worker_id = ?";
+const SQL_USER_NAME    = "SELECT username FROM users WHERE user_id = ?";
 
 function savePhotoUpload(?array $upload, string $folder): ?string
 {
@@ -199,11 +199,28 @@ function createAccountNotification(mysqli $dbconn, int $recipientUserId, string 
 
 // ===== Add User =====
 if (isset($_POST['add_user'])) {
+    // 1. Check the logged-in user's role FIRST
+    $currentUserRole = $_SESSION['role'] ?? '';
+    $allowedCreators = ['Super Admin']; // Add other authorized roles here if needed
+
+    if (!in_array($currentUserRole, $allowedCreators, true)) {
+        http_response_code(403); // 403 Forbidden
+        exit("Access denied: You do not have permission to add users.");
+    }
+
     $username  = trim($_POST['username'] ?? '');
     $worker_id = filter_var($_POST['worker_id'] ?? '', FILTER_VALIDATE_INT);
     $password  = $_POST['password'] ?? '';
     $department = trim($_POST['department'] ?? '');
     $role      = $_POST['role'] ?? '';
+
+    $check = mysqli_prepare($dbconn, "SELECT user_id FROM users WHERE worker_id = ?");
+    mysqli_stmt_bind_param($check, "i", $worker_id);
+    mysqli_stmt_execute($check);
+    if (mysqli_fetch_assoc(mysqli_stmt_get_result($check))) {
+        http_response_code(409);
+        exit("That Worker ID is already in use.");
+    }
 
     if ($username === '' || $worker_id === false || $worker_id < 1 || $password === '' ||
         !in_array($department, $allowedDepartments, true) ||
@@ -320,21 +337,22 @@ if (isset($_POST['update_user'])) {
             );
         }
         logActivity($dbconn, $_SESSION['user_id'], "User Updated", "User account [[{$username}]] was updated.");
-        header("Location: user.php");
-        exit;
-    } else {
-        removeUploadedPhoto($newPhotoPath, 'user_photos');
-        die("Error: " . mysqli_stmt_error($stmt));
-    }
-}
-
-// ===== Delete User =====
-if (isset($_GET['delete_user'])) {
-    $worker_id = filter_var($_GET['delete_user'], FILTER_VALIDATE_INT);
-    if ($worker_id === false || $worker_id < 1) {
+    
+    if (isset($_GET['delete_user'])) {
+    $user_id = filter_var($_GET['delete_user'], FILTER_VALIDATE_INT);
+    if ($user_id === false || $user_id < 1) {
         http_response_code(400);
         exit("Invalid user ID.");
     }
+
+    $photoStmt = mysqli_prepare($dbconn, "SELECT photo FROM users WHERE user_id = ?");
+    mysqli_stmt_bind_param($photoStmt, "i", $user_id);
+    mysqli_stmt_execute($photoStmt);
+    $userPhoto = mysqli_fetch_assoc(mysqli_stmt_get_result($photoStmt));
+
+    $deletedName = getName($dbconn, SQL_USER_NAME, $user_id);
+    $stmt = mysqli_prepare($dbconn, "DELETE FROM users WHERE user_id = ?");
+    mysqli_stmt_bind_param($stmt, "i", $user_id);
 
     $photoStmt = mysqli_prepare($dbconn, "SELECT photo FROM users WHERE worker_id = ?");
     mysqli_stmt_bind_param($photoStmt, "i", $worker_id);
