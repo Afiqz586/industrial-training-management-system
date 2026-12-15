@@ -522,6 +522,13 @@ if (isset($_GET['delete_leave'])) {
 
 // ===== Add Student =====
 if (isset($_POST['add'])) {
+    $start = $_POST['start_date'] ?? '';
+    $end   = $_POST['end_date'] ?? '';
+    if ($start === '' || $end === '' || $end < $start) {
+        $_SESSION['toast_flash'] = 'invalid_dates';
+        header("Location: students.php");
+        exit;
+    }
     $photoPath = savePhotoUpload($_FILES['photo'] ?? null, 'student_photos');
     $stmt = mysqli_prepare($dbconn,
         "INSERT INTO students (name, ic_no, student_no, course, institution, department, phone, email, supervisor, start_date, end_date, status, photo)
@@ -548,6 +555,13 @@ if (isset($_POST['add'])) {
 
 // ===== Edit Student =====
 if (isset($_POST['update'])) {
+    $start = $_POST['start_date'] ?? '';
+    $end   = $_POST['end_date'] ?? '';
+    if ($start === '' || $end === '' || $end < $start) {
+        $_SESSION['toast_flash'] = 'invalid_dates';
+        header("Location: students.php");
+        exit;
+    }
     $studentId = filter_var($_POST['student_id'] ?? '', FILTER_VALIDATE_INT);
     if ($studentId === false || $studentId < 1) {
         http_response_code(400);

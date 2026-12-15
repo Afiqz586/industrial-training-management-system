@@ -202,6 +202,25 @@ function showToast(msg, isError = false) {
     toastBox.appendChild(toast);
 }
 
+function showDateAlert() {
+    Swal.fire({
+        icon: 'error',
+        title: 'Invalid dates',
+        text: 'End date must be on or after the start date.',
+        confirmButtonText: 'OK'
+    });
+}
+
+// stop the form before it is sent when the end date is before the start date
+document.addEventListener('submit', function (e) {
+    const start = e.target.querySelector('[name="start_date"]');
+    const end = e.target.querySelector('[name="end_date"]');
+    if (start && end && start.value && end.value && end.value < start.value) {
+        e.preventDefault();
+        showDateAlert();
+    }
+});
+
 function saveAll() {
     const records = [...document.querySelectorAll(".status-btn")].map(b => ({
         student_id: b.dataset.id,
