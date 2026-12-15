@@ -21,6 +21,7 @@ if (!isset($_SESSION['user_id'], $_SESSION['username'], $_SESSION['role'])) {
 }
 
 include_once __DIR__ . '/../dbconn.php';
+require __DIR__ . '/auth_check.php';
 
 $photoStmt = mysqli_prepare($dbconn, "SELECT photo FROM users WHERE user_id = ?");
 mysqli_stmt_bind_param($photoStmt, "i", $_SESSION['user_id']);

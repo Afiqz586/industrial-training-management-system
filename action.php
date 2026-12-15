@@ -16,6 +16,8 @@ if (!isset($_SESSION['user_id'], $_SESSION['username'], $_SESSION['role'])) {
     exit;
 }
 
+require __DIR__ . '/includes/auth_check.php';
+
 require_once __DIR__ . DIRECTORY_SEPARATOR . 'language.php';
 
 $allowedDepartments = [];
@@ -286,6 +288,10 @@ if (isset($_POST['update_user'])) {
         http_response_code(400);
         exit("Enter valid user details.");
     }
+        if ($user_id === (int) $_SESSION['user_id'] && ($status !== 'Active' || $role !== $_SESSION['role'])) {
+        http_response_code(400);
+        exit("You cannot deactivate or change the role of your own account.");
+    }
 
     $currentStmt = mysqli_prepare($dbconn, "SELECT user_id, photo FROM users WHERE user_id = ?");
     mysqli_stmt_bind_param($currentStmt, "i", $user_id);
@@ -337,12 +343,24 @@ if (isset($_POST['update_user'])) {
             );
         }
         logActivity($dbconn, $_SESSION['user_id'], "User Updated", "User account [[{$username}]] was updated.");
-    
-    if (isset($_GET['delete_user'])) {
+            header("Location: user.php");
+        exit;
+    } else {
+        removeUploadedPhoto($newPhotoPath, 'user_photos');
+        die("Error: " . mysqli_stmt_error($stmt));
+    }
+}
+
+// ===== Delete User =====
+if (isset($_GET['delete_user'])) {
     $user_id = filter_var($_GET['delete_user'], FILTER_VALIDATE_INT);
     if ($user_id === false || $user_id < 1) {
         http_response_code(400);
         exit("Invalid user ID.");
+    }
+    if ($user_id === (int) $_SESSION['user_id']) {
+        http_response_code(400);
+        exit("You cannot delete your own account.");
     }
 
     $photoStmt = mysqli_prepare($dbconn, "SELECT photo FROM users WHERE user_id = ?");
@@ -353,15 +371,6 @@ if (isset($_POST['update_user'])) {
     $deletedName = getName($dbconn, SQL_USER_NAME, $user_id);
     $stmt = mysqli_prepare($dbconn, "DELETE FROM users WHERE user_id = ?");
     mysqli_stmt_bind_param($stmt, "i", $user_id);
-
-    $photoStmt = mysqli_prepare($dbconn, "SELECT photo FROM users WHERE worker_id = ?");
-    mysqli_stmt_bind_param($photoStmt, "i", $worker_id);
-    mysqli_stmt_execute($photoStmt);
-    $userPhoto = mysqli_fetch_assoc(mysqli_stmt_get_result($photoStmt));
-
-    $deletedName = getName($dbconn, SQL_USER_NAME, $worker_id);
-    $stmt = mysqli_prepare($dbconn, "DELETE FROM users WHERE worker_id = ?");
-    mysqli_stmt_bind_param($stmt, "i", $worker_id);
 
     if (mysqli_stmt_execute($stmt)) {
         if ($userPhoto) {
