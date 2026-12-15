@@ -179,27 +179,16 @@ const editstudentMsg = '<i class="fa-solid fa-circle-check"></i> Student details
 const editcancelMsg = '<i class="fa-solid fa-circle-xmark"></i> Edit cancelled';
 
 function showToast(msg, isError = false) {
-    const toastBox = document.getElementById('toastBox');
-    if (!toastBox) return;
-
-    const toast = document.createElement('div');
-    toast.classList.add('toast');
-    if (isError) toast.classList.add('error');
-    toast.setAttribute('role', isError ? 'alert' : 'status');
-
-    const message = document.createElement('span');
-    message.classList.add('toast-message');
-    message.innerHTML = msg;
-
-    const closeButton = document.createElement('button');
-    closeButton.classList.add('toast-close');
-    closeButton.type = 'button';
-    closeButton.setAttribute('aria-label', 'Dismiss notification');
-    closeButton.textContent = '×';
-    closeButton.addEventListener('click', () => toast.remove());
-
-    toast.append(message, closeButton);
-    toastBox.appendChild(toast);
+    Swal.fire({
+        toast: true,
+        position: 'top-end',
+        icon: isError ? 'error' : 'success',
+        title: msg.replace(/<i[^>]*><\/i>\s*/g, ''),
+        showConfirmButton: false,
+        showCloseButton: true,
+        timer: 3000,
+        timerProgressBar: true
+    });
 }
 
 function showDateAlert() {

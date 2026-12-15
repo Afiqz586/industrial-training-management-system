@@ -62,7 +62,7 @@ $toastFlash = $_SESSION['toast_flash'] ?? null;
 unset($_SESSION['toast_flash']);
 ?>
 
-        <div id="toastBox"></div>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
         <div class="notification">
             <button id="notif-btn" class="notification-button" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notificationDropdown">
              <i class="fa-regular fa-bell" style="color: rgb(101, 97, 97);"></i>
