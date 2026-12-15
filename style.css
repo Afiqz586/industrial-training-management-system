@@ -1615,3 +1615,8 @@ a.dropdown-item:hover {
   padding: 0;
   border: none;
 }
+
+/* show SweetAlert pop-ups above the popup forms */
+.swal2-container {
+    z-index: 5000 !important;
+}
