@@ -272,6 +272,10 @@ if (isset($_POST['add_user'])) {
 
 // ===== Edit User =====
 if (isset($_POST['update_user'])) {
+        if ($_SESSION['role'] !== 'Super Admin') {
+        http_response_code(403);
+        exit("Access denied.");
+    }
     $username  = trim($_POST['username'] ?? '');
     $worker_id = filter_var($_POST['worker_id'] ?? '', FILTER_VALIDATE_INT);
     $user_id = filter_var($_POST['user_id'] ?? '', FILTER_VALIDATE_INT);
@@ -353,6 +357,10 @@ if (isset($_POST['update_user'])) {
 
 // ===== Delete User =====
 if (isset($_GET['delete_user'])) {
+        if ($_SESSION['role'] !== 'Super Admin') {
+        http_response_code(403);
+        exit("Access denied.");
+    }
     $user_id = filter_var($_GET['delete_user'], FILTER_VALIDATE_INT);
     if ($user_id === false || $user_id < 1) {
         http_response_code(400);

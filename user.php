@@ -1,5 +1,10 @@
 <?php
 include("dbconn.php");
+session_start();
+if (($_SESSION['role'] ?? '') !== 'Super Admin') {
+    header("Location: login.php");
+    exit;
+}
 include_once("language.php");
 $limit  = 10;
 $page   = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
