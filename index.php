@@ -14,7 +14,6 @@ $username = $_SESSION['username'];
 $limit  = 5;
 $page   = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
 $offset = ($page - 1) * $limit;
-$page   = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
 $search = trim($_GET['search'] ?? '');
 $like   = "%$search%";
 
@@ -28,16 +27,18 @@ $counts = mysqli_fetch_assoc(mysqli_query($dbconn,
 $studentCountResult = mysqli_query($dbconn, "SELECT COUNT(*) AS total_students FROM students");
 $totalStudents = (int) mysqli_fetch_assoc($studentCountResult)['total_students'];
 
+// today's attendance for ongoing students only (not marked = absent)
 $stmt = mysqli_prepare($dbconn,
-    "SELECT COUNT(*) AS total_absentstudents
-     FROM attendance
-     WHERE `date` = ? AND status = 'Absent'");
+    "SELECT COALESCE(SUM(a.status = 'Present'), 0) AS present,
+            COALESCE(SUM(a.status IS NULL OR a.status = 'Absent'), 0) AS absent
+     FROM students s
+     LEFT JOIN attendance a ON a.student_id = s.student_id AND a.date = ?
+     WHERE s.status = 'Ongoing'");
 mysqli_stmt_bind_param($stmt, "s", $today);
 mysqli_stmt_execute($stmt);
-$studentAbsentCount = (int) mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['total_absentstudents'];
-
-
-$studentPresentCount = $totalStudents - $studentAbsentCount;
+$attendanceToday = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+$studentPresentCount = (int) $attendanceToday['present'];
+$studentAbsentCount  = (int) $attendanceToday['absent'];
 
 $from  = "FROM leave_mc l JOIN students s ON s.student_id = l.student_id";
 $where = "WHERE CONCAT_WS(' ', l.leave_mc_id, s.student_no, s.name, s.department, l.type, l.start_date, l.end_date, l.remarks) LIKE ?";

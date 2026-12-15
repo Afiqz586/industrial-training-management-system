@@ -23,7 +23,7 @@ $like = "%$search%";
 $from  = "FROM activity_logs a JOIN users u ON u.user_id = a.user_id";
 $where = "WHERE CONCAT_WS(' ', a.log_id, u.worker_id, u.username, u.role, a.activity, a.description, a.created_at) LIKE ?
           AND (? = '' OR u.role = ?)
-          AND (? = '' OR a.activity LIKE CONCAT(?, '%'))";
+          AND (? = '' OR a.activity LIKE CONCAT('%', ?, '%'))";
 // If activity column stores e.g. "Add Student", use this line instead:
 // AND (? = '' OR a.activity LIKE CONCAT(?, '%'))
 
