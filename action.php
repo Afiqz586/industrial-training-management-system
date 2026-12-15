@@ -578,6 +578,7 @@ if (isset($_POST['update'])) {
     if (mysqli_stmt_execute($stmt)) {
         if (mysqli_stmt_affected_rows($stmt) > 0) {
             $studentName = htmlspecialchars(trim($_POST['name'] ?? ''), ENT_QUOTES, 'UTF-8');
+            $_SESSION['toast_flash'] = 'student_updated';
             logActivity($dbconn, $_SESSION['user_id'], 'Update Student', "Updated student details [$studentName]");
             sendCrossNotification($dbconn, $_SESSION['role'], $_SESSION['username'], "updated student details");
         }

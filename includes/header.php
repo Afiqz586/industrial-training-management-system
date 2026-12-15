@@ -92,6 +92,9 @@ unset($_SESSION['toast_flash']);
                         case "student_added":
                             showToast(addstudentMsg);
                             break;
+                        case "student_updated":
+                            showToast(editstudentMsg);
+                            break;
                         case "record_deleted":
                             showToast(deleteRecordMsg);
                             break;

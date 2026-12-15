@@ -311,7 +311,7 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                         <option value="Ongoing"><?= htmlspecialchars($L['ongoing']) ?></option>
                         <option value="Completed"><?= htmlspecialchars($L['completed']) ?></option>
                     </select>
-                    <select name="department" required>
+                    <select name="department" data-field="department" required>
                         <option value="" disabled selected><?= htmlspecialchars($L['department']) ?></option>
                         <?php foreach ($departmentKeys as $departmentKey) { ?>
                         <option value="<?= htmlspecialchars($departmentKey, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($L[$departmentKey] ?? $departmentKey, ENT_QUOTES, 'UTF-8') ?></option>
@@ -325,7 +325,7 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                     </span>
                 </div>
             <div class="form-buttons">
-                <button onclick="showToast(editstudentMsg); setTimeout(() => this.form.requestSubmit(this), 1500); return false;" type="submit" class="btnedit" name="update"><?= htmlspecialchars($L['update']) ?></button>
+                <button type="submit" class="btnedit" name="update"><?= htmlspecialchars($L['update']) ?></button>
                 <button type="button" onclick="showToast(editcancelMsg, true); setTimeout(() => { window.location.href = 'students.php'; }, 1500);" class="btncancel"><?= htmlspecialchars($L['cancel']) ?></button>
         </div>
             </form>

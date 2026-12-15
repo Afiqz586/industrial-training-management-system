@@ -13,6 +13,8 @@ $username = $_SESSION['username'];
 
 $limit  = 5;
 $page   = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
+$offset = ($page - 1) * $limit;
+$page   = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
 $search = trim($_GET['search'] ?? '');
 $like   = "%$search%";
 
