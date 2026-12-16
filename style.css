@@ -1623,3 +1623,23 @@ a.dropdown-item:hover {
 .swal2-container {
     z-index: 5000 !important;
 }
+
+/* ========== PHONE LAYOUT ========== */
+@media (max-width: 600px) {
+    .sidebar, .sidebar.collapsed { width: 56px; }
+    .sidebar .menu-text, .sidebar .sidebar-header .header-logo, .sidebar .sidebar-toggle { display: none; }
+    .sidebar .sidebar-header { padding: 20px 0; border: none; }
+    .sidebar .sidebar-content { padding: 70px 6px 20px; }
+    .sidebar .menu-link { justify-content: center; padding: 12px 0; }
+    .main-content { padding: 10px 12px; }
+    .table-list td { word-break: normal; }
+    .toolbar { flex-wrap: wrap; }
+    .search-bar { width: 100%; }
+    .search-bar input { width: 100%; box-sizing: border-box; height: auto; }
+    .search-bar > i { display: none; }
+    .dash-card { min-width: 0; flex: 1 1 100%; margin-bottom: 0; }
+    .login .wrapper { height: auto; min-height: 0; }
+    .login .login-side { flex: none; flex-direction: column; }
+    .login .login-logo, .login .login-side-text, .login .login-side .description { position: static; margin: 0; }
+    .login .form-box.login-form { height: auto; }
+}
