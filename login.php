@@ -64,6 +64,7 @@ $htmlLang = $currentLang === 'bm' ? 'ms' : 'en';
                         <i class="fa-regular fa-eye" aria-hidden="true"></i>
                     </button>
                 </div>
+                <div class="forgot-pass"></div>
                 <p style="cursor: default;">
                  <?= htmlspecialchars($L['forgot password help'], ENT_QUOTES, 'UTF-8') ?>
                 </p>

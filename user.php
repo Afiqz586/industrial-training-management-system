@@ -161,7 +161,7 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                             </button>
                             <input type="text" name="username" placeholder="<?= htmlspecialchars($L['username']) ?>" required>
                             <input type="text" name="worker_id" placeholder="<?= htmlspecialchars($L['worker ID']) ?>" required>
-                           `<input type="password" name="password" autocomplete="new-password" required>
+                           `<input type="password" name="password" autocomplete="new-password" placeholder="<?= htmlspecialchars($L['password']) ?>" required>
                             <select name="department" required>
                                 <option value="" disabled selected><?= htmlspecialchars($L['department']) ?></option>
                                 <?php foreach ($departmentKeys as $departmentKey) { ?>
