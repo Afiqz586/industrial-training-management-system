@@ -98,6 +98,9 @@ unset($_SESSION['toast_flash']);
                         case "invalid_dates":
                             showDateAlert();
                             break;
+                        case "student_has_records":
+                            showHasRecordsAlert();
+                            break;
                         case "record_deleted":
                             showToast(deleteRecordMsg);
                             break;

@@ -616,20 +616,19 @@ if (isset($_GET['delete'])) {
         exit("Invalid student ID.");
     }
 
-    $studentName = getName($dbconn, SQL_STUDENT_NAME, $student_id);
-    $stmt = mysqli_prepare($dbconn, "DELETE FROM students WHERE student_id=?");
-    mysqli_stmt_bind_param($stmt, "i", $student_id);
+       $studentName = getName($dbconn, SQL_STUDENT_NAME, $student_id);
 
-    if (mysqli_stmt_execute($stmt)) {
-        if (mysqli_stmt_affected_rows($stmt) > 0) {
-            logActivity($dbconn, $_SESSION['user_id'], 'Delete Student', "Deleted a student [$studentName]");
-
-            $_SESSION['toast_flash'] = 'record_deleted';
-            sendCrossNotification($dbconn, $_SESSION['role'], $_SESSION['username'], "deleted a student record");
-        }
+    // block delete when the student has leave/MC or attendance records
+    $check = mysqli_prepare($dbconn,
+        "SELECT (SELECT COUNT(*) FROM leave_mc WHERE student_id = ?)
+              + (SELECT COUNT(*) FROM attendance WHERE student_id = ?)");
+    mysqli_stmt_bind_param($check, "ii", $student_id, $student_id);
+    mysqli_stmt_execute($check);
+    if (mysqli_fetch_row(mysqli_stmt_get_result($check))[0] > 0) {
+        $_SESSION['toast_flash'] = 'student_has_records';
         header("Location: students.php");
         exit;
-    } else {
-        die("Error: " . mysqli_stmt_error($stmt));
     }
+
+    $stmt = mysqli_prepare($dbconn, "DELETE FROM students WHERE student_id=?");
 }

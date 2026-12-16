@@ -200,6 +200,15 @@ function showDateAlert() {
     });
 }
 
+function showHasRecordsAlert() {
+    Swal.fire({
+        icon: 'error',
+        title: 'Cannot delete student',
+        text: 'This student has attendance or leave/MC records. Set the status to Completed instead.',
+        confirmButtonText: 'OK'
+    });
+}
+
 // stop the form before it is sent when the end date is before the start date
 document.addEventListener('submit', function (e) {
     const start = e.target.querySelector('[name="start_date"]');
