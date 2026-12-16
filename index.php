@@ -24,7 +24,7 @@ $counts = mysqli_fetch_assoc(mysqli_query($dbconn,
             COALESCE(SUM(type = 'Leave'), 0) AS leave_count
      FROM leave_mc"));
 
-$studentCountResult = mysqli_query($dbconn, "SELECT COUNT(*) AS total_students FROM students");
+$studentCountResult = mysqli_query($dbconn, "SELECT COUNT(*) AS total_students FROM students WHERE status = 'Ongoing'");
 $totalStudents = (int) mysqli_fetch_assoc($studentCountResult)['total_students'];
 
 // today's attendance for ongoing students only (not marked = absent)
@@ -134,6 +134,7 @@ $result = mysqli_stmt_get_result($stmt);
                     <?php } ?>
                 </tbody>
             </table>
+        </div>
     </main>
 </div>
 
