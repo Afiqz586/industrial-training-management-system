@@ -129,7 +129,7 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                                     data-worker_id="<?php echo htmlspecialchars((int)$info['worker_id']); ?>"
                                     data-role="<?php echo htmlspecialchars($info['role']); ?>"
                                     data-role_display="<?php echo htmlspecialchars($info['role'] === 'Chief Clerk' ? $L['chief clerk'] : ($info['role'] === 'Super Admin' ? $L['super admin'] : $info['role'])); ?>"
-                                    data-department="<?php echo htmlspecialchars($L[strtolower(trim((string) $info['department']))] ?? $info['department'], ENT_QUOTES, 'UTF-8'); ?>"
+                                    data-department="<?php echo htmlspecialchars($L[trim((string) $info['department'])], ENT_QUOTES, 'UTF-8'); ?>"
                                     data-status="<?php echo htmlspecialchars($info['status']); ?>"
                                     data-status_display="<?php echo htmlspecialchars($info['status'] === 'Active' ? $L['active'] : $L['inactive']); ?>"
                                     data-photo="<?php echo htmlspecialchars($info['photo'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"><i class="fa-solid fa-eye" style="color: rgb(147, 156, 151);"></i></a>
@@ -138,7 +138,7 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                                     data-username="<?php echo htmlspecialchars($info['username']); ?>"
                                     data-worker_id="<?php echo htmlspecialchars((int)$info['worker_id']); ?>"
                                     data-role="<?php echo htmlspecialchars($info['role']); ?>"
-                                    data-department="<?php echo htmlspecialchars($info['department']); ?>"
+                                    data-department="<?php echo htmlspecialchars($L[trim((string) $info['department'])], ENT_QUOTES, 'UTF-8'); ?>"
                                     data-status="<?php echo htmlspecialchars($info['status']); ?>"
                                     data-photo="<?php echo htmlspecialchars($info['photo'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
                                     <i class="fa-solid fa-pencil" style="color: rgb(53, 157, 232);"></i></a>
@@ -154,7 +154,7 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                 <div class ="wrapper">
                     <div class="form-wrapper">
                         <h1><?= htmlspecialchars($L['add user']) ?></h1>
-                        <form method="POST" action="action.php" enctype="multipart/form-data">
+                        <form method="POST" action="action.php" enctype="multipart/form-data" autocomplete="off">
                             <button type="button" class="photo-preview-button" aria-label="Adjust user photo crop" hidden>
                                 <img class="photo-preview" alt="Selected user photo">
                                 <span>Click photo to adjust crop</span>
