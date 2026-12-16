@@ -110,8 +110,8 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                         <td class="table_td"><?php echo htmlspecialchars($info['name']); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($info['institution']); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($info['department']); ?></td>
-                        <td class="table_td"><?php echo htmlspecialchars($info['start_date']); ?></td>
-                        <td class="table_td"><?php echo htmlspecialchars($info['end_date']); ?></td>
+                        <td class="table_td nowrap"><?php echo htmlspecialchars($info['start_date']); ?></td>
+                        <td class="table_td nowrap"><?php echo htmlspecialchars($info['end_date']); ?></td>
                         <td class="table_td">
                         <?php if ($info['status'] == 'Ongoing'): ?>
                             <span class="status-badge ongoing"><?= htmlspecialchars($L['ongoing']) ?></span>

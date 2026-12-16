@@ -648,6 +648,8 @@ a.dropdown-item:hover {
     border-bottom: 1px solid #ddd;
     font-size: 13px;
     word-break: break-word; 
+    .table-list th, .table_th, .table-list td { font-size: 12px; padding: 10px 6px; }
+    .table-list td.nowrap, .status-badge { white-space: nowrap; }
 }
 
 #studentDetailsModal .modal-content {
