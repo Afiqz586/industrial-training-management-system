@@ -114,7 +114,7 @@ $result = mysqli_stmt_get_result($stmt);
                 </thead>
                 <tbody>
                     <?php if ($result->num_rows === 0) { ?>
-                    <tr><td colspan="7"><?= htmlspecialchars($L['no record found']) ?></td></tr>
+                    <tr><td colspan="6"><?= htmlspecialchars($L['no record found']) ?></td></tr>
                     <?php } ?>
                     <?php while ($info = $result->fetch_assoc()) { ?>
                     <tr>
@@ -123,7 +123,7 @@ $result = mysqli_stmt_get_result($stmt);
                         <td class="table_td"><?php echo htmlspecialchars($info['username']); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($info['role']); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($info['activity']); ?></td>
-                        <td class="table_td"><?php echo htmlspecialchars($info['description']); ?></td>
+                        <td class="table_td"><?= preg_replace('/\[\[(.*?)\]\]/', '<strong>$1</strong>', htmlspecialchars($info['description'], ENT_QUOTES, 'UTF-8')) ?></td>
                     </tr>
                     <?php } ?>
                 </tbody>

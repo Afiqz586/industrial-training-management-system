@@ -15,7 +15,7 @@ if (!in_array($role, ['', 'Chief Clerk', 'Super Admin'], true)) {
 }
 $like   = "%$search%";
 
-$where = "WHERE CONCAT_WS(' ', user_id, username, password, worker_id, role) LIKE ?
+$where = "WHERE CONCAT_WS(' ', user_id, username, worker_id, role) LIKE ?
           AND (? = '' OR role = ?)";
 
 $stmt = mysqli_prepare($dbconn, "SELECT COUNT(*) FROM users $where");

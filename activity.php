@@ -127,13 +127,13 @@ $url = function (array $changes) use ($search, $role, $activity) {
                             <th class="table_th"><?= htmlspecialchars($L['worker ID']) ?></th>
                             <th class="table_th"><?= htmlspecialchars($L['username']) ?></th>
                             <th class="table_th"><?= htmlspecialchars($L['role']) ?></th>
-                            <th class="table_th"><?= htmlspecialchars($L['activity']) ?></th>
+                            <th class="table_th"><?= htmlspecialchars($L['description']) ?></th>
                             <th class="table_th"><?= htmlspecialchars($L['date']) ?></th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php if ($result->num_rows === 0) { ?>
-                        <tr><td colspan="5"><?= htmlspecialchars($L['no record found']) ?></td></tr>
+                        <tr><td colspan="6"><?= htmlspecialchars($L['no record found']) ?></td></tr>
                         <?php } ?>
                         <?php while ($info = $result->fetch_assoc()) { ?>
                         <?php
