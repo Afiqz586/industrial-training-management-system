@@ -42,8 +42,8 @@ $activeUsersResult = mysqli_query($dbconn,
 $totalactiveUsers = (int) mysqli_fetch_assoc($activeUsersResult)['total_active_users'];
 
 
-$from  = "FROM activity_logs a JOIN users u ON u.user_id = a.user_id";
-$where = "WHERE CONCAT_WS(' ', u.user_id, u.worker_id, u.username, u.role, a.log_id, a.activity, a.description) LIKE ?";
+$from  = "FROM activity_logs a";
+$where = "WHERE CONCAT_WS(' ', a.user_id, a.worker_id, a.username, a.role, a.log_id, a.activity, a.description) LIKE ?";
 
 $stmt = mysqli_prepare($dbconn, "SELECT COUNT(*) $from $where");
 mysqli_stmt_bind_param($stmt, "s", $like);
@@ -51,7 +51,7 @@ mysqli_stmt_execute($stmt);
 $total_rows = mysqli_fetch_row(mysqli_stmt_get_result($stmt))[0];
 
 
-$stmt = mysqli_prepare($dbconn, "SELECT a.*,u.worker_id, u.username, u.role $from $where ORDER BY a.log_id DESC LIMIT ? OFFSET ?");
+$stmt = mysqli_prepare($dbconn, "SELECT a.* $from $where ORDER BY a.log_id DESC LIMIT ? OFFSET ?");
 mysqli_stmt_bind_param($stmt, "sii", $like, $limit, $offset);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);

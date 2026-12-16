@@ -20,9 +20,9 @@ if (!in_array($activity, ['', 'Add', 'Update', 'Delete', 'Create'], true)) {
 
 $like = "%$search%";
 
-$from  = "FROM activity_logs a JOIN users u ON u.user_id = a.user_id";
-$where = "WHERE CONCAT_WS(' ', a.log_id, u.worker_id, u.username, u.role, a.activity, a.description, a.created_at) LIKE ?
-          AND (? = '' OR u.role = ?)
+$from  = "FROM activity_logs a";
+$where = "WHERE CONCAT_WS(' ', a.log_id, a.worker_id, a.username, a.role, a.activity, a.description, a.created_at) LIKE ?
+          AND (? = '' OR a.role = ?)
           AND (? = '' OR a.activity LIKE CONCAT('%', ?, '%'))";
 // If activity column stores e.g. "Add Student", use this line instead:
 // AND (? = '' OR a.activity LIKE CONCAT(?, '%'))
@@ -38,7 +38,7 @@ if ($page > $total_pages) $page = $total_pages;
 $offset = ($page - 1) * $limit;
 
 // SELECT
-$stmt = mysqli_prepare($dbconn, "SELECT a.*, u.worker_id, u.username, u.role $from $where ORDER BY a.log_id DESC LIMIT ? OFFSET ?");
+$stmt = mysqli_prepare($dbconn, "SELECT a.* $from $where ORDER BY a.log_id DESC LIMIT ? OFFSET ?");
 mysqli_stmt_bind_param($stmt, "sssssii", $like, $role, $role, $activity, $activity, $limit, $offset);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);

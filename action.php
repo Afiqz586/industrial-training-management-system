@@ -25,12 +25,13 @@ foreach ($departmentKeys as $departmentKey) {
     $allowedDepartments[] = $lang['en'][$departmentKey];
 }
 function logActivity($dbconn, $user_id, $activity, $description) {
+    // copy the user's details into the log, so they stay after the user is deleted
     $stmt = mysqli_prepare($dbconn,
-        "INSERT INTO activity_logs (user_id, activity, description) VALUES (?, ?, ?)");
-    mysqli_stmt_bind_param($stmt, "iss", $user_id, $activity, $description);
+        "INSERT INTO activity_logs (user_id, activity, description, worker_id, username, role)
+         SELECT user_id, ?, ?, worker_id, username, role FROM users WHERE user_id = ?");
+    mysqli_stmt_bind_param($stmt, "ssi", $activity, $description, $user_id);
     mysqli_stmt_execute($stmt);
 }
-
 // Look up a single name by ID (returns escaped text, safe for the activity log)
 function getName($dbconn, $sql, $id) {
     $stmt = mysqli_prepare($dbconn, $sql);
