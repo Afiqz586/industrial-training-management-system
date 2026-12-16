@@ -153,11 +153,11 @@ function toggleStatus(button) {
     if (button.classList.contains("absent")) {
         button.classList.remove("absent");
         button.classList.add("present");
-        button.innerHTML = "✓ Present";
+        button.textContent = "✓ " + button.closest(".table-list").dataset.present;
     } else {
         button.classList.remove("present");
         button.classList.add("absent");
-        button.innerHTML = "✕ Absent";
+        button.textContent = "✕ " + button.closest(".table-list").dataset.absent;
     }
     unsaved = true;
     setSaveStatus("Unsaved changes", "#d97706");

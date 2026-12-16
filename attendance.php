@@ -2,7 +2,7 @@
 include("dbconn.php");
 date_default_timezone_set('Asia/Kuala_Lumpur');
 $today  = date('Y-m-d');
-$limit  = 10;
+$limit  = 1000;
 $page   = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
 $search = trim($_GET['search'] ?? '');
 $status = $_GET['status'] ?? '';
@@ -91,7 +91,7 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                 </form>
         </div>
         
-        <div class="table-list" id="studentList">
+        <div class="table-list" id="studentList" data-present="<?= htmlspecialchars($L['present']) ?>" data-absent="<?= htmlspecialchars($L['absent']) ?>">
             <table border="1">
                 <thead>
                     <tr>
