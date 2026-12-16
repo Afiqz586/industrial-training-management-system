@@ -122,7 +122,8 @@ $lang = [
         'industrial training management system' => 'Industrial Training Management System',
         'ITMS' => 'ITMS',
         'use the form below to log in' => 'Use the form below to log in',
-        'forgot password help' => 'Forgot password? Contact your Admin.',
+        'forgot password?' => 'Forgot Password?',
+        'forgot password help' => 'Please contact your Super Admin to reset your password.',
         'login security note' => 'For authorized users only. All activity is recorded.',
         'system_description' => 'Industrial Training Student Attendance and Information Management',
     ],
@@ -248,7 +249,8 @@ $lang = [
         'industrial training management system' => 'Sistem Pengurusan Latihan Industri',
         'ITMS' => 'ITMS',
         'use the form below to log in' => 'Gunakan borang di bawah untuk log masuk',
-        'forgot password help' => 'Lupa kata laluan? Hubungi Admin anda.',
+        'forgot password?' => 'Lupa Kata Laluan?',
+        'forgot password help' => 'Sila hubungi Super Admin untuk menetapkan semula kata laluan anda.',
         'login security note' => 'Untuk pengguna yang dibenarkan sahaja. Semua aktiviti direkodkan.',
         'system_description' => 'Pengurusan kehadiran dan maklumat pelajar latihan industri'
     ]
