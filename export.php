@@ -51,13 +51,17 @@ if ($type === 'attendance' && $range === 'today') {
          ORDER BY l.start_date ASC, s.student_no ASC");
     mysqli_stmt_bind_param($stmt, "ss", $to, $from);
 } elseif ($type === 'student') {
+    $status = $_GET['status'] ?? '';
+    if (!in_array($status, ['Ongoing', 'Completed'], true)) {
+        $status = '';
+    }
     $header = [$L['student no'], $L['name'], $L['institution'], $L['department'], $L['start date'], $L['end date'], $L['status']];
     $stmt = mysqli_prepare($dbconn,
-        "SELECT s.student_no, s.name, s.institution, s.department, s.start_date, s.end_date, s.status
-        FROM students s
-        WHERE s.start_date <= ? AND s.end_date >= ?
-        ORDER BY s.start_date ASC, s.student_no ASC");
-    mysqli_stmt_bind_param($stmt, "ss", $to, $from);
+        "SELECT student_no, name, institution, department, start_date, end_date, status
+         FROM students
+         WHERE (? = '' OR status = ?)
+         ORDER BY student_no ASC");
+    mysqli_stmt_bind_param($stmt, "ss", $status, $status);
 } else {
     http_response_code(404);
     exit("Unknown export type.");
@@ -83,7 +87,9 @@ fputcsv($out, $header);
 while ($row = mysqli_fetch_assoc($result)) {
     $row['department'] = $L[$row['department']] ?? $row['department'];
 
-    if ($type === 'attendance' && $range === 'today') {
+    if ($type === 'student') {
+        $row['status'] = $L[strtolower($row['status'])] ?? $row['status'];
+    } elseif ($type === 'attendance' && $range === 'today') {
         // no record for today shows as Absent, same as the page
         $row['status'] = $row['status'] === 'Present' ? $L['present'] : $L['absent'];
     } elseif ($type === 'attendance') {

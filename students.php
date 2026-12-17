@@ -80,8 +80,9 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
             <details class="export-menu">
             <summary class="btnadd"><?= htmlspecialchars($L['download excel']) ?> &#9662;</summary>
             <div class="export-list">
-            <a href="export.php?type=student&range=today"><?= htmlspecialchars($L['today']) ?></a>
-            <a href="export.php?type=student&range=month"><?= htmlspecialchars($L['this month']) ?></a>
+            <a href="export.php?type=student"><?= htmlspecialchars($L['all status']) ?></a>
+            <a href="export.php?type=student&status=Ongoing"><?= htmlspecialchars($L['ongoing']) ?></a>
+            <a href="export.php?type=student&status=Completed"><?= htmlspecialchars($L['completed']) ?></a>
             </div>
             </details>
                 <form method="get" class="search-bar">
