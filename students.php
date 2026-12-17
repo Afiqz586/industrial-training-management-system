@@ -77,6 +77,13 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
             </div>
             </div>
             <a id="modalBtn" class="btnadd" data-modal-target="addStudentModal"><?= htmlspecialchars($L['add student']) ?></a>
+            <details class="export-menu">
+            <summary class="btnadd"><?= htmlspecialchars($L['download excel']) ?> &#9662;</summary>
+            <div class="export-list">
+            <a href="export.php?type=student&range=today"><?= htmlspecialchars($L['today']) ?></a>
+            <a href="export.php?type=student&range=month"><?= htmlspecialchars($L['this month']) ?></a>
+            </div>
+            </details>
                 <form method="get" class="search-bar">
                     <input type="hidden" name="status" value="<?php echo htmlspecialchars($status); ?>">
                     <i class="fa-solid fa-magnifying-glass"></i>

@@ -50,6 +50,14 @@ if ($type === 'attendance' && $range === 'today') {
          WHERE l.start_date <= ? AND l.end_date >= ?
          ORDER BY l.start_date ASC, s.student_no ASC");
     mysqli_stmt_bind_param($stmt, "ss", $to, $from);
+} elseif ($type === 'student') {
+    $header = [$L['student no'], $L['name'], $L['institution'], $L['department'], $L['start date'], $L['end date'], $L['status']];
+    $stmt = mysqli_prepare($dbconn,
+        "SELECT s.student_no, s.name, s.institution, s.department, s.start_date, s.end_date, s.status
+        FROM student s
+        WHERE s.start_date <= ? AND s.end_date >= ?
+        ORDER BY s.start_date ASC, s.student_no ASC");
+    mysqli_stmt_bind_param($stmt, "ss", $to, $from);
 } else {
     http_response_code(404);
     exit("Unknown export type.");
