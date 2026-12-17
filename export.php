@@ -29,6 +29,20 @@ if ($type === 'attendance') {
     exit("Unknown export type.");
 }
 
+if($type === 'leave') {
+    $header = [$L['student ID'], $L['name'], $L['department'], $L['attendance']];
+    $stmt = mysqli_prepare($dbconn,
+        "SELECT s.student_no, s.name, s.department, l.type, l.start_date, l.end_date, l.remarks, l.document
+        FROM leave_mc l
+        INNER JOIN students s ON l.student_id = s.student_id  
+        WHERE s.status = 'Ongoing'
+        ORDER BY s.student_no ASC");
+    mysqli_stmt_bind_param($stmt, "s", $today);
+} else {
+    http_response_code(404);
+    exit("Unknown export type.");
+}
+
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 
