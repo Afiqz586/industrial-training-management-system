@@ -62,7 +62,11 @@ if ($type === 'attendance' && $range === 'today') {
          WHERE (? = '' OR status = ?)
          ORDER BY student_no ASC");
     mysqli_stmt_bind_param($stmt, "ss", $status, $status);
-}elseif ($type === 'user') {
+} elseif ($type === 'user') {
+    if ($_SESSION['role'] !== 'Super Admin') {
+    http_response_code(403);
+    exit("Not allowed.");
+    }
     $status = $_GET['status'] ?? '';
     if (!in_array($status, ['Active', 'Inactive'], true)) {
         $status = '';
@@ -99,7 +103,7 @@ fputcsv($out, $header);
 while ($row = mysqli_fetch_assoc($result)) {
     $row['department'] = $L[$row['department']] ?? $row['department'];
 
-    if ($type === 'student') {
+    if ($type === 'student' || $type === 'user') {
         $row['status'] = $L[strtolower($row['status'])] ?? $row['status'];
     } elseif ($type === 'attendance' && $range === 'today') {
         // no record for today shows as Absent, same as the page
