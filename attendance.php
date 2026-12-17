@@ -82,6 +82,7 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
             </div>
             </div>
             <button class="btnadd" id="saveAllBtn" onclick="saveAll()"><?= htmlspecialchars($L['save all']) ?></button>
+            <a class="btnadd" href="export.php?type=attendance"><?= htmlspecialchars($L['download excel']) ?></a>
                 <form method="get" class="search-bar">
                     <input type="hidden" name="status" value="<?php echo htmlspecialchars($status); ?>">
                     <i class="fa-solid fa-magnifying-glass"></i>

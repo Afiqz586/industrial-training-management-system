@@ -3,6 +3,7 @@
 $lang = [
     'en' => [
         'dashboard' => 'Dashboard',
+        'download excel' => 'Download Excel',
         'welcome' => 'Welcome',
         'username' => 'Username',
         'password' => 'Password',
@@ -130,6 +131,7 @@ $lang = [
 
     'bm' => [
         'dashboard' => 'Papan Pemuka',
+        'download excel' => 'Muat Turun Excel',
         'welcome' => 'Selamat Datang',
         'username' => 'Nama Pengguna',
         'password' => 'Kata Laluan',
