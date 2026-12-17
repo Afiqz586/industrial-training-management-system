@@ -65,7 +65,7 @@ header("Content-Disposition: attachment; filename=\"{$type}_$period.csv\"");
 // stop Excel from running a cell as a formula
 function safeCell($value) {
     $value = (string) $value;
-    return preg_match('/^[=+\-@\t\r]/', $value) ? "'" . $value : $value;
+    return $value !== '-' && preg_match('/^[=+\-@\t\r]/', $value) ? "'" . $value : $value;
 }
 
 $out = fopen('php://output', 'w');
