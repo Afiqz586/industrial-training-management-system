@@ -150,7 +150,11 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                                     data-status="<?php echo htmlspecialchars($info['status']); ?>"
                                     data-photo="<?php echo htmlspecialchars($info['photo'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
                                     data-department="<?php echo htmlspecialchars($info['department']); ?>"><i class="fa-solid fa-pencil" style="color: rgb(53, 157, 232);"></i></a>
-                                <a href="action.php?delete=<?php echo $info['student_id']; ?>" class="icon-delete" onclick="return confirm('Are you sure you want to delete this user?')"><i class="fa-solid fa-trash" style="color: rgb(250, 1, 1);"></i></a>
+                                <form method="POST" action="action.php" onsubmit="return confirm('Are you sure you want to delete this user?')">
+                                    <?= csrf_field() ?>
+                                    <input type="hidden" name="delete" value="<?php echo $info['student_id']; ?>">
+                                    <button type="submit" class="icon-delete" aria-label="Delete"><i class="fa-solid fa-trash" style="color: rgb(250, 1, 1);"></i></button>
+                                </form>
                             </div>
                         </td>
                     </tr>
@@ -163,6 +167,7 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                     <div class="form-wrapper">
                         <h1><?= htmlspecialchars($L['add student']) ?></h1>
                         <form method="POST" action="action.php" enctype="multipart/form-data">
+                            <?= csrf_field() ?>
                             <button type="button" class="photo-preview-button" aria-label="Adjust student photo crop" hidden>
                                 <img class="photo-preview" alt="Selected student photo">
                                 <span>Click photo to adjust crop</span>
@@ -285,6 +290,7 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
             <div class="form-wrapper">
                 <h1><?= htmlspecialchars($L['edit student']) ?></h1>
                     <form method="POST" action="action.php" enctype="multipart/form-data">
+                    <?= csrf_field() ?>
                     <input type="hidden" name="student_id" data-field="student_id">
                     <button type="button" class="photo-preview-button" aria-label="Adjust student photo crop" hidden>
                         <img class="photo-preview" alt="Selected student photo">

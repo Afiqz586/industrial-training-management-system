@@ -1624,6 +1624,20 @@ a.dropdown-item:hover {
     z-index: 5000 !important;
 }
 
+/* delete buttons look like the old delete icons */
+.action-icons form {
+    margin: 0;
+}
+
+.action-icons button.icon-delete {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
 /* ========== PHONE LAYOUT ========== */
 @media (max-width: 600px) {
     .sidebar, .sidebar.collapsed { width: 56px; }

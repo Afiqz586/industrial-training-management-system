@@ -15,6 +15,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+require __DIR__ . '/includes/auth_check.php';
+
 // mark all as read
 $stmt = mysqli_prepare(
     $dbconn,

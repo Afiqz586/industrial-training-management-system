@@ -257,7 +257,7 @@ $lang = [
 ];
 
 $departmentKeys = [
-        'Department of Information Technology',
+    'Department of Information Technology',
     'Department of Treasury',
     'Department of Legal',
     'Department of Valuation and Property Management',

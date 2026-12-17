@@ -151,7 +151,7 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                         <td class="table_td"><?php echo htmlspecialchars($info['remarks']); ?></td>
                         <td class="table_td">
                         <?php if (!empty($info['document'])): ?>
-                            <a href="view_document.php?id=<?= (int)$info['leave_mc_id'] ?>" target="_blank">
+                           <a href="view_document.php?id=<?= (int)$info['leave_mc_id'] ?>" target="_blank">
                                 <i class="fa-solid fa-file"></i> View
                             </a>
                         <?php else: ?>
@@ -166,7 +166,11 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                                     data-start_date="<?php echo htmlspecialchars($info['start_date']); ?>"
                                     data-end_date="<?php echo htmlspecialchars($info['end_date']); ?>"
                                     data-remarks="<?php echo htmlspecialchars($info['remarks'], ENT_QUOTES, 'UTF-8'); ?>"><i class="fa-solid fa-pencil" style="color: rgb(53, 157, 232);"></i></a>
-                                <a href="action.php?delete_leave=<?php echo (int)$info['leave_mc_id']; ?>" class="icon-delete" aria-label="Delete leave record for <?php echo htmlspecialchars($info['name'], ENT_QUOTES, 'UTF-8'); ?>" onclick="return confirm('Are you sure you want to delete this leave record?')"><i class="fa-solid fa-trash" style="color: rgb(250, 1, 1);"></i></a>
+                                <form method="POST" action="action.php" onsubmit="return confirm('Are you sure you want to delete this leave record?')">
+                                <?= csrf_field() ?>
+                                <input type="hidden" name="delete_leave" value="<?php echo (int)$info['leave_mc_id']; ?>">
+                                <button type="submit" class="icon-delete" aria-label="Delete leave record"><i class="fa-solid fa-trash" style="color: rgb(250, 1, 1);"></i></button>
+                                </form>
                             </div>
                         </td>
                     </tr>
@@ -181,6 +185,7 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                         <div class="form-wrapper">
                             <h1><?= htmlspecialchars($L['add student mc_leave']) ?></h1>
                             <form method="POST" action="action.php" enctype="multipart/form-data">
+                                <?= csrf_field() ?>
                                 <select name="student_id" id="studentSelect" required>
                                     <option value="">Search student...</option>
                                     <?php while ($st = mysqli_fetch_assoc($students)) { ?>
@@ -222,6 +227,7 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                         <div class="form-wrapper">
                             <h1><?= htmlspecialchars($L['edit leave_mc record']) ?></h1>
                             <form method="POST" action="action.php" enctype="multipart/form-data">
+                                <?= csrf_field() ?>
                                 <input type="hidden" name="leave_mc_id" data-field="leave_mc_id">
                                 <select name="type" data-field="type" required>
                                     <option value="Leave"><?= htmlspecialchars($L['leave']) ?></option>

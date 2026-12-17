@@ -357,12 +357,12 @@ if (isset($_POST['update_user'])) {
 }
 
 // ===== Delete User =====
-if (isset($_GET['delete_user'])) {
+if (isset($_POST['delete_user'])) {
         if ($_SESSION['role'] !== 'Super Admin') {
         http_response_code(403);
         exit("Access denied.");
     }
-    $user_id = filter_var($_GET['delete_user'], FILTER_VALIDATE_INT);
+    $user_id = filter_var($_POST['delete_user'], FILTER_VALIDATE_INT);
     if ($user_id === false || $user_id < 1) {
         http_response_code(400);
         exit("Invalid user ID.");
@@ -488,8 +488,8 @@ if (isset($_POST['add_leave'])) {
 }
 
 // ===== Delete Leave/MC =====
-if (isset($_GET['delete_leave'])) {
-    $leave_mc_id = filter_var($_GET['delete_leave'], FILTER_VALIDATE_INT);
+if (isset($_POST['delete_leave'])) {
+    $leave_mc_id = filter_var($_POST['delete_leave'], FILTER_VALIDATE_INT);
     if ($leave_mc_id === false || $leave_mc_id < 1) {
         http_response_code(400);
         exit("Invalid leave record ID.");
@@ -609,8 +609,8 @@ if (isset($_POST['update'])) {
 }
 
 // ===== Delete Student =====
-if (isset($_GET['delete'])) {
-    $student_id = filter_var($_GET['delete'], FILTER_VALIDATE_INT);
+if (isset($_POST['delete'])) {
+    $student_id = filter_var($_POST['delete'], FILTER_VALIDATE_INT);
     if ($student_id === false || $student_id < 1) {
         http_response_code(400);
         exit("Invalid student ID.");

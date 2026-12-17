@@ -142,7 +142,11 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                                     data-status="<?php echo htmlspecialchars($info['status']); ?>"
                                     data-photo="<?php echo htmlspecialchars($info['photo'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
                                     <i class="fa-solid fa-pencil" style="color: rgb(53, 157, 232);"></i></a>
-                                <a href="action.php?delete_user=<?php echo (int)$info['user_id']; ?>" class="icon-delete" aria-label="Delete <?php echo htmlspecialchars($info['username']); ?>" onclick="return confirm('Are you sure you want to delete this user?')"><i class="fa-solid fa-trash" style="color: rgb(250, 1, 1);"></i></a>
+                                <form method="POST" action="action.php" onsubmit="return confirm('Are you sure you want to delete this user?')">
+                                    <?= csrf_field() ?>
+                                    <input type="hidden" name="delete_user" value="<?php echo (int)$info['user_id']; ?>">
+                                    <button type="submit" class="icon-delete" aria-label="Delete user"><i class="fa-solid fa-trash" style="color: rgb(250, 1, 1);"></i></button>
+                                </form>
                             </div>
                         </td>
                     </tr>
@@ -155,6 +159,7 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                     <div class="form-wrapper">
                         <h1><?= htmlspecialchars($L['add user']) ?></h1>
                         <form method="POST" action="action.php" enctype="multipart/form-data" autocomplete="off">
+                            <?= csrf_field() ?>
                             <button type="button" class="photo-preview-button" aria-label="Adjust user photo crop" hidden>
                                 <img class="photo-preview" alt="Selected user photo">
                                 <span>Click photo to adjust crop</span>
@@ -253,6 +258,7 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
             <div class="form-wrapper">
                 <h1><?= htmlspecialchars($L['edit user']) ?></h1>
                     <form method="POST" action="action.php" enctype="multipart/form-data">
+                    <?= csrf_field() ?>
                     <input type="hidden" name="user_id" data-field="user_id">
                     <button type="button" class="photo-preview-button" aria-label="Adjust user photo crop" hidden>
                         <img class="photo-preview" data-field="photo" alt="Current user photo">

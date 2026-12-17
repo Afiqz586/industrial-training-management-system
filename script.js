@@ -77,7 +77,7 @@ if (clearBtn && notifList && notifBadge) {
         clearBtn.disabled = true;
         fetch("get_notification.php", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", "X-CSRF-Token": csrfToken },
             body: JSON.stringify({ action: "mark_read" })
         })
             .then(response => {
@@ -230,7 +230,7 @@ function saveAll() {
 
     fetch("updateAttendance.php", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "X-CSRF-Token": csrfToken },
         body: JSON.stringify({ records: records })
     })
         .then(r => r.json())
