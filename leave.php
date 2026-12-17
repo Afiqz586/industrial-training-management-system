@@ -106,7 +106,13 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
             </div>
             </div>
             <a id="modalBtn" class="btnadd"><?= htmlspecialchars($L['add mc_leave']) ?></a>
-            <a class="btnadd" href="export.php?type=leave"><?= htmlspecialchars($L['download excel']) ?></a>
+            <details class="export-menu">
+            <summary class="btnadd"><?= htmlspecialchars($L['download excel']) ?> &#9662;</summary>
+            <div class="export-list">
+            <a href="export.php?type=leave&range=today"><?= htmlspecialchars($L['today']) ?></a>
+            <a href="export.php?type=leave&range=month"><?= htmlspecialchars($L['this month']) ?></a>
+            </div>
+            </details>
             <form method="get" class="search-bar">
                 <input type="hidden" name="type" value="<?php echo htmlspecialchars($type); ?>">
                 <i class="fa-solid fa-magnifying-glass"></i>

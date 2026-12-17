@@ -13,9 +13,13 @@ include 'language.php';
 $L = $lang[$_SESSION['lang'] ?? 'en'] ?? $lang['en'];
 
 $type  = $_GET['type'] ?? '';
-$today = date('Y-m-d');
+$range = ($_GET['range'] ?? '') === 'month' ? 'month' : 'today';
 
-if ($type === 'attendance') {
+// first and last day to export
+$from = $range === 'month' ? date('Y-m-01') : date('Y-m-d');
+$to   = $range === 'month' ? date('Y-m-t')  : date('Y-m-d');
+
+if ($type === 'attendance' && $range === 'today') {
     $header = [$L['student ID'], $L['name'], $L['department'], $L['attendance']];
     $stmt = mysqli_prepare($dbconn,
         "SELECT s.student_no, s.name, s.department, a.status
@@ -23,21 +27,29 @@ if ($type === 'attendance') {
          LEFT JOIN attendance a ON a.student_id = s.student_id AND a.date = ?
          WHERE s.status = 'Ongoing'
          ORDER BY s.student_no ASC");
-    mysqli_stmt_bind_param($stmt, "s", $today);
-} else {
-    http_response_code(404);
-    exit("Unknown export type.");
-}
-
-if($type === 'leave') {
-    $header = [$L['student no'], $L['name'], $L['department'], $L['leave type'], $L['start date'], $L['end date'], $L['remarks'], $L['document'] ];
+    mysqli_stmt_bind_param($stmt, "s", $from);
+} elseif ($type === 'attendance') {
+    $header = [$L['student ID'], $L['name'], $L['department'], $L['present'], $L['absent'], $L['percentage']];
     $stmt = mysqli_prepare($dbconn,
-        "SELECT s.student_no, s.name, s.department, l.type, l.start_date, l.end_date, l.remarks, l.document
-        FROM leave_mc l
-        INNER JOIN students s ON l.student_id = s.student_id  
-        WHERE s.status = 'Ongoing'
-        ORDER BY s.student_no ASC");
-    mysqli_stmt_bind_param($stmt, "s", $today);
+        "SELECT s.student_no, s.name, s.department,
+                SUM(a.status = 'Present') AS present,
+                SUM(a.status = 'Absent') AS absent
+         FROM students s
+         INNER JOIN attendance a ON a.student_id = s.student_id
+         WHERE a.date BETWEEN ? AND ?
+         GROUP BY s.student_id, s.student_no, s.name, s.department
+         ORDER BY s.student_no ASC");
+    mysqli_stmt_bind_param($stmt, "ss", $from, $to);
+} elseif ($type === 'leave') {
+    $header = [$L['student no'], $L['name'], $L['department'], $L['leave type'], $L['start date'], $L['end date'], $L['remarks']];
+    // every leave/MC that falls on any day in the range
+    $stmt = mysqli_prepare($dbconn,
+        "SELECT s.student_no, s.name, s.department, l.type, l.start_date, l.end_date, l.remarks
+         FROM leave_mc l
+         INNER JOIN students s ON l.student_id = s.student_id
+         WHERE l.start_date <= ? AND l.end_date >= ?
+         ORDER BY l.start_date ASC, s.student_no ASC");
+    mysqli_stmt_bind_param($stmt, "ss", $to, $from);
 } else {
     http_response_code(404);
     exit("Unknown export type.");
@@ -46,8 +58,9 @@ if($type === 'leave') {
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 
+$period = $range === 'month' ? date('Y-m') : $from;
 header('Content-Type: text/csv; charset=UTF-8');
-header("Content-Disposition: attachment; filename=\"{$type}_$today.csv\"");
+header("Content-Disposition: attachment; filename=\"{$type}_$period.csv\"");
 
 // stop Excel from running a cell as a formula
 function safeCell($value) {
@@ -61,8 +74,15 @@ fputcsv($out, $header);
 
 while ($row = mysqli_fetch_assoc($result)) {
     $row['department'] = $L[$row['department']] ?? $row['department'];
-    // no record for today shows as Absent, same as the page
-    $row['status'] = $row['status'] === 'Present' ? $L['present'] : $L['absent'];
+
+    if ($type === 'attendance' && $range === 'today') {
+        // no record for today shows as Absent, same as the page
+        $row['status'] = $row['status'] === 'Present' ? $L['present'] : $L['absent'];
+    } elseif ($type === 'attendance') {
+        // percentage = Present out of recorded days
+        $row['percentage'] = round($row['present'] / ($row['present'] + $row['absent']) * 100) . '%';
+    }
+
     fputcsv($out, array_map('safeCell', array_values($row)));
 }
 fclose($out);

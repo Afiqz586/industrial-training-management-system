@@ -1638,6 +1638,30 @@ a.dropdown-item:hover {
     cursor: pointer;
 }
 
+/* Download Excel menu */
+.export-menu { position: relative; }
+.export-menu summary { list-style: none; cursor: pointer; user-select: none; }
+.export-menu summary::-webkit-details-marker { display: none; }
+.export-list {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    z-index: 100;
+    min-width: 100%;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.export-list a {
+    display: block;
+    padding: 8px 14px;
+    color: #1e293b;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.export-list a:hover { background: #f1f5f9; }
+
 /* ========== PHONE LAYOUT ========== */
 @media (max-width: 600px) {
     .sidebar, .sidebar.collapsed { width: 56px; }
