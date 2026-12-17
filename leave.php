@@ -151,7 +151,7 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                         <td class="table_td"><?php echo htmlspecialchars($info['remarks']); ?></td>
                         <td class="table_td">
                         <?php if (!empty($info['document'])): ?>
-                            <a href="<?= htmlspecialchars($info['document']) ?>" target="_blank">
+                            <a href="view_document.php?id=<?= (int)$info['leave_mc_id'] ?>" target="_blank">
                                 <i class="fa-solid fa-file"></i> View
                             </a>
                         <?php else: ?>
