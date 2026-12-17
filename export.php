@@ -14,18 +14,18 @@ $L = $lang[$_SESSION['lang'] ?? 'en'] ?? $lang['en'];
 $type = $_GET['type'] ?? '';
 $today = date('Y-m-d');
 
-if($type ==='attendance') {
-   $header = [$L['student ID'], $L['name'], $L['department'], $L['attendance status']];
-   $stmt = mysqli_prepare($dbconn,
+if ($type === 'attendance') {
+    $header = [$L['student ID'], $L['name'], $L['department'], $L['attendance']];
+    $stmt = mysqli_prepare($dbconn,
         "SELECT s.student_no, s.name, s.department, a.status
-        FROM students s
-        LEFT JOIN attendance a ON a.student_id = s.student_id AND a.date =?
-        WHERE s.status = 'Ongoing'
-        ORDER BY s.student-no ASC");
+         FROM students s
+         LEFT JOIN attendance a ON a.student_id = s.student_id AND a.date = ?
+         WHERE s.status = 'Ongoing'
+         ORDER BY s.student_no ASC");
     mysqli_stmt_bind_param($stmt, "s", $today);
-}else{
+} else {
     http_response_code(404);
-    exit("Unknown export type");
+    exit("Unknown export type.");
 }
 
 mysqli_stmt_execute($stmt);
