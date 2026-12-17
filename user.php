@@ -83,8 +83,8 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
             <summary class="btnadd"><?= htmlspecialchars($L['download excel']) ?> &#9662;</summary>
             <div class="export-list">
             <a href="export.php?type=student"><?= htmlspecialchars($L['all status']) ?></a>
-            <a href="export.php?type=student&status=Ongoing"><?= htmlspecialchars($L['ongoing']) ?></a>
-            <a href="export.php?type=student&status=Completed"><?= htmlspecialchars($L['completed']) ?></a>
+            <a href="export.php?type=student&status=Ongoing"><?= htmlspecialchars($L['active']) ?></a>
+            <a href="export.php?type=student&status=Completed"><?= htmlspecialchars($L['inactive']) ?></a>
             </div>
             </details>
             <form method="get" class="search-bar">
