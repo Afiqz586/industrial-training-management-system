@@ -30,7 +30,7 @@ if ($type === 'attendance') {
 }
 
 if($type === 'leave') {
-    $header = [$L['student ID'], $L['name'], $L['department'], $L['attendance']];
+    $header = [$L['student no'], $L['name'], $L['department'], $L['leave type'], $L['start date'], $L['end date'], $L['remarks'], $L['document'] ];
     $stmt = mysqli_prepare($dbconn,
         "SELECT s.student_no, s.name, s.department, l.type, l.start_date, l.end_date, l.remarks, l.document
         FROM leave_mc l
