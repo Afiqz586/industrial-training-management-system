@@ -62,6 +62,18 @@ if ($type === 'attendance' && $range === 'today') {
          WHERE (? = '' OR status = ?)
          ORDER BY student_no ASC");
     mysqli_stmt_bind_param($stmt, "ss", $status, $status);
+}elseif ($type === 'user') {
+    $status = $_GET['status'] ?? '';
+    if (!in_array($status, ['Active', 'Inactive'], true)) {
+        $status = '';
+    }
+    $header = [$L['worker ID'], $L['name'], $L['role'], $L['department'], $L['status']];
+    $stmt = mysqli_prepare($dbconn,
+        "SELECT worker_id, name, role, department, status
+        FROM users
+        WHERE (? = '' OR status =?)
+        ORDER BY worker_id ASC");
+    mysqli_stmt_bind_param($stmt, "ss", $status, $status);
 } else {
     http_response_code(404);
     exit("Unknown export type.");

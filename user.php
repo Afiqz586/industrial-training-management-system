@@ -79,6 +79,14 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
             </div>
             </div>
             <a id="modalBtn" class="btnadd" data-modal-target="addUserModal"><?= htmlspecialchars($L['add user']) ?></a>
+            <details class="export-menu">
+            <summary class="btnadd"><?= htmlspecialchars($L['download excel']) ?> &#9662;</summary>
+            <div class="export-list">
+            <a href="export.php?type=student"><?= htmlspecialchars($L['all status']) ?></a>
+            <a href="export.php?type=student&status=Ongoing"><?= htmlspecialchars($L['ongoing']) ?></a>
+            <a href="export.php?type=student&status=Completed"><?= htmlspecialchars($L['completed']) ?></a>
+            </div>
+            </details>
             <form method="get" class="search-bar">
             <input type="hidden" name="role" value="<?php echo htmlspecialchars($role); ?>">
             <i class="fa-solid fa-magnifying-glass"></i>
