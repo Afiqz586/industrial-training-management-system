@@ -69,7 +69,7 @@ if ($type === 'attendance' && $range === 'today') {
     }
     $header = [$L['worker ID'], $L['name'], $L['role'], $L['department'], $L['status']];
     $stmt = mysqli_prepare($dbconn,
-        "SELECT worker_id, name, role, department, status
+        "SELECT worker_id, username, role, department, status
         FROM users
         WHERE (? = '' OR status =?)
         ORDER BY worker_id ASC");
