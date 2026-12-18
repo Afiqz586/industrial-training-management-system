@@ -83,22 +83,23 @@ $result = mysqli_stmt_get_result($stmt);
         <h1><?= htmlspecialchars($L['dashboard']) ?></h1>
 
         <div class="cards">
-            <div class="dash-card">
+            <div class="dash-card total">
                 <i class="fa-solid fa-user-tie"></i>
                 <h2><?= $totalUsers ?></h2>
                 <h5><?= htmlspecialchars($L['total users']) ?></h5>
             </div>
-            <div class="dash-card">
+            <div class="dash-card total">
                 <i class="fa-solid fa-user-check"></i>
                 <h2><?= $totalactiveUsers ?></h2>
                 <h5><?= htmlspecialchars($L['total active users']) ?></h5>
             </div>
-            <div class="dash-card">
+            <div class="dash-card total">
                 <i class="fa-solid fa-user-graduate"></i>
                 <h2><?= $totalStudents?></h2>
                 <h5><?= htmlspecialchars($L['total students']) ?></h5>
             </div>
         </div>
+        <h2 class="table-title"><?= htmlspecialchars($L['recent activity']) ?></h2>
         <a href="activity.php" class="view-all"><?= htmlspecialchars($L['view all']) ?><i class="fa-solid fa-arrow-right-long"></i></a>
         <div class="table-list" id="studentList">
             <table border="1">
@@ -128,6 +129,7 @@ $result = mysqli_stmt_get_result($stmt);
                     <?php } ?>
                 </tbody>
             </table>
+        </div>
 
     </main>
 

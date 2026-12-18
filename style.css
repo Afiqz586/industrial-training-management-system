@@ -1145,15 +1145,20 @@ a.dropdown-item:hover {
     border-radius: 4px;
 }
 
-.login .forgot-pass p{
+.login .forgot-pass button{
     display: block;
-    margin: 0 0 16px;
+    margin: 0 0 16px auto;
+    padding: 0;
+    background: none;
+    border: none;
+    font: inherit;
     font-size: 0.9em;
     color: #1d4ed8;
-    text-decoration: none;
     text-align: right;
     cursor: pointer;
 }
+
+.login .forgot-pass button:hover { text-decoration: underline; }
 
 .btnsubmit {
     width: 100%;
