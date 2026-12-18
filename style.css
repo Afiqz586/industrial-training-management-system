@@ -4,7 +4,7 @@
     --color-border-hr: #e5e7eb;
     --color-text--primary: #1e293b;
     --color-bg-secondary: #f1f5f9;
-    --color-hover-primary: #5998ea;
+    --color-hover-primary: #1d4ed8;
     --color-scrollbar-thumb: #cbd5e1;
     --color-scrollbar-track: transparent;
 }
@@ -12,6 +12,13 @@
 /* ========== BASE ========== */
 * {
     box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
 }
 
 body {
@@ -490,7 +497,7 @@ a.dropdown-item:hover {
     display: block;
     width: fit-content;
     margin: 0 0 12px auto;
-    color: #5998ea;
+    color: #1d4ed8;
     font-weight: 600;
     text-decoration: none;
 }
@@ -561,7 +568,7 @@ a.dropdown-item:hover {
     font-size: 14px;
     font-weight: 600;
     color: #fff;
-    background-color: #5998ea;
+    background-color: #1d4ed8;
     border: none;
     border-radius: 5px;
     text-decoration: none;
@@ -570,7 +577,7 @@ a.dropdown-item:hover {
 }
 
 .btnadd:hover{
-    background-color: rgb(149, 202, 243);
+    background-color: #1e40af;
 }
 
 .btnadd2,
@@ -579,7 +586,7 @@ a.dropdown-item:hover {
     font-size: 14px;
     font-weight: 600;
     color: #fff;
-    background-color: #5998ea;
+    background-color: #1d4ed8;
     border: none;
     border-radius: 5px;
     text-decoration: none;
@@ -589,7 +596,7 @@ a.dropdown-item:hover {
 
 .btnadd2:hover,
 .btnedit:hover{
-    background-color: rgb(149, 202, 243);
+    background-color: #1e40af;
 }
 
 .search-bar {   
@@ -619,7 +626,7 @@ a.dropdown-item:hover {
     top: 0;
     height: 100%;
     padding: 0 20px;
-    background-color: #5998ea;
+    background-color: #1d4ed8;
     color: #fff;
     border: none;
     border-radius: 0px;
@@ -839,7 +846,7 @@ a.dropdown-item:hover {
 }
 
 .photo-crop-actions [data-crop-apply] {
-    background: #5998ea;
+    background: #1d4ed8;
     color: #fff;
     font-weight: 600;
 }
@@ -927,8 +934,8 @@ a.dropdown-item:hover {
 .pagination li:hover a,
 .pagination li.active a{
     color: #fdfdfd;
-    background-color: #4c95ed;
-    border: solid 1px #1d1f20;
+    background-color: #1d4ed8;
+    border: solid 1px #1d4ed8;
 }
 
 
@@ -1142,7 +1149,7 @@ a.dropdown-item:hover {
     display: block;
     margin: 0 0 16px;
     font-size: 0.9em;
-    color: rgb(89, 152, 234);
+    color: #1d4ed8;
     text-decoration: none;
     text-align: right;
     cursor: pointer;
@@ -1156,7 +1163,7 @@ a.dropdown-item:hover {
     outline: none;
     border-radius: 6px;
     cursor: pointer;
-    background-color: rgb(89, 152, 234);
+    background-color: #1d4ed8;
     color: rgb(248, 244, 244);
     font-weight: 600;
     margin-top: 8px;
@@ -1164,7 +1171,7 @@ a.dropdown-item:hover {
 }
 
 .btnsubmit:hover {
-    background-color: rgb(70, 130, 215);
+    background-color: #1e40af;
 }
 
 .login .footer-note {
@@ -1681,7 +1688,11 @@ a.dropdown-item:hover {
     .search-bar { width: 100%; }
     .search-bar input { width: 100%; box-sizing: border-box; height: auto; }
     .search-bar > i { display: none; }
-    .dash-card { min-width: 0; flex: 1 1 100%; margin-bottom: 0; }
+    .cards { gap: 8px; flex-wrap: nowrap; margin-bottom: 28px; }
+    .dash-card { min-width: 0; flex: 1 1 0; margin-bottom: 0; padding: 14px 6px; }
+    .dash-card i { font-size: 22px; }
+    .dash-card h2 { font-size: 28px; }
+    .dash-card h5 { font-size: 12px; }
     .login .wrapper { height: auto; min-height: 0; }
     .login .login-side { flex: none; flex-direction: column; }
     .login .login-logo, .login .login-side-text, .login .login-side .description { position: static; margin: 0; }

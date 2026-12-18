@@ -65,7 +65,7 @@ $htmlLang = $currentLang === 'bm' ? 'ms' : 'en';
                     </button>
                 </div>
                 <div class="forgot-pass">
-                <p onclick="Swal.fire({
+                <button onclick="Swal.fire({
                 icon: 'info',
                 title: <?= htmlspecialchars(json_encode($L['forgot password?']), ENT_QUOTES, 'UTF-8') ?>,
                 text: <?= htmlspecialchars(json_encode($L['forgot password help']), ENT_QUOTES, 'UTF-8') ?>,
@@ -73,7 +73,7 @@ $htmlLang = $currentLang === 'bm' ? 'ms' : 'en';
                 confirmButtonColor: '#5b98ec'
                 })">
                 <?= htmlspecialchars($L['forgot password?'], ENT_QUOTES, 'UTF-8') ?>
-                </p>
+                </button>
                 </div>
                 <button type="submit" name="Submit" class="btnsubmit"><?= htmlspecialchars($L['log in'], ENT_QUOTES, 'UTF-8') ?></button>
             </form>
