@@ -640,8 +640,8 @@ a.dropdown-item:hover {
 
 .table-list th,
 .table_th {
-    background-color: rgb(161, 163, 164);
-    color: #fff;
+    background-color: #eef1f4;
+    color: #222;
     padding: 12px 8px;
     font-size: 13px;
     border: none;
@@ -656,7 +656,7 @@ a.dropdown-item:hover {
     word-break: break-word; 
 }
 
-.table-list th, .table_th, .table-list td { font-size: 12px; padding: 10px 6px; }
+.table-list th, .table_th, .table-list td { font-size: 14px; padding: 10px 8px; }
 .table-list td.nowrap, .status-badge { white-space: nowrap; }
 
 #studentDetailsModal .modal-content {
