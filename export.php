@@ -78,23 +78,19 @@ if ($type === 'attendance' && $range === 'today') {
         WHERE (? = '' OR status =?)
         ORDER BY worker_id ASC");
     mysqli_stmt_bind_param($stmt, "ss", $status, $status);
-
-}elseif ($type === 'activity') {
-    if($_SESSION['role'] !== 'Super Admin') {
+} elseif ($type === 'activity') {
+    if ($_SESSION['role'] !== 'Super Admin') {
         http_response_code(403);
         exit("Not Allowed.");
     }
-    $status = $_GET['status'] ?? '';
-    if (!in_array($status, ['Active', 'Inactive'], true)) {
-        $status = '';
-    }
-    $header = [$L['activity ID'], $L['worker ID'], $L['username'], $L['role'], $L['description'], $L['date']];
+    $all = ($_GET['range'] ?? '') === 'all' ? 1 : 0;
+    $header = [$L['activity ID'], $L['worker ID'], $L['username'], $L['role'], $L['activity'], $L['description'], $L['date']];
     $stmt = mysqli_prepare($dbconn,
-        "SELECT activity_id, worker_id, username, role, description, date
-        FROM activity_logs
-        WHERE (? = '' OR status =?)
-        ORDER BY activity_id ASC");
-    mysqli_stmt_bind_param($stmt, "ss", $status, $status);
+        "SELECT log_id, worker_id, username, role, activity, description, created_at
+         FROM activity_logs
+         WHERE (? = 1 OR DATE(created_at) BETWEEN ? AND ?)
+         ORDER BY log_id DESC");
+    mysqli_stmt_bind_param($stmt, "iss", $all, $from, $to);
 } else {
     http_response_code(404);
     exit("Unknown export type.");
@@ -118,7 +114,9 @@ fwrite($out, "\xEF\xBB\xBF"); // so Excel reads UTF-8
 fputcsv($out, $header);
 
 while ($row = mysqli_fetch_assoc($result)) {
-    $row['department'] = $L[$row['department']] ?? $row['department'];
+    if (isset($row['department'])) {
+        $row['department'] = $L[$row['department']] ?? $row['department'];
+    }
 
     if ($type === 'student' || $type === 'user') {
         $row['status'] = $L[strtolower($row['status'])] ?? $row['status'];

@@ -109,7 +109,14 @@ $url = function (array $changes) use ($search, $role, $activity) {
                         <?php } ?>
                     </div>
                 </div>
-                <button class="btnadd"><?= htmlspecialchars($L['download excel']) ?></button>
+                <details class="export-menu">
+                <summary class="btnadd"><?= htmlspecialchars($L['download excel']) ?> &#9662;</summary>
+                <div class="export-list">
+                <a href="export.php?type=activity&range=today"><?= htmlspecialchars($L['today']) ?></a>
+                <a href="export.php?type=activity&range=month"><?= htmlspecialchars($L['this month']) ?></a>
+                <a href="export.php?type=activity&range=all"><?= htmlspecialchars($L['all status']) ?></a>
+                </div>
+                </details>
                 <form method="get" class="search-bar">
                     <input type="hidden" name="role" value="<?= htmlspecialchars($role) ?>">
                     <input type="hidden" name="activity" value="<?= htmlspecialchars($activity) ?>">
