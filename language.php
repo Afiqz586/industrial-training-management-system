@@ -130,6 +130,7 @@ $lang = [
         'forgot password help' => 'Please contact your Super Admin to reset your password.',
         'login security note' => 'For authorized users only. All activity is recorded.',
         'system_description' => 'Industrial Training Student Attendance and Information Management',
+        'all activity' => 'All Activity'
     ],
 
     'bm' => [
@@ -260,7 +261,8 @@ $lang = [
         'forgot password?' => 'Lupa Kata Laluan?',
         'forgot password help' => 'Sila hubungi Super Admin untuk menetapkan semula kata laluan anda.',
         'login security note' => 'Untuk pengguna yang dibenarkan sahaja. Semua aktiviti direkodkan.',
-        'system_description' => 'Pengurusan kehadiran dan maklumat pelajar latihan industri'
+        'system_description' => 'Pengurusan kehadiran dan maklumat pelajar latihan industri',
+        'all activity' => 'Semua Aktiviti'
     ]
 ];
 

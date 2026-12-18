@@ -114,7 +114,7 @@ $url = function (array $changes) use ($search, $role, $activity) {
                 <div class="export-list">
                 <a href="export.php?type=activity&range=today"><?= htmlspecialchars($L['today']) ?></a>
                 <a href="export.php?type=activity&range=month"><?= htmlspecialchars($L['this month']) ?></a>
-                <a href="export.php?type=activity&range=all"><?= htmlspecialchars($L['all status']) ?></a>
+                <a href="export.php?type=activity&range=all"><?= htmlspecialchars($L['all activity']) ?></a>
                 </div>
                 </details>
                 <form method="get" class="search-bar">
