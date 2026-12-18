@@ -78,6 +78,23 @@ if ($type === 'attendance' && $range === 'today') {
         WHERE (? = '' OR status =?)
         ORDER BY worker_id ASC");
     mysqli_stmt_bind_param($stmt, "ss", $status, $status);
+
+}elseif ($type === 'activity') {
+    if($_SESSION['role'] !== 'Super Admin') {
+        http_response_code(403);
+        exit("Not Allowed.");
+    }
+    $status = $_GET['status'] ?? '';
+    if (!in_array($status, ['Active', 'Inactive'], true)) {
+        $status = '';
+    }
+    $header = [$L['activity ID'], $L['worker ID'], $L['username'], $L['role'], $L['description'], $L['date']];
+    $stmt = mysqli_prepare($dbconn,
+        "SELECT activity_id, worker_id, username, role, description, date
+        FROM activity_logs
+        WHERE (? = '' OR status =?)
+        ORDER BY activity_id ASC");
+    mysqli_stmt_bind_param($stmt, "ss", $status, $status);
 } else {
     http_response_code(404);
     exit("Unknown export type.");

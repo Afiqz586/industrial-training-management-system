@@ -107,9 +107,9 @@ $url = function (array $changes) use ($search, $role, $activity) {
                             <a class="dropdown-item <?= $role === $val ? 'active' : '' ?>"
                                href="<?= htmlspecialchars($url(['role' => $val])) ?>"><?= htmlspecialchars($label) ?></a>
                         <?php } ?>
-
                     </div>
                 </div>
+                <button class="btnadd"><?= htmlspecialchars($L['download excel']) ?></button>
                 <form method="get" class="search-bar">
                     <input type="hidden" name="role" value="<?= htmlspecialchars($role) ?>">
                     <input type="hidden" name="activity" value="<?= htmlspecialchars($activity) ?>">
