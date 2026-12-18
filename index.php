@@ -82,22 +82,23 @@ $result = mysqli_stmt_get_result($stmt);
         <h1><?= htmlspecialchars($L['dashboard']) ?></h1>
 
         <div class="cards">
-            <div class="dash-card">
+            <div class="dash-card total">
                 <i class="fa-solid fa-users"></i>
                 <h2><?= $totalStudents ?></h2>
                 <h5><?= htmlspecialchars($L['total students']) ?></h5>
             </div>
-            <div class="dash-card">
+            <div class="dash-card present">
                 <i class="fa-solid fa-user-check"></i>
                 <h2><?= $studentPresentCount ?></h2>
                 <h5><?= htmlspecialchars($L['present']) ?></h5>
             </div>
-            <div class="dash-card">
+            <div class="dash-card absent">
                 <i class="fa-solid fa-user-xmark"></i>
                 <h2><?= $studentAbsentCount ?></h2>
                 <h5><?= htmlspecialchars($L['absent']) ?></h5>
             </div>
         </div>
+        <h2 class="table-title"><?= htmlspecialchars($L['recent leave mc']) ?></h2>
         <a href="leave.php" class="view-all"><?= htmlspecialchars($L['view all']) ?> <i class="fa-solid fa-arrow-right-long"></i></a>
         <div class="table-list" id="studentList">
             <table border="1">

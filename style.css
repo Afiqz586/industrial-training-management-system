@@ -481,6 +481,11 @@ a.dropdown-item:hover {
     line-height: 1;
 }
 
+.dash-card.total h2 { color: #222; }
+.dash-card.present h2 { color: #1e9e4a; }
+.dash-card.absent h2 { color: rgb(235, 41, 41); }
+.table-title { margin: 0 0 6px; font-size: 20px; }
+
 .view-all{
     display: block;
     width: fit-content;
@@ -598,7 +603,8 @@ a.dropdown-item:hover {
     height: 30px;
     font-size:18px;
     padding: 10px 20px;
-    border-radius: 0px;
+    border: 1px solid #d0d4d9;
+    border-radius: 8px;
 }
 
 .search-bar i{
