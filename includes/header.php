@@ -64,6 +64,25 @@ unset($_SESSION['toast_flash']);
 
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
         <script>const csrfToken = "<?= $_SESSION['csrf_token'] ?>";</script>
+        <script>
+            window.msgText = <?= json_encode([
+                'saved_att' => $L['msg_saved_att'],
+                'save_fail' => $L['msg_save_fail'],
+                'student_added' => $L['msg_student_added'],
+                'record_deleted' => $L['msg_record_deleted'],
+                'add_cancel' => $L['msg_add_cancel'],
+                'student_updated' => $L['msg_student_updated'],
+                'edit_cancel' => $L['msg_edit_cancel'],
+                'notif_fail' => $L['msg_notif_fail'],
+                'date_title' => $L['msg_date_title'],
+                'date_text' => $L['msg_date_text'],
+                'records_title' => $L['msg_records_title'],
+                'records_text' => $L['msg_records_text'],
+                'photo_fail' => $L['msg_photo_fail'],
+                'crop_fail' => $L['msg_crop_fail'],
+                'no_file' => $L['no file chosen'],
+            ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+        </script>
         <div class="notification">
             <button id="notif-btn" class="notification-button" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notificationDropdown">
              <i class="fa-regular fa-bell" style="color: rgb(101, 97, 97);"></i>

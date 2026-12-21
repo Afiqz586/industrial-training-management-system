@@ -92,7 +92,7 @@ if (clearBtn && notifList && notifBadge) {
             })
             .catch(error => {
                 console.error("Could not clear notifications.", error);
-                showToast("Could not clear notifications. Please try again.", true);
+                showToast(msgText.notif_fail, true);
             })
             .finally(() => { clearBtn.disabled = false; });
     });
@@ -174,19 +174,14 @@ function toggleStatus(button) {
 }
 
 
-const attsavedMsg = '<i class="fa-solid fa-circle-check"></i> Attendance saved successfully';
-
-const errorMsg = '<i class="fa-solid fa-circle-xmark"></i> Failed to save attendance. Please try again.';
-
-const addstudentMsg = '<i class="fa-solid fa-circle-check"></i> Student added successfully';
-
-const deleteRecordMsg = '<i class="fa-solid fa-circle-check"></i> Record deleted successfully';
-
-const addcancelMsg = '<i class="fa-solid fa-circle-xmark"></i> Add student cancelled';
-
-const editstudentMsg = '<i class="fa-solid fa-circle-check"></i> Student details updated successfully';
-
-const editcancelMsg = '<i class="fa-solid fa-circle-xmark"></i> Edit cancelled';
+const msgText = window.msgText || {};
+const attsavedMsg = msgText.saved_att;
+const errorMsg = msgText.save_fail;
+const addstudentMsg = msgText.student_added;
+const deleteRecordMsg = msgText.record_deleted;
+const addcancelMsg = msgText.add_cancel;
+const editstudentMsg = msgText.student_updated;
+const editcancelMsg = msgText.edit_cancel;
 
 function showToast(msg, isError = false) {
     Swal.fire({
@@ -204,8 +199,8 @@ function showToast(msg, isError = false) {
 function showDateAlert() {
     Swal.fire({
         icon: 'error',
-        title: 'Invalid dates',
-        text: 'End date must be on or after the start date.',
+        title: msgText.date_title,
+        text: msgText.date_text,
         confirmButtonText: 'OK'
     });
 }
@@ -213,8 +208,8 @@ function showDateAlert() {
 function showHasRecordsAlert() {
     Swal.fire({
         icon: 'error',
-        title: 'Cannot delete student',
-        text: 'This student has attendance or leave/MC records. Set the status to Completed instead.',
+        title: msgText.records_title,
+        text: msgText.records_text,
         confirmButtonText: 'OK'
     });
 }
@@ -270,7 +265,7 @@ function previewImage(event) {
     const input = event.target;
     const fileName = input.closest(".file-upload")?.querySelector(".file-upload-name");
     const file = input.files?.[0];
-    if (fileName) fileName.textContent = file?.name || "No file chosen";
+    if (fileName) fileName.textContent = file?.name || msgText.no_file;
 
     const preview = input.form?.querySelector(".photo-preview");
     if (preview && file) {
@@ -338,7 +333,7 @@ if (photoCropModal && photoCropButtons.length && photoCropCanvas && photoCropZoo
             };
             cropImage.onerror = () => {
                 if (file) URL.revokeObjectURL(imageUrl);
-                showToast('<i class="fa-solid fa-circle-xmark"></i> Could not open this photo. Please choose another file.', true);
+                showToast(msgText.photo_fail, true);
             };
             cropImage.src = imageUrl;
         });
@@ -388,13 +383,13 @@ if (photoCropModal && photoCropButtons.length && photoCropCanvas && photoCropZoo
         const sourceSize = photoCropCanvas.width / cropScale.current;
         const outputContext = outputCanvas.getContext("2d");
         if (!outputContext) {
-            showToast('<i class="fa-solid fa-circle-xmark"></i> Could not crop this photo.', true);
+            showToast(msgText.crop_fail, true);
             return;
         }
         outputContext.drawImage(cropImage, sourceX, sourceY, sourceSize, sourceSize, 0, 0, outputCanvas.width, outputCanvas.height);
         outputCanvas.toBlob(blob => {
             if (!blob) {
-                showToast('<i class="fa-solid fa-circle-xmark"></i> Could not crop this photo.', true);
+                showToast(msgText.crop_fail, true);
                 return;
             }
             const croppedFile = new File([blob], "profile-photo.jpg", { type: "image/jpeg" });
@@ -482,7 +477,9 @@ if (modals.length && openBtns.length) {
         if (e.key === "Escape") modals.forEach(closeModal);
     });
 
-    // ===== Ask before deleting =====
+}
+
+// ===== Ask before deleting =====
 document.addEventListener('submit', function (e) {
     const form = e.target;
     if (!form.dataset.confirm) return;
@@ -499,5 +496,3 @@ document.addEventListener('submit', function (e) {
         if (result.isConfirmed) form.submit();
     });
 });
-
-}
