@@ -183,33 +183,72 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                                 <img class="photo-preview" alt="Selected student photo">
                                 <span>Click photo to adjust crop</span>
                             </button>
-                            <input type="text" name="name" placeholder="<?= htmlspecialchars($L['name']) ?>" required>
-                            <input type="text" name="ic_no" placeholder="YYMMDD-PB-####"  maxlength="14" oninput="formatIC(this)" required>
-                            <input type="text" name="student_no" placeholder="<?= htmlspecialchars($L['student no']) ?>" required>
-                            <input type="text" name="phone" placeholder="XXX-XXXX XXXX" maxlength="13" oninput="formatPhone(this)" required>
-                            <input type="text" name="institution" placeholder="<?= htmlspecialchars($L['institution']) ?>" required>
-                            <input type="email" name="email" placeholder="<?= htmlspecialchars($L['email']) ?>" required>
-                            <input type="text" name="course" placeholder="<?= htmlspecialchars($L['course']) ?>" required>
-                            <input type="text" name="supervisor" placeholder="<?= htmlspecialchars($L['supervisor']) ?>" required>
-                            <input type="date" name="start_date" placeholder="<?= htmlspecialchars($L['start date']) ?>" required>
-                            <input type="date" name="end_date" placeholder="<?= htmlspecialchars($L['end date']) ?>" required>
-                            <select name="status" required>
-                                <option value="" disabled selected><?= htmlspecialchars($L['status']) ?></option>
-                                <option value="Ongoing"><?= htmlspecialchars($L['ongoing']) ?></option>
-                                <option value="Completed"><?= htmlspecialchars($L['completed']) ?></option>
-                            </select>
-                            <select name="department" required>
-                                <option value="" disabled selected><?= htmlspecialchars($L['department']) ?></option>
-                                <?php foreach ($departmentKeys as $departmentKey) { ?>
-                                    <option value="<?= htmlspecialchars($departmentKey, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($L[$departmentKey] ?? $departmentKey, ENT_QUOTES, 'UTF-8') ?></option>
-                                <?php } ?>
-                            </select>
-                            <div class="file-upload">
-                                <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-label="Choose a student photo" onchange="previewImage(event)">
-                                <span class="file-upload-content">
-                                    <span class="file-upload-button"><?= htmlspecialchars($L['choose file']) ?></span>
-                                    <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
-                                </span>
+                            <label class="field">
+                                <span><?= htmlspecialchars($L['name']) ?></span>
+                                <input type="text" name="name" placeholder="<?= htmlspecialchars($L['name']) ?>" required>
+                            </label>
+                            <label class="field">
+                                <span><?= htmlspecialchars($L['ic no']) ?></span>
+                                <input type="text" name="ic_no" placeholder="YYMMDD-PB-####"  maxlength="14" oninput="formatIC(this)" required>
+                            </label>
+                            <label class="field">
+                                <span><?= htmlspecialchars($L['student no']) ?></span>
+                                <input type="text" name="student_no" placeholder="<?= htmlspecialchars($L['student no']) ?>" required>
+                            </label>
+                            <label class="field">
+                                <span><?= htmlspecialchars($L['phone']) ?></span>
+                                <input type="text" name="phone" placeholder="XXX-XXXX XXXX" maxlength="13" oninput="formatPhone(this)" required>
+                            </label>
+                            <label class="field">
+                                <span><?= htmlspecialchars($L['institution']) ?></span>
+                                <input type="text" name="institution" placeholder="<?= htmlspecialchars($L['institution']) ?>" required>
+                            </label>
+                            <label class="field">
+                                <span><?= htmlspecialchars($L['email']) ?></span>
+                                <input type="email" name="email" placeholder="<?= htmlspecialchars($L['email']) ?>" required>
+                            </label>
+                            <label class="field">
+                                <span><?= htmlspecialchars($L['course']) ?></span>
+                                <input type="text" name="course" placeholder="<?= htmlspecialchars($L['course']) ?>" required>
+                            </label>
+                            <label class="field">
+                                <span><?= htmlspecialchars($L['supervisor']) ?></span>
+                                <input type="text" name="supervisor" placeholder="<?= htmlspecialchars($L['supervisor']) ?>" required>
+                            </label>
+                            <label class="field">
+                                <span><?= htmlspecialchars($L['start date']) ?></span>
+                                <input type="date" name="start_date" placeholder="<?= htmlspecialchars($L['start date']) ?>" required>
+                            </label>
+                            <label class="field">
+                                <span><?= htmlspecialchars($L['end date']) ?></span>
+                                <input type="date" name="end_date" placeholder="<?= htmlspecialchars($L['end date']) ?>" required>
+                            </label>
+                            <label class="field">
+                                <span><?= htmlspecialchars($L['status']) ?></span>
+                                <select name="status" required>
+                                    <option value="" disabled selected><?= htmlspecialchars($L['status']) ?></option>
+                                    <option value="Ongoing"><?= htmlspecialchars($L['ongoing']) ?></option>
+                                    <option value="Completed"><?= htmlspecialchars($L['completed']) ?></option>
+                                </select>
+                            </label>
+                            <label class="field">
+                                <span><?= htmlspecialchars($L['department']) ?></span>
+                                <select name="department" required>
+                                    <option value="" disabled selected><?= htmlspecialchars($L['department']) ?></option>
+                                    <?php foreach ($departmentKeys as $departmentKey) { ?>
+                                        <option value="<?= htmlspecialchars($departmentKey, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($L[$departmentKey] ?? $departmentKey, ENT_QUOTES, 'UTF-8') ?></option>
+                                    <?php } ?>
+                                </select>
+                            </label>
+                            <div class="field">
+                                <span><?= htmlspecialchars($L['photo']) ?></span>
+                                <div class="file-upload">
+                                    <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-label="Choose a student photo" onchange="previewImage(event)">
+                                    <span class="file-upload-content">
+                                        <span class="file-upload-button"><?= htmlspecialchars($L['choose file']) ?></span>
+                                        <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
+                                    </span>
+                                </div>
                             </div>
                             <div class="form-buttons">
                                 <button type="button" onclick="showToast(addcancelMsg)" class="btncancel" id="cancelModalBtn"><?= htmlspecialchars($L['cancel']) ?></button>
@@ -307,33 +346,72 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                         <img class="photo-preview" alt="Selected student photo">
                         <span>Click photo to adjust crop</span>
                     </button>
-                    <input type="text" name="name" placeholder="<?= htmlspecialchars($L['name']) ?>" data-field="name" required>
-                    <input type="text" name="ic_no" placeholder="YYMMDD-PB-####"  maxlength="14" oninput="formatIC(this)" data-field="ic_no" required>
-                    <input type="text" name="student_no" placeholder="<?= htmlspecialchars($L['student no']) ?>" data-field="student_no" required>
-                    <input type="text" name="phone" placeholder="XXX-XXXX XXXX" maxlength="13" oninput="formatPhone(this)" data-field="phone" required>
-                    <input type="text" name="institution" placeholder="<?= htmlspecialchars($L['institution']) ?>" data-field="institution" required>
-                    <input type="email" name="email" placeholder="<?= htmlspecialchars($L['email']) ?>" data-field="email" required>
-                    <input type="text" name="course" placeholder="<?= htmlspecialchars($L['course']) ?>" data-field="course" required>
-                    <input type="text" name="supervisor" placeholder="<?= htmlspecialchars($L['supervisor']) ?>" data-field="supervisor" required>
-                    <input type="date" name="start_date" placeholder="<?= htmlspecialchars($L['start date']) ?>" data-field="start_date" required>
-                    <input type="date" name="end_date" placeholder="<?= htmlspecialchars($L['end date']) ?>" data-field="end_date" required>
-                    <select name="status" data-field="status" required>
-                        <option value="" disabled><?= htmlspecialchars($L['status']) ?></option>
-                        <option value="Ongoing"><?= htmlspecialchars($L['ongoing']) ?></option>
-                        <option value="Completed"><?= htmlspecialchars($L['completed']) ?></option>
-                    </select>
-                    <select name="department" data-field="department" required>
-                        <option value="" disabled selected><?= htmlspecialchars($L['department']) ?></option>
-                        <?php foreach ($departmentKeys as $departmentKey) { ?>
-                        <option value="<?= htmlspecialchars($departmentKey, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($L[$departmentKey] ?? $departmentKey, ENT_QUOTES, 'UTF-8') ?></option>
-                        <?php } ?>
-                    </select>
-                <div class="file-upload">
-                    <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-label="Choose a new student photo" onchange="previewImage(event)">
-                    <span class="file-upload-content">
-                        <span class="file-upload-button"><?= htmlspecialchars($L['choose file']) ?></span>
-                        <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
-                    </span>
+                    <label class="field">
+                        <span><?= htmlspecialchars($L['name']) ?></span>
+                        <input type="text" name="name" placeholder="<?= htmlspecialchars($L['name']) ?>" data-field="name" required>
+                    </label>
+                    <label class="field">
+                        <span><?= htmlspecialchars($L['ic no']) ?></span>
+                        <input type="text" name="ic_no" placeholder="YYMMDD-PB-####"  maxlength="14" oninput="formatIC(this)" data-field="ic_no" required>
+                    </label>
+                    <label class="field">
+                        <span><?= htmlspecialchars($L['student no']) ?></span>
+                        <input type="text" name="student_no" placeholder="<?= htmlspecialchars($L['student no']) ?>" data-field="student_no" required>
+                    </label>
+                    <label class="field">
+                        <span><?= htmlspecialchars($L['phone']) ?></span>
+                        <input type="text" name="phone" placeholder="XXX-XXXX XXXX" maxlength="13" oninput="formatPhone(this)" data-field="phone" required>
+                    </label>
+                    <label class="field">
+                        <span><?= htmlspecialchars($L['institution']) ?></span>
+                        <input type="text" name="institution" placeholder="<?= htmlspecialchars($L['institution']) ?>" data-field="institution" required>
+                    </label>
+                    <label class="field">
+                        <span><?= htmlspecialchars($L['email']) ?></span>
+                        <input type="email" name="email" placeholder="<?= htmlspecialchars($L['email']) ?>" data-field="email" required>
+                    </label>
+                    <label class="field">
+                        <span><?= htmlspecialchars($L['course']) ?></span>
+                        <input type="text" name="course" placeholder="<?= htmlspecialchars($L['course']) ?>" data-field="course" required>
+                    </label>
+                    <label class="field">
+                        <span><?= htmlspecialchars($L['supervisor']) ?></span>
+                        <input type="text" name="supervisor" placeholder="<?= htmlspecialchars($L['supervisor']) ?>" data-field="supervisor" required>
+                    </label>
+                    <label class="field">
+                        <span><?= htmlspecialchars($L['start date']) ?></span>
+                        <input type="date" name="start_date" placeholder="<?= htmlspecialchars($L['start date']) ?>" data-field="start_date" required>
+                    </label>
+                    <label class="field">
+                        <span><?= htmlspecialchars($L['end date']) ?></span>
+                        <input type="date" name="end_date" placeholder="<?= htmlspecialchars($L['end date']) ?>" data-field="end_date" required>
+                    </label>
+                    <label class="field">
+                        <span><?= htmlspecialchars($L['status']) ?></span>
+                        <select name="status" data-field="status" required>
+                            <option value="" disabled><?= htmlspecialchars($L['status']) ?></option>
+                            <option value="Ongoing"><?= htmlspecialchars($L['ongoing']) ?></option>
+                            <option value="Completed"><?= htmlspecialchars($L['completed']) ?></option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span><?= htmlspecialchars($L['department']) ?></span>
+                        <select name="department" data-field="department" required>
+                            <option value="" disabled selected><?= htmlspecialchars($L['department']) ?></option>
+                            <?php foreach ($departmentKeys as $departmentKey) { ?>
+                            <option value="<?= htmlspecialchars($departmentKey, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($L[$departmentKey] ?? $departmentKey, ENT_QUOTES, 'UTF-8') ?></option>
+                            <?php } ?>
+                        </select>
+                    </label>
+                <div class="field">
+                    <span><?= htmlspecialchars($L['photo']) ?></span>
+                    <div class="file-upload">
+                        <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-label="Choose a new student photo" onchange="previewImage(event)">
+                        <span class="file-upload-content">
+                            <span class="file-upload-button"><?= htmlspecialchars($L['choose file']) ?></span>
+                            <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
+                        </span>
+                    </div>
                 </div>
             <div class="form-buttons">
                 <button type="submit" class="btnedit" name="update"><?= htmlspecialchars($L['update']) ?></button>

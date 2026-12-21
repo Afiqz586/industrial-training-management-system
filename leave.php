@@ -196,29 +196,47 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                             <h1><?= htmlspecialchars($L['add student mc_leave']) ?></h1>
                             <form method="POST" action="action.php" enctype="multipart/form-data">
                                 <?= csrf_field() ?>
-                                <select name="student_id" id="studentSelect" required>
-                                    <option value="">Search student...</option>
-                                    <?php while ($st = mysqli_fetch_assoc($students)) { ?>
-                                    <option value="<?php echo (int)$st['student_id']; ?>">
-                                        <?php echo htmlspecialchars($st['student_no'] . ' - ' . $st['name']); ?>
-                                    </option>
-                                    <?php } ?>
-                                </select>
-                                <select name="type" required>
-                                    <option value="" disabled selected><?= htmlspecialchars($L['leave type']) ?></option>
-                                    <option value="Leave"><?= htmlspecialchars($L['leave']) ?></option>
-                                    <option value="MC"><?= htmlspecialchars($L['mc']) ?></option>
-                                </select>
-                                <input type="date" name="start_date" required>
-                                <input type="date" name="end_date" required>
-                                <input type="text" name="remarks" placeholder="<?= htmlspecialchars($L['remarks']) ?>" required>
-                                <div class="file-upload">
-                                <input type="file" name="document" id="photo-upload" accept="image/*,.pdf" aria-label="Choose a file" onchange="previewImage(event)">
-                                <span class="file-upload-content">
-                                    <span class="file-upload-button"><?= htmlspecialchars($L['choose file']) ?></span>
-                                    <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
-                                </span>
-                        </div>
+                                <div class="field">
+                                    <label for="studentSelect"><?= htmlspecialchars($L['student']) ?></label>
+                                    <select name="student_id" id="studentSelect" required>
+                                        <option value="">Search student...</option>
+                                        <?php while ($st = mysqli_fetch_assoc($students)) { ?>
+                                        <option value="<?php echo (int)$st['student_id']; ?>">
+                                            <?php echo htmlspecialchars($st['student_no'] . ' - ' . $st['name']); ?>
+                                        </option>
+                                        <?php } ?>
+                                    </select>
+                                </div>
+                                <label class="field">
+                                    <span><?= htmlspecialchars($L['leave type']) ?></span>
+                                    <select name="type" required>
+                                        <option value="" disabled selected><?= htmlspecialchars($L['leave type']) ?></option>
+                                        <option value="Leave"><?= htmlspecialchars($L['leave']) ?></option>
+                                        <option value="MC"><?= htmlspecialchars($L['mc']) ?></option>
+                                    </select>
+                                </label>
+                                <label class="field">
+                                    <span><?= htmlspecialchars($L['start date']) ?></span>
+                                    <input type="date" name="start_date" required>
+                                </label>
+                                <label class="field">
+                                    <span><?= htmlspecialchars($L['end date']) ?></span>
+                                    <input type="date" name="end_date" required>
+                                </label>
+                                <label class="field">
+                                    <span><?= htmlspecialchars($L['remarks']) ?></span>
+                                    <input type="text" name="remarks" placeholder="<?= htmlspecialchars($L['remarks']) ?>" required>
+                                </label>
+                                <div class="field">
+                                    <span><?= htmlspecialchars($L['document']) ?></span>
+                                    <div class="file-upload">
+                                    <input type="file" name="document" id="photo-upload" accept="image/*,.pdf" aria-label="Choose a file" onchange="previewImage(event)">
+                                    <span class="file-upload-content">
+                                        <span class="file-upload-button"><?= htmlspecialchars($L['choose file']) ?></span>
+                                        <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
+                                    </span>
+                            </div>
+                                </div>
 
                                 <div class="form-buttons">
                                     <button type="button" class="btncancel" id="cancelModalBtn"><?= htmlspecialchars($L['cancel']) ?></button>
@@ -239,19 +257,34 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                             <form method="POST" action="action.php" enctype="multipart/form-data">
                                 <?= csrf_field() ?>
                                 <input type="hidden" name="leave_mc_id" data-field="leave_mc_id">
-                                <select name="type" data-field="type" required>
-                                    <option value="Leave"><?= htmlspecialchars($L['leave']) ?></option>
-                                    <option value="MC"><?= htmlspecialchars($L['mc']) ?></option>
-                                </select>
-                                <input type="date" name="start_date" data-field="start_date" required>
-                                <input type="date" name="end_date" data-field="end_date" required>
-                                <input type="text" name="remarks" data-field="remarks" placeholder="<?= htmlspecialchars($L['remarks']) ?>" required>
-                                <div class="file-upload">
-                                    <input type="file" name="document" id="edit-photo-upload" accept="image/*,.pdf" aria-label="Choose a new file" onchange="previewImage(event)">
-                                    <span class="file-upload-content">
-                                        <span class="file-upload-button"><?= htmlspecialchars($L['choose file']) ?></span>
-                                        <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
-                                    </span>
+                                <label class="field">
+                                    <span><?= htmlspecialchars($L['leave type']) ?></span>
+                                    <select name="type" data-field="type" required>
+                                        <option value="Leave"><?= htmlspecialchars($L['leave']) ?></option>
+                                        <option value="MC"><?= htmlspecialchars($L['mc']) ?></option>
+                                    </select>
+                                </label>
+                                <label class="field">
+                                    <span><?= htmlspecialchars($L['start date']) ?></span>
+                                    <input type="date" name="start_date" data-field="start_date" required>
+                                </label>
+                                <label class="field">
+                                    <span><?= htmlspecialchars($L['end date']) ?></span>
+                                    <input type="date" name="end_date" data-field="end_date" required>
+                                </label>
+                                <label class="field">
+                                    <span><?= htmlspecialchars($L['remarks']) ?></span>
+                                    <input type="text" name="remarks" data-field="remarks" placeholder="<?= htmlspecialchars($L['remarks']) ?>" required>
+                                </label>
+                                <div class="field">
+                                    <span><?= htmlspecialchars($L['document']) ?></span>
+                                    <div class="file-upload">
+                                        <input type="file" name="document" id="edit-photo-upload" accept="image/*,.pdf" aria-label="Choose a new file" onchange="previewImage(event)">
+                                        <span class="file-upload-content">
+                                            <span class="file-upload-button"><?= htmlspecialchars($L['choose file']) ?></span>
+                                            <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
+                                        </span>
+                                    </div>
                                 </div>
                                 <div class="form-buttons">
                                     <button type="button" class="btncancel" id="cancelEditModalBtn"><?= htmlspecialchars($L['cancel']) ?></button>

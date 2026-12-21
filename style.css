@@ -1720,3 +1720,14 @@ button.btnadd {
     font-family: inherit;
     line-height: inherit;
 }
+
+/* visible label above each form field */
+.form-wrapper .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+}

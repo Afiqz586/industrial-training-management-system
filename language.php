@@ -3,6 +3,9 @@
 $lang = [
     'en' => [
         'dashboard' => 'Dashboard',
+        'student' => 'Student',
+        'photo' => 'Photo',
+        'document' => 'Document',
         'msg_saved_att' => 'Attendance saved successfully',
         'msg_save_fail' => 'Failed to save attendance. Please try again.',
         'msg_student_added' => 'Student added successfully',
@@ -155,6 +158,9 @@ $lang = [
 
     'bm' => [
         'dashboard' => 'Papan Pemuka',
+        'student' => 'Pelajar',
+        'photo' => 'Gambar',
+        'document' => 'Dokumen',
         'msg_saved_att' => 'Kehadiran berjaya disimpan',
         'msg_save_fail' => 'Kehadiran gagal disimpan. Sila cuba lagi.',
         'msg_student_added' => 'Pelajar berjaya ditambah',

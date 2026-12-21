@@ -175,26 +175,44 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                                 <img class="photo-preview" alt="Selected user photo">
                                 <span>Click photo to adjust crop</span>
                             </button>
-                            <input type="text" name="username" placeholder="<?= htmlspecialchars($L['username']) ?>" required>
-                            <input type="text" name="worker_id" placeholder="<?= htmlspecialchars($L['worker ID']) ?>" required>
-                            <input type="password" name="password" autocomplete="new-password" placeholder="<?= htmlspecialchars($L['password']) ?>" required>
-                            <select name="department" required>
-                                <option value="" disabled selected><?= htmlspecialchars($L['department']) ?></option>
-                                <?php foreach ($departmentKeys as $departmentKey) { ?>
-                                    <option value="<?= htmlspecialchars($lang['en'][$departmentKey], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($L[$departmentKey], ENT_QUOTES, 'UTF-8') ?></option>
-                                <?php } ?>
-                            </select>
-                            <select name="role" required>
-                                <option value="" disabled selected><?= htmlspecialchars($L['role']) ?></option>
-                                <option value="Chief Clerk"><?= htmlspecialchars($L['chief clerk']) ?></option>
-                                <option value="Super Admin"><?= htmlspecialchars($L['super admin']) ?></option>
-                            </select>
-                            <div class="file-upload">
-                                <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-label="Choose a user photo" onchange="previewImage(event)">
-                                <span class="file-upload-content">
-                                <span class="file-upload-button"><?= htmlspecialchars($L['choose file']) ?></span>
-                                <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
-                                </span>
+                            <label class="field">
+                                <span><?= htmlspecialchars($L['username']) ?></span>
+                                <input type="text" name="username" placeholder="<?= htmlspecialchars($L['username']) ?>" required>
+                            </label>
+                            <label class="field">
+                                <span><?= htmlspecialchars($L['worker ID']) ?></span>
+                                <input type="text" name="worker_id" placeholder="<?= htmlspecialchars($L['worker ID']) ?>" required>
+                            </label>
+                            <label class="field">
+                                <span><?= htmlspecialchars($L['password']) ?></span>
+                                <input type="password" name="password" autocomplete="new-password" placeholder="<?= htmlspecialchars($L['password']) ?>" required>
+                            </label>
+                            <label class="field">
+                                <span><?= htmlspecialchars($L['department']) ?></span>
+                                <select name="department" required>
+                                    <option value="" disabled selected><?= htmlspecialchars($L['department']) ?></option>
+                                    <?php foreach ($departmentKeys as $departmentKey) { ?>
+                                        <option value="<?= htmlspecialchars($lang['en'][$departmentKey], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($L[$departmentKey], ENT_QUOTES, 'UTF-8') ?></option>
+                                    <?php } ?>
+                                </select>
+                            </label>
+                            <label class="field">
+                                <span><?= htmlspecialchars($L['role']) ?></span>
+                                <select name="role" required>
+                                    <option value="" disabled selected><?= htmlspecialchars($L['role']) ?></option>
+                                    <option value="Chief Clerk"><?= htmlspecialchars($L['chief clerk']) ?></option>
+                                    <option value="Super Admin"><?= htmlspecialchars($L['super admin']) ?></option>
+                                </select>
+                            </label>
+                            <div class="field">
+                                <span><?= htmlspecialchars($L['photo']) ?></span>
+                                <div class="file-upload">
+                                    <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-label="Choose a user photo" onchange="previewImage(event)">
+                                    <span class="file-upload-content">
+                                    <span class="file-upload-button"><?= htmlspecialchars($L['choose file']) ?></span>
+                                    <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
+                                    </span>
+                                </div>
                             </div>
                             <div class="form-buttons">
                                 <button type="button" class="btncancel" id="cancelModalBtn"><?= htmlspecialchars($L['cancel']) ?></button>
@@ -275,30 +293,51 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                         <img class="photo-preview" data-field="photo" alt="Current user photo">
                         <span>Click photo to adjust crop</span>
                     </button>
-                    <input type="text" name="username" placeholder="<?= htmlspecialchars($L['username']) ?>" data-field="username" required>
-                    <input type="password" name="password" placeholder="<?= htmlspecialchars($L['new password']) ?>">
-                    <select name="role" data-field="role" required>
-                        <option value="Chief Clerk"><?= htmlspecialchars($L['chief clerk']) ?></option>
-                        <option value="Super Admin"><?= htmlspecialchars($L['super admin']) ?></option>
-                    </select>
-                    <select name="department" data-field="department" required>
-                        <option value="" disabled selected><?= htmlspecialchars($L['department']) ?></option>
-                        <?php foreach ($departmentKeys as $departmentKey) { ?>
-                            <option value="<?= htmlspecialchars($lang['en'][$departmentKey], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($L[$departmentKey], ENT_QUOTES, 'UTF-8') ?></option>
-                        <?php } ?>
-                    </select>
-                    <select name="status" data-field="status" required>
-                        <option value="Active"><?= htmlspecialchars($L['active']) ?></option>
-                        <option value="Inactive"><?= htmlspecialchars($L['inactive']) ?></option>
-                    </select>
-                    <div class="file-upload">
-                    <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-label="Choose a new user photo" onchange="previewImage(event)">
-                    <span class="file-upload-content">
-                        <span class="file-upload-button"><?= htmlspecialchars($L['choose file']) ?></span>
-                        <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
-                    </span>
-                </div>
-                <input type="text" name="worker_id" placeholder="<?= htmlspecialchars($L['worker ID']) ?>" data-field="worker_id" required>
+                    <label class="field">
+                        <span><?= htmlspecialchars($L['username']) ?></span>
+                        <input type="text" name="username" placeholder="<?= htmlspecialchars($L['username']) ?>" data-field="username" required>
+                    </label>
+                    <label class="field">
+                        <span><?= htmlspecialchars($L['new password']) ?></span>
+                        <input type="password" name="password" placeholder="<?= htmlspecialchars($L['new password']) ?>">
+                    </label>
+                    <label class="field">
+                        <span><?= htmlspecialchars($L['role']) ?></span>
+                        <select name="role" data-field="role" required>
+                            <option value="Chief Clerk"><?= htmlspecialchars($L['chief clerk']) ?></option>
+                            <option value="Super Admin"><?= htmlspecialchars($L['super admin']) ?></option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span><?= htmlspecialchars($L['department']) ?></span>
+                        <select name="department" data-field="department" required>
+                            <option value="" disabled selected><?= htmlspecialchars($L['department']) ?></option>
+                            <?php foreach ($departmentKeys as $departmentKey) { ?>
+                                <option value="<?= htmlspecialchars($lang['en'][$departmentKey], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($L[$departmentKey], ENT_QUOTES, 'UTF-8') ?></option>
+                            <?php } ?>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span><?= htmlspecialchars($L['status']) ?></span>
+                        <select name="status" data-field="status" required>
+                            <option value="Active"><?= htmlspecialchars($L['active']) ?></option>
+                            <option value="Inactive"><?= htmlspecialchars($L['inactive']) ?></option>
+                        </select>
+                    </label>
+                    <div class="field">
+                        <span><?= htmlspecialchars($L['photo']) ?></span>
+                        <div class="file-upload">
+                        <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-label="Choose a new user photo" onchange="previewImage(event)">
+                        <span class="file-upload-content">
+                            <span class="file-upload-button"><?= htmlspecialchars($L['choose file']) ?></span>
+                            <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
+                        </span>
+                    </div>
+                    </div>
+                <label class="field">
+                    <span><?= htmlspecialchars($L['worker ID']) ?></span>
+                    <input type="text" name="worker_id" placeholder="<?= htmlspecialchars($L['worker ID']) ?>" data-field="worker_id" required>
+                </label>
             <div class="form-buttons">
                 <button type="submit" class="btnedit" name="update_user"><?= htmlspecialchars($L['update']) ?></button>
                 <button type="button" onclick="window.location.href='user.php';" class="btncancel"><?= htmlspecialchars($L['cancel']) ?></button>
