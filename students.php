@@ -76,7 +76,7 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
             <a class="dropdown-item" href="<?php echo htmlspecialchars($filterUrl('Completed')); ?>"><?= htmlspecialchars($L['completed']) ?></a>
             </div>
             </div>
-            <a id="modalBtn" class="btnadd" data-modal-target="addStudentModal"><?= htmlspecialchars($L['add student']) ?></a>
+            <button type="button" id="modalBtn" class="btnadd" data-modal-target="addStudentModal"><?= htmlspecialchars($L['add student']) ?></button>
             <details class="export-menu">
             <summary class="btnadd"><?= htmlspecialchars($L['download excel']) ?> &#9662;</summary>
             <div class="export-list">
@@ -158,7 +158,10 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                                     data-status="<?php echo htmlspecialchars($info['status']); ?>"
                                     data-photo="<?php echo htmlspecialchars($info['photo'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
                                     data-department="<?php echo htmlspecialchars($info['department']); ?>"><i class="fa-solid fa-pencil" style="color: rgb(53, 157, 232);"></i></a>
-                                <form method="POST" action="action.php" onsubmit="return confirm('Are you sure you want to delete this user?')">
+                                <form method="POST" action="action.php"
+                                data-confirm="<?= htmlspecialchars(sprintf($L['confirm delete student'], $info['name'])) ?>"
+                                data-yes="<?= htmlspecialchars($L['delete']) ?>"
+                                data-no="<?= htmlspecialchars($L['cancel']) ?>"></form>
                                     <?= csrf_field() ?>
                                     <input type="hidden" name="delete" value="<?php echo $info['student_id']; ?>">
                                     <button type="submit" class="icon-delete" aria-label="Delete"><i class="fa-solid fa-trash" style="color: rgb(250, 1, 1);"></i></button>

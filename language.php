@@ -3,6 +3,9 @@
 $lang = [
     'en' => [
         'dashboard' => 'Dashboard',
+        'confirm delete student' => 'Delete student %s?',
+        'confirm delete user' => 'Delete user %s?',
+        'confirm delete leave' => 'Delete leave/MC record for %s?',
         'download excel' => 'Download Excel',
         'today' => 'Today',
         'this month' => 'This Month',
@@ -138,6 +141,9 @@ $lang = [
 
     'bm' => [
         'dashboard' => 'Papan Pemuka',
+        'confirm delete student' => 'Padam pelajar %s?',
+        'confirm delete user' => 'Padam pengguna %s?',
+        'confirm delete leave' => 'Padam rekod cuti/MC %s?',
         'download excel' => 'Muat Turun Excel',
         'today' => 'Hari Ini',
         'this month' => 'Bulan Ini',

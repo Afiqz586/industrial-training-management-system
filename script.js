@@ -482,4 +482,22 @@ if (modals.length && openBtns.length) {
         if (e.key === "Escape") modals.forEach(closeModal);
     });
 
+    // ===== Ask before deleting =====
+document.addEventListener('submit', function (e) {
+    const form = e.target;
+    if (!form.dataset.confirm) return;
+    e.preventDefault();
+    Swal.fire({
+        icon: 'warning',
+        text: form.dataset.confirm,
+        showCancelButton: true,
+        confirmButtonText: form.dataset.yes,
+        cancelButtonText: form.dataset.no,
+        confirmButtonColor: '#dc2626',
+        focusCancel: true
+    }).then(result => {
+        if (result.isConfirmed) form.submit();
+    });
+});
+
 }

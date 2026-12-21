@@ -1715,3 +1715,8 @@ a.dropdown-item:hover {
 @media (max-width: 600px) {
     .table-list th, .table_th, .table-list td { padding: 10px 4px; }
 }
+
+button.btnadd {
+    font-family: inherit;
+    line-height: inherit;
+}

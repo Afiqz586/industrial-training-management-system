@@ -105,7 +105,7 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
             <a class="dropdown-item" href="<?php echo htmlspecialchars($filterUrl('Leave')); ?>"><?= htmlspecialchars($L['leave']) ?></a>
             </div>
             </div>
-            <a id="modalBtn" class="btnadd"><?= htmlspecialchars($L['add mc_leave']) ?></a>
+            <button type="button" id="modalBtn" class="btnadd"><?= htmlspecialchars($L['add mc_leave']) ?></button>
             <details class="export-menu">
             <summary class="btnadd"><?= htmlspecialchars($L['download excel']) ?> &#9662;</summary>
             <div class="export-list">
@@ -173,7 +173,10 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                                     data-start_date="<?php echo htmlspecialchars($info['start_date']); ?>"
                                     data-end_date="<?php echo htmlspecialchars($info['end_date']); ?>"
                                     data-remarks="<?php echo htmlspecialchars($info['remarks'], ENT_QUOTES, 'UTF-8'); ?>"><i class="fa-solid fa-pencil" style="color: rgb(53, 157, 232);"></i></a>
-                                <form method="POST" action="action.php" onsubmit="return confirm('Are you sure you want to delete this leave record?')">
+                                <form method="POST" action="action.php"
+                                data-confirm="<?= htmlspecialchars(sprintf($L['confirm delete leave'], $info['name'])) ?>"
+                                data-yes="<?= htmlspecialchars($L['delete']) ?>"
+                                data-no="<?= htmlspecialchars($L['cancel']) ?>"></form>
                                 <?= csrf_field() ?>
                                 <input type="hidden" name="delete_leave" value="<?php echo (int)$info['leave_mc_id']; ?>">
                                 <button type="submit" class="icon-delete" aria-label="Delete leave record"><i class="fa-solid fa-trash" style="color: rgb(250, 1, 1);"></i></button>
