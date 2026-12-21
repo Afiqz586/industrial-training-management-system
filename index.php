@@ -122,7 +122,7 @@ $result = mysqli_stmt_get_result($stmt);
                     <tr>
                         <td class="table_td"><?php echo htmlspecialchars($info['student_no']); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($info['name']); ?></td>
-                        <td class="table_td"><?php echo htmlspecialchars($info['department']); ?></td>
+                        <td class="table_td"><?php echo htmlspecialchars($L[$info['department']] ?? $info['department']); ?></td>
                         <td class="table_td">
                         <?php if ($info['type'] == 'MC'): ?>
                             <span class="status-badge mc"><?= htmlspecialchars($L['mc']) ?></span>
