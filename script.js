@@ -156,13 +156,18 @@ function toggleStatusAbsent(button) {
 
 function toggleStatus(button) {
     if (!button.classList.contains("present")) {
-        button.classList.remove("absent", "notmarked");
+        button.classList.remove("absent", "notmarked", "mc", "leave");
         button.classList.add("present");
         button.textContent = "✓ " + button.closest(".table-list").dataset.present;
     } else {
-        button.classList.remove("present");
-        button.classList.add("absent");
-        button.textContent = "✕ " + button.closest(".table-list").dataset.absent;
+                button.classList.remove("present");
+        if (button.dataset.leave) {
+            button.classList.add(button.dataset.leave);
+            button.textContent = button.dataset.label;
+        } else {
+            button.classList.add("absent");
+            button.textContent = "✕ " + button.closest(".table-list").dataset.absent;
+        }
     }
     unsaved = true;
     setSaveStatus("Unsaved changes", "#d97706");

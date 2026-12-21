@@ -22,7 +22,9 @@ $to   = $range === 'month' ? date('Y-m-t')  : date('Y-m-d');
 if ($type === 'attendance' && $range === 'today') {
     $header = [$L['student ID'], $L['name'], $L['department'], $L['attendance']];
     $stmt = mysqli_prepare($dbconn,
-        "SELECT s.student_no, s.name, s.department, a.status
+        "SELECT s.student_no, s.name, s.department, a.status,
+        (SELECT LOWER(l.type) FROM leave_mc l
+         WHERE l.student_id = s.student_id AND ? BETWEEN l.start_date AND l.end_date LIMIT 1) AS leave_type
          FROM students s
          LEFT JOIN attendance a ON a.student_id = s.student_id AND a.date = ?
          WHERE s.status = 'Ongoing'
@@ -33,7 +35,8 @@ if ($type === 'attendance' && $range === 'today') {
     $stmt = mysqli_prepare($dbconn,
         "SELECT s.student_no, s.name, s.department,
                 SUM(a.status = 'Present') AS present,
-                SUM(a.status = 'Absent') AS absent
+                SUM(a.status = 'Absent' AND NOT EXISTS (SELECT 1 FROM leave_mc l
+                WHERE l.student_id = s.student_id AND a.date BETWEEN l.start_date AND l.end_date)) AS absent
          FROM students s
          INNER JOIN attendance a ON a.student_id = s.student_id
          WHERE a.date BETWEEN ? AND ?
@@ -121,11 +124,15 @@ while ($row = mysqli_fetch_assoc($result)) {
     if ($type === 'student' || $type === 'user') {
         $row['status'] = $L[strtolower($row['status'])] ?? $row['status'];
     } elseif ($type === 'attendance' && $range === 'today') {
-        // no record for today shows as Not Marked, same as the page
-        $row['status'] = $L[strtolower($row['status'] ?? 'not marked')];
+        // MC or leave shows unless the student is Present
+        $leave = $row['leave_type'];
+        unset($row['leave_type']);
+        $key = $row['status'] !== 'Present' && $leave !== null ? $leave : ($row['status'] ?? 'not marked');
+        $row['status'] = $L[strtolower($key)];
     } elseif ($type === 'attendance') {
         // percentage = Present out of recorded days
-        $row['percentage'] = round($row['present'] / ($row['present'] + $row['absent']) * 100) . '%';
+        $days = $row['present'] + $row['absent'];
+        $row['percentage'] = $days ? round($row['present'] / $days * 100) . '%' : '-';
     }
 
     fputcsv($out, array_map('safeCell', array_values($row)));

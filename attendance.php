@@ -16,7 +16,8 @@ $from = "FROM students s
 $where = "WHERE s.status = 'Ongoing'
           AND CONCAT_WS(' ', s.student_no, s.name, s.department) LIKE ?
           AND (? = '' OR (? = 'Present' AND a.status = 'Present')
-                    OR (? = 'Absent' AND a.status = 'Absent'))";
+            OR (? = 'Absent' AND a.status = 'Absent' AND NOT EXISTS (SELECT 1 FROM leave_mc l
+            WHERE l.student_id = s.student_id AND a.date BETWEEN l.start_date AND l.end_date)))";
 
 $stmt = mysqli_prepare($dbconn, "SELECT COUNT(*) $from $where");
 mysqli_stmt_bind_param($stmt, "sssss", $today, $like, $status, $status, $status);
@@ -27,13 +28,15 @@ $total_pages = max(1, (int)ceil($total_rows / $limit));
 if ($page > $total_pages) $page = $total_pages;
 $offset = ($page - 1) * $limit;
 
-$sql = "SELECT s.student_id, s.student_no, s.name, s.department, a.status
-        $from
-        $where
-        ORDER BY s.student_no ASC
-        LIMIT ? OFFSET ?";
+$sql = "SELECT s.student_id, s.student_no, s.name, s.department, a.status,
+               (SELECT LOWER(l.type) FROM leave_mc l
+                WHERE l.student_id = s.student_id AND ? BETWEEN l.start_date AND l.end_date LIMIT 1) AS leave_type
+                $from
+                $where
+                ORDER BY s.student_no ASC
+                LIMIT ? OFFSET ?";
 $stmt = mysqli_prepare($dbconn, $sql);
-mysqli_stmt_bind_param($stmt, "sssssii", $today, $like, $status, $status, $status, $limit, $offset);
+mysqli_stmt_bind_param($stmt, "ssssssii", $today, $today, $like, $status, $status, $status, $limit, $offset);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 
@@ -120,6 +123,8 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                         <td class="table_td">
                         <?php if ($info['status'] === 'Present'): ?>
                             <span button class="status-btn present" data-id="<?php echo (int)$info['student_id']; ?>" onclick="toggleStatus(this)">&#10003; <?= htmlspecialchars($L['present']) ?></span>
+                            <?php elseif ($info['leave_type'] !== null): ?>
+                            <span button class="status-btn <?= htmlspecialchars($info['leave_type']) ?>" data-leave="<?= htmlspecialchars($info['leave_type']) ?>" data-label="<?= htmlspecialchars($L[$info['leave_type']]) ?>" data-id="<?php echo (int)$info['student_id']; ?>" onclick="toggleStatus(this)"><?= htmlspecialchars($L[$info['leave_type']]) ?></span>
                             <?php elseif ($info['status'] === null): ?>
                             <span button class="status-btn notmarked" data-id="<?php echo (int)$info['student_id']; ?>" onclick="toggleStatus(this)"><?= htmlspecialchars($L['not marked']) ?></span>
                             <?php else: ?>

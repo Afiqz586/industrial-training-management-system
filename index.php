@@ -30,7 +30,8 @@ $totalStudents = (int) mysqli_fetch_assoc($studentCountResult)['total_students']
 // today's attendance for ongoing students only (not marked is counted in neither)
 $stmt = mysqli_prepare($dbconn,
     "SELECT COALESCE(SUM(a.status = 'Present'), 0) AS present,
-            COALESCE(SUM(a.status = 'Absent'), 0) AS absent
+            COALESCE(SUM(a.status = 'Absent' AND NOT EXISTS (SELECT 1 FROM leave_mc l
+            WHERE l.student_id = s.student_id AND a.date BETWEEN l.start_date AND l.end_date)), 0) AS absent
      FROM students s
      LEFT JOIN attendance a ON a.student_id = s.student_id AND a.date = ?
      WHERE s.status = 'Ongoing'");
