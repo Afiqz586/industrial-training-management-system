@@ -98,7 +98,7 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                 </form>
         </div>
         
-            <div class="table-list" id="studentList" data-present="<?= htmlspecialchars($L['present']) ?>" data-absent="<?= htmlspecialchars($L['absent']) ?>" data-notmarked="<?= htmlspecialchars($L['not marked']) ?>"></div>
+            <div class="table-list" id="studentList" data-present="<?= htmlspecialchars($L['present']) ?>" data-absent="<?= htmlspecialchars($L['absent']) ?>" data-notmarked="<?= htmlspecialchars($L['not marked']) ?>">
             <table border="1">
                 <thead>
                     <tr>
