@@ -16,7 +16,7 @@ $from = "FROM students s
 $where = "WHERE s.status = 'Ongoing'
           AND CONCAT_WS(' ', s.student_no, s.name, s.department) LIKE ?
           AND (? = '' OR (? = 'Present' AND a.status = 'Present')
-               OR (? = 'Absent' AND (a.status = 'Absent' OR a.status IS NULL)))";
+                    OR (? = 'Absent' AND a.status = 'Absent'))";
 
 $stmt = mysqli_prepare($dbconn, "SELECT COUNT(*) $from $where");
 mysqli_stmt_bind_param($stmt, "sssss", $today, $like, $status, $status, $status);
@@ -98,7 +98,7 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                 </form>
         </div>
         
-        <div class="table-list" id="studentList" data-present="<?= htmlspecialchars($L['present']) ?>" data-absent="<?= htmlspecialchars($L['absent']) ?>">
+            <div class="table-list" id="studentList" data-present="<?= htmlspecialchars($L['present']) ?>" data-absent="<?= htmlspecialchars($L['absent']) ?>" data-notmarked="<?= htmlspecialchars($L['not marked']) ?>"></div>
             <table border="1">
                 <thead>
                     <tr>
@@ -120,7 +120,9 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                         <td class="table_td">
                         <?php if ($info['status'] === 'Present'): ?>
                             <span button class="status-btn present" data-id="<?php echo (int)$info['student_id']; ?>" onclick="toggleStatus(this)">&#10003; <?= htmlspecialchars($L['present']) ?></span>
-                        <?php else: ?>
+                            <?php elseif ($info['status'] === null): ?>
+                            <span button class="status-btn notmarked" data-id="<?php echo (int)$info['student_id']; ?>" onclick="toggleStatus(this)"><?= htmlspecialchars($L['not marked']) ?></span>
+                            <?php else: ?>
                             <span button class="status-btn absent" data-id="<?php echo (int)$info['student_id']; ?>" onclick="toggleStatus(this)">&#10005; <?= htmlspecialchars($L['absent']) ?></span>
                         <?php endif; ?>
                         </td>

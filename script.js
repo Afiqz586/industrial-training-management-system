@@ -148,10 +148,15 @@ if (filter && filterButton) {
     });
 }
 
+function toggleStatusAbsent(button) {
+    button.classList.remove("notmarked");
+    button.classList.add("absent");
+    button.textContent = "✕ " + button.closest(".table-list").dataset.absent;
+}
 
 function toggleStatus(button) {
-    if (button.classList.contains("absent")) {
-        button.classList.remove("absent");
+    if (!button.classList.contains("present")) {
+        button.classList.remove("absent", "notmarked");
         button.classList.add("present");
         button.textContent = "✓ " + button.closest(".table-list").dataset.present;
     } else {
@@ -236,6 +241,7 @@ function saveAll() {
         .then(r => r.json())
         .then(d => {
         if (!d.ok) throw new Error("save failed");
+        document.querySelectorAll(".status-btn.notmarked").forEach(toggleStatusAbsent);
         unsaved = false;
         const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
         setSaveStatus("✓ Saved at " + t, "#16a34a");

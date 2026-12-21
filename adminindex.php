@@ -75,7 +75,6 @@ $result = mysqli_stmt_get_result($stmt);
      
     <main class="main-content">
         
-        
         <div class="welcome page-heading">
             <h1><?= htmlspecialchars($L['welcome']) ?>, <?php echo htmlspecialchars($username); ?>!</h1>
         </div>

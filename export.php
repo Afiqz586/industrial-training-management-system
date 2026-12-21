@@ -121,8 +121,8 @@ while ($row = mysqli_fetch_assoc($result)) {
     if ($type === 'student' || $type === 'user') {
         $row['status'] = $L[strtolower($row['status'])] ?? $row['status'];
     } elseif ($type === 'attendance' && $range === 'today') {
-        // no record for today shows as Absent, same as the page
-        $row['status'] = $row['status'] === 'Present' ? $L['present'] : $L['absent'];
+        // no record for today shows as Not Marked, same as the page
+        $row['status'] = $L[strtolower($row['status'] ?? 'not marked')];
     } elseif ($type === 'attendance') {
         // percentage = Present out of recorded days
         $row['percentage'] = round($row['present'] / ($row['present'] + $row['absent']) * 100) . '%';
