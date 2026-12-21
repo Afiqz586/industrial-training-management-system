@@ -29,7 +29,7 @@ if ($type === 'attendance' && $range === 'today') {
          LEFT JOIN attendance a ON a.student_id = s.student_id AND a.date = ?
          WHERE s.status = 'Ongoing'
          ORDER BY s.student_no ASC");
-    mysqli_stmt_bind_param($stmt, "s", $from);
+        mysqli_stmt_bind_param($stmt, "ss", $from, $from);
 } elseif ($type === 'attendance') {
     $header = [$L['student ID'], $L['name'], $L['department'], $L['present'], $L['absent'], $L['percentage']];
     $stmt = mysqli_prepare($dbconn,

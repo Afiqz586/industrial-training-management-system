@@ -872,6 +872,7 @@ a.dropdown-item:hover {
     color: #2e7d32;
 }
 
+.status-badge.completed,
 .status-btn.mc,
 .status-badge.mc {
     background-color: #e3f2fd;
