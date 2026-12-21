@@ -176,7 +176,7 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                                 <form method="POST" action="action.php"
                                 data-confirm="<?= htmlspecialchars(sprintf($L['confirm delete leave'], $info['name'])) ?>"
                                 data-yes="<?= htmlspecialchars($L['delete']) ?>"
-                                data-no="<?= htmlspecialchars($L['cancel']) ?>"></form>
+                                data-no="<?= htmlspecialchars($L['cancel']) ?>">
                                 <?= csrf_field() ?>
                                 <input type="hidden" name="delete_leave" value="<?php echo (int)$info['leave_mc_id']; ?>">
                                 <button type="submit" class="icon-delete" aria-label="Delete leave record"><i class="fa-solid fa-trash" style="color: rgb(250, 1, 1);"></i></button>

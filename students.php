@@ -161,7 +161,7 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                                 <form method="POST" action="action.php"
                                 data-confirm="<?= htmlspecialchars(sprintf($L['confirm delete student'], $info['name'])) ?>"
                                 data-yes="<?= htmlspecialchars($L['delete']) ?>"
-                                data-no="<?= htmlspecialchars($L['cancel']) ?>"></form>
+                                data-no="<?= htmlspecialchars($L['cancel']) ?>">
                                     <?= csrf_field() ?>
                                     <input type="hidden" name="delete" value="<?php echo $info['student_id']; ?>">
                                     <button type="submit" class="icon-delete" aria-label="Delete"><i class="fa-solid fa-trash" style="color: rgb(250, 1, 1);"></i></button>
