@@ -1710,3 +1710,8 @@ a.dropdown-item:hover {
     .login .login-logo, .login .login-side-text, .login .login-side .description { position: static; margin: 0; }
     .login .form-box.login-form { height: auto; }
 }
+
+/* phone: tighter cells so the attendance table fits */
+@media (max-width: 600px) {
+    .table-list th, .table_th, .table-list td { padding: 10px 4px; }
+}
