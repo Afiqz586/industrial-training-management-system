@@ -1,5 +1,7 @@
 <?php
 include("dbconn.php");
+require_once __DIR__ . '/language.php';
+
 $limit  = 10;
 $page   = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
 $search = trim($_GET['search'] ?? '');
