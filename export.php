@@ -36,7 +36,7 @@ if ($type === 'attendance' && $range === 'today') {
         "SELECT s.student_no, s.name, s.department,
                 SUM(a.status = 'Present') AS present,
                 SUM(a.status = 'Absent' AND NOT EXISTS (SELECT 1 FROM leave_mc l
-                WHERE l.student_id = s.student_id AND a.date BETWEEN l.start_date AND l.end_date)) AS absent
+                WHERE l.student_id = s.student_id AND l.type = 'MC' AND a.date BETWEEN l.start_date AND l.end_date)) AS absent
          FROM students s
          INNER JOIN attendance a ON a.student_id = s.student_id
          WHERE a.date BETWEEN ? AND ?

@@ -16,11 +16,11 @@ $from = "FROM students s
 $where = "WHERE s.status = 'Ongoing'
           AND CONCAT_WS(' ', s.student_no, s.name, s.department) LIKE ?
           AND (? = '' OR (? = 'Present' AND a.status = 'Present')
-            OR (? = 'Absent' AND a.status = 'Absent' AND NOT EXISTS (SELECT 1 FROM leave_mc l
-            WHERE l.student_id = s.student_id AND a.date BETWEEN l.start_date AND l.end_date)))";
+          OR (? = 'Absent' AND COALESCE(a.status, '') <> 'Present' AND COALESCE((SELECT l.type FROM leave_mc l
+          WHERE l.student_id = s.student_id AND ? BETWEEN l.start_date AND l.end_date LIMIT 1), a.status) IN ('Absent', 'Leave')))";
 
 $stmt = mysqli_prepare($dbconn, "SELECT COUNT(*) $from $where");
-mysqli_stmt_bind_param($stmt, "sssss", $today, $like, $status, $status, $status);
+mysqli_stmt_bind_param($stmt, "ssssss", $today, $like, $status, $status, $status, $today);
 mysqli_stmt_execute($stmt);
 $total_rows = mysqli_fetch_row(mysqli_stmt_get_result($stmt))[0];
 
@@ -36,7 +36,7 @@ $sql = "SELECT s.student_id, s.student_no, s.name, s.department, a.status,
                 ORDER BY s.student_no ASC
                 LIMIT ? OFFSET ?";
 $stmt = mysqli_prepare($dbconn, $sql);
-mysqli_stmt_bind_param($stmt, "ssssssii", $today, $today, $like, $status, $status, $status, $limit, $offset);
+mysqli_stmt_bind_param($stmt, "sssssssii", $today, $today, $like, $status, $status, $status, $today, $limit, $offset);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 
