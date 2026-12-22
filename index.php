@@ -30,9 +30,8 @@ $totalStudents = (int) mysqli_fetch_assoc($studentCountResult)['total_students']
 // today's attendance for ongoing students only (not marked is counted in neither)
 $stmt = mysqli_prepare($dbconn,
         "SELECT COALESCE(SUM(t.state = 'Present'), 0) AS present,
-            COALESCE(SUM(t.state = 'Absent'), 0) AS absent,
+            COALESCE(SUM(t.state IN ('Absent', 'Leave')), 0) AS absent,
             COALESCE(SUM(t.state = 'MC'), 0) AS mc,
-            COALESCE(SUM(t.state = 'Leave'), 0) AS on_leave,
             COALESCE(SUM(t.state = 'NotMarked'), 0) AS not_marked
      FROM (SELECT CASE WHEN a.status = 'Present' THEN 'Present'
                   ELSE COALESCE((SELECT l.type FROM leave_mc l
@@ -47,7 +46,6 @@ $attendanceToday = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 $studentPresentCount   = (int) $attendanceToday['present'];
 $studentAbsentCount    = (int) $attendanceToday['absent'];
 $studentMcCount        = (int) $attendanceToday['mc'];
-$studentLeaveCount     = (int) $attendanceToday['on_leave'];
 $studentNotMarkedCount = (int) $attendanceToday['not_marked'];
 
 $from  = "FROM leave_mc l JOIN students s ON s.student_id = l.student_id";
@@ -112,11 +110,6 @@ $result = mysqli_stmt_get_result($stmt);
                 <i class="fa-solid fa-notes-medical"></i>
                 <h2><?= $studentMcCount ?></h2>
                 <h5><?= htmlspecialchars($L['mc']) ?></h5>
-            </div>
-            <div class="dash-card onleave">
-                <i class="fa-solid fa-calendar-minus"></i>
-                <h2><?= $studentLeaveCount ?></h2>
-                <h5><?= htmlspecialchars($L['leave']) ?></h5>
             </div>
             <div class="dash-card notmarked">
                 <i class="fa-solid fa-circle-question"></i>

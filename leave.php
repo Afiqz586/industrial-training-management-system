@@ -172,7 +172,7 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                                     data-type="<?php echo htmlspecialchars($info['type']); ?>"
                                     data-start_date="<?php echo htmlspecialchars($info['start_date']); ?>"
                                     data-end_date="<?php echo htmlspecialchars($info['end_date']); ?>"
-                                    data-remarks="<?php echo htmlspecialchars($info['remarks'], ENT_QUOTES, 'UTF-8'); ?>"><i class="fa-solid fa-pencil" style="color: rgb(53, 157, 232);"></i></>
+                                    data-remarks="<?php echo htmlspecialchars($info['remarks'], ENT_QUOTES, 'UTF-8'); ?>"><i class="fa-solid fa-pencil" style="color: rgb(53, 157, 232);"></i></a>
                                 <form method="POST" action="action.php"
                                 data-confirm="<?= htmlspecialchars(sprintf($L['confirm delete leave'], $info['name'])) ?>"
                                 data-yes="<?= htmlspecialchars($L['delete']) ?>"
