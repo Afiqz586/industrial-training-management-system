@@ -1731,3 +1731,26 @@ button.btnadd {
     font-weight: 600;
     text-align: left;
 }
+
+
+/* dashboard date and extra cards */
+.dash-date { margin: 0; color: #52525b; }
+.dash-card.mc h2 { color: #1565c0; }
+.dash-card.onleave h2 { color: #92600a; }
+.dash-card.notmarked h2 { color: #52525b; }
+
+/* phone: ID shown under name in attendance table */
+.id-under { display: none; }
+
+/* desktop: six cards in one row */
+@media (min-width: 601px) {
+    .cards .dash-card { min-width: 120px; padding: 24px 8px; }
+}
+
+@media (max-width: 600px) {
+    .cards { flex-wrap: wrap; }
+    .dash-card { flex: 1 1 28%; }
+    .table-list .col-id { display: none; }
+    .id-under { display: block; color: #52525b; }
+    .status-btn { white-space: nowrap; padding: 5px 8px; }
+}

@@ -132,7 +132,7 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                         </td>
                         <td>
                             <div class="action-icons">
-                                <a href="#" class="icon-edit open-modal" data-modal-target="userDetailsModal"
+                                <a href="#" class="icon-edit open-modal" data-modal-target="userDetailsModal" title="<?= htmlspecialchars($L['view']) ?>" aria-label="<?= htmlspecialchars($L['view']) ?>"
                                     data-username="<?php echo htmlspecialchars($info['username']); ?>"
                                     data-worker_id="<?php echo htmlspecialchars((int)$info['worker_id']); ?>"
                                     data-role="<?php echo htmlspecialchars($info['role']); ?>"
@@ -141,13 +141,7 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                                     data-status="<?php echo htmlspecialchars($info['status']); ?>"
                                     data-status_display="<?php echo htmlspecialchars($info['status'] === 'Active' ? $L['active'] : $L['inactive']); ?>"
                                     data-photo="<?php echo htmlspecialchars($info['photo'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"><i class="fa-solid fa-eye" style="color: rgb(147, 156, 151);"></i></a>
-                                <a href="#" class="icon-edit open-modal" data-modal-target="userEditModal" aria-label="Edit <?php echo htmlspecialchars($info['username']); ?>"
-                                    data-user_id="<?php echo (int)$info['user_id']; ?>"
-                                    data-username="<?php echo htmlspecialchars($info['username']); ?>"
-                                    data-worker_id="<?php echo htmlspecialchars((int)$info['worker_id']); ?>"
-                                    data-role="<?php echo htmlspecialchars($info['role']); ?>"
-                                    data-department="<?php echo htmlspecialchars($info['department'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
-                                    data-status="<?php echo htmlspecialchars($info['status']); ?>"
+                                <a href="#" class="icon-edit open-modal" data-modal-target="userEditModal" title="<?= htmlspecialchars($L['edit']) ?>" aria-label="Edit <?php echo htmlspecialchars($info['username']); ?>"
                                     data-photo="<?php echo htmlspecialchars($info['photo'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
                                     <i class="fa-solid fa-pencil" style="color: rgb(53, 157, 232);"></i></a>
                                 <form method="POST" action="action.php"
@@ -156,7 +150,7 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                                 data-no="<?= htmlspecialchars($L['cancel']) ?>">
                                     <?= csrf_field() ?>
                                     <input type="hidden" name="delete_user" value="<?php echo (int)$info['user_id']; ?>">
-                                    <button type="submit" class="icon-delete" aria-label="Delete user"><i class="fa-solid fa-trash" style="color: rgb(250, 1, 1);"></i></button>
+                                    <button type="submit" class="icon-delete" title="<?= htmlspecialchars($L['delete']) ?>" aria-label="Delete user"><i class="fa-solid fa-trash" style="color: rgb(250, 1, 1);"></i></button>
                                 </form>
                             </div>
                         </td>
@@ -171,9 +165,9 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                         <h1><?= htmlspecialchars($L['add user']) ?></h1>
                         <form method="POST" action="action.php" enctype="multipart/form-data" autocomplete="off">
                             <?= csrf_field() ?>
-                            <button type="button" class="photo-preview-button" aria-label="Adjust user photo crop" hidden>
-                                <img class="photo-preview" alt="Selected user photo">
-                                <span>Click photo to adjust crop</span>
+                            <button type="button" class="photo-preview-button" aria-label="<?= htmlspecialchars($L['crop_adjust']) ?>" hidden>
+                                <img class="photo-preview" alt="<?= htmlspecialchars($L['photo']) ?>">
+                                <span><?= htmlspecialchars($L['crop_click']) ?></span>
                             </button>
                             <label class="field">
                                 <span><?= htmlspecialchars($L['username']) ?></span>
@@ -225,16 +219,16 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
 
             <div id="profilePhotoCropModal" class="photo-crop-modal" role="dialog" aria-modal="true" aria-labelledby="profilePhotoCropTitle" hidden>
                 <div class="photo-crop-dialog">
-                    <h2 id="profilePhotoCropTitle">Adjust profile photo</h2>
-                    <p>Drag the photo to choose which part appears in the square profile picture.</p>
-                    <canvas class="photo-crop-canvas" width="320" height="320" aria-label="Photo crop area"></canvas>
+                    <h2 id="profilePhotoCropTitle"><?= htmlspecialchars($L['crop_title']) ?></h2>
+                    <p><?= htmlspecialchars($L['crop_help']) ?></p>
+                    <canvas class="photo-crop-canvas" width="320" height="320" aria-label="<?= htmlspecialchars($L['crop_area']) ?>"></canvas>
                     <label class="photo-crop-zoom" for="profilePhotoZoom">
-                        Zoom
+                        <?= htmlspecialchars($L['crop_zoom']) ?>
                         <input id="profilePhotoZoom" type="range" min="1" max="3" step="0.01" value="1">
                     </label>
                     <div class="photo-crop-actions">
-                        <button type="button" class="btncancel" data-crop-cancel>Cancel</button>
-                        <button type="button" class="btnadd2" data-crop-apply>Apply crop</button>
+                        <button type="button" class="btncancel" data-crop-cancel><?= htmlspecialchars($L['cancel']) ?></button>
+                        <button type="button" class="btnadd2" data-crop-apply><?= htmlspecialchars($L['crop_apply']) ?></button>
                     </div>
                 </div>
             </div>
@@ -289,9 +283,9 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                     <form method="POST" action="action.php" enctype="multipart/form-data">
                     <?= csrf_field() ?>
                     <input type="hidden" name="user_id" data-field="user_id">
-                    <button type="button" class="photo-preview-button" aria-label="Adjust user photo crop" hidden>
-                        <img class="photo-preview" data-field="photo" alt="Current user photo">
-                        <span>Click photo to adjust crop</span>
+                     <button type="button" class="photo-preview-button" aria-label="<?= htmlspecialchars($L['crop_adjust']) ?>" hidden>
+                        <img class="photo-preview" data-field="photo" alt="<?= htmlspecialchars($L['photo']) ?>">
+                        <span><?= htmlspecialchars($L['crop_click']) ?></span>
                     </button>
                     <label class="field">
                         <span><?= htmlspecialchars($L['username']) ?></span>

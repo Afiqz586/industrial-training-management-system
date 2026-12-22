@@ -11,7 +11,7 @@ if (!in_array($type, ['', 'MC', 'Leave'], true)) {
 $like   = "%$search%";
 
 $from  = "FROM leave_mc l JOIN students s ON s.student_id = l.student_id";
-$where = "WHERE CONCAT_WS(' ', l.leave_mc_id, s.student_no, s.name, s.department, l.type, l.start_date, l.end_date, l.remarks) LIKE ?
+$where = "WHERE CONCAT_WS(' ', l.leave_mc_id, s.student_no, s.name, s.department, l.type, DATE_FORMAT(l.start_date, '%d/%m/%Y'), DATE_FORMAT(l.end_date, '%d/%m/%Y'), l.remarks) LIKE ?
           AND (? = '' OR l.type = ?)";
 
 $stmt = mysqli_prepare($dbconn, "SELECT COUNT(*) $from $where");
@@ -153,8 +153,8 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                         <?php elseif ($info['type'] == 'Leave'): ?>
                             <span class="status-badge leave"><?= htmlspecialchars($L['leave']) ?></span>
                         <?php endif; ?></td>
-                        <td class="table_td"><?php echo htmlspecialchars($info['start_date']); ?></td>
-                        <td class="table_td"><?php echo htmlspecialchars($info['end_date']); ?></td>
+                        <td class="table_td"><?php echo date('d/m/Y', strtotime($info['start_date'])); ?></td>
+                        <td class="table_td"><?php echo date('d/m/Y', strtotime($info['end_date'])); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($info['remarks']); ?></td>
                         <td class="table_td">
                         <?php if (!empty($info['document'])): ?>
@@ -167,19 +167,19 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                         </td>
                         <td class="table_td">
                             <div class="action-icons">
-                                <a href="#" class="icon-edit open-modal" data-modal-target="leaveEditModal" aria-label="Edit leave record for <?php echo htmlspecialchars($info['name'], ENT_QUOTES, 'UTF-8'); ?>"
+                                <a href="#" class="icon-edit open-modal" data-modal-target="leaveEditModal" title="<?= htmlspecialchars($L['edit']) ?>" aria-label="Edit leave record for <?php echo htmlspecialchars($info['name'], ENT_QUOTES, 'UTF-8'); ?>"
                                     data-leave_mc_id="<?php echo (int)$info['leave_mc_id']; ?>"
                                     data-type="<?php echo htmlspecialchars($info['type']); ?>"
                                     data-start_date="<?php echo htmlspecialchars($info['start_date']); ?>"
                                     data-end_date="<?php echo htmlspecialchars($info['end_date']); ?>"
-                                    data-remarks="<?php echo htmlspecialchars($info['remarks'], ENT_QUOTES, 'UTF-8'); ?>"><i class="fa-solid fa-pencil" style="color: rgb(53, 157, 232);"></i></a>
+                                    data-remarks="<?php echo htmlspecialchars($info['remarks'], ENT_QUOTES, 'UTF-8'); ?>"><i class="fa-solid fa-pencil" style="color: rgb(53, 157, 232);"></i></>
                                 <form method="POST" action="action.php"
                                 data-confirm="<?= htmlspecialchars(sprintf($L['confirm delete leave'], $info['name'])) ?>"
                                 data-yes="<?= htmlspecialchars($L['delete']) ?>"
                                 data-no="<?= htmlspecialchars($L['cancel']) ?>">
                                 <?= csrf_field() ?>
                                 <input type="hidden" name="delete_leave" value="<?php echo (int)$info['leave_mc_id']; ?>">
-                                <button type="submit" class="icon-delete" aria-label="Delete leave record"><i class="fa-solid fa-trash" style="color: rgb(250, 1, 1);"></i></button>
+                                <button type="submit" class="icon-delete" title="<?= htmlspecialchars($L['delete']) ?>" aria-label="Delete leave record"><i class="fa-solid fa-trash" style="color: rgb(250, 1, 1);"></i></button>
                                 </form>
                             </div>
                         </td>
@@ -235,9 +235,8 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                                         <span class="file-upload-button"><?= htmlspecialchars($L['choose file']) ?></span>
                                         <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
                                     </span>
-                            </div>
                                 </div>
-
+                                </div>
                                 <div class="form-buttons">
                                     <button type="button" class="btncancel" id="cancelModalBtn"><?= htmlspecialchars($L['cancel']) ?></button>
                                     <button type="submit" class="btnadd2" name="add_leave"><?= htmlspecialchars($L['add']) ?></button>

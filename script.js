@@ -446,7 +446,7 @@ if (modals.length && openBtns.length) {
                 } else if (el.matches("input, select, textarea")) {
                     el.value = value;
                 } else {
-                    el.textContent = value;
+                    el.textContent = value.replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3/$2/$1");
                 }
             });
             modal.style.display = "block";

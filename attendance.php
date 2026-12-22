@@ -71,7 +71,7 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
      <?php include 'includes/sidebar.php';?>
      <main class="main-content">
         <div id="liststudents">
-        <h1><?= htmlspecialchars($L['student attendance']) ?>: <?php echo date('d M Y'); ?> </h1>
+        <h1><?= htmlspecialchars($L['student attendance']) ?>: <?php echo date('d/m/Y'); ?> </h1>
         </div>
         <div class="toolbar">
             <div class="filter">
@@ -105,7 +105,7 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
             <table border="1">
                 <thead>
                     <tr>
-                        <th class="table_th"><?= htmlspecialchars($L['student ID']) ?></th>
+                        <th class="table_th col-id"><?= htmlspecialchars($L['student ID']) ?></th>
                         <th class="table_th"><?= htmlspecialchars($L['name']) ?></th>
                         <th class="table_th"><?= htmlspecialchars($L['department']) ?></th>
                         <th class="table_th"><?= htmlspecialchars($L['attendance']) ?></th>
@@ -117,8 +117,8 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                     <?php } ?>
                     <?php while($info = $result->fetch_assoc()) { ?>
                     <tr>
-                        <td class="table_td"><?php echo htmlspecialchars($info['student_no']); ?></td>
-                        <td class="table_td"><?php echo htmlspecialchars($info['name']); ?></td>
+                        <td class="table_td col-id"><?php echo htmlspecialchars($info['student_no']); ?></td>
+                        <td class="table_td"><?php echo htmlspecialchars($info['name']); ?><small class="id-under"><?php echo htmlspecialchars($info['student_no']); ?></small></td>
                         <td class="table_td"><?php echo htmlspecialchars($L[$info['department']] ?? $info['department']); ?></td>
                         <td class="table_td">
                         <?php if ($info['status'] === 'Present'): ?>

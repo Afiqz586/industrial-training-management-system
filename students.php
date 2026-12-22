@@ -9,7 +9,7 @@ if (!in_array($status, ['', 'Ongoing', 'Completed'], true)) {
 }
 $like   = "%$search%";
 
-$where = "WHERE CONCAT_WS(' ', student_no, name, course, institution, department, start_date, end_date, status) LIKE ?
+$where = "WHERE CONCAT_WS(' ', student_no, name, course, institution, department, DATE_FORMAT(start_date, '%d/%m/%Y'), DATE_FORMAT(end_date, '%d/%m/%Y'), status) LIKE ?
           AND (? = '' OR status = ?)";
 
 $stmt = mysqli_prepare($dbconn, "SELECT COUNT(*) FROM students $where");
@@ -118,8 +118,8 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                         <td class="table_td"><?php echo htmlspecialchars($info['name']); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($info['institution']); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($L[$info['department']] ?? $info['department']); ?></td>
-                        <td class="table_td nowrap"><?php echo htmlspecialchars($info['start_date']); ?></td>
-                        <td class="table_td nowrap"><?php echo htmlspecialchars($info['end_date']); ?></td>
+                        <td class="table_td nowrap"><?php echo date('d/m/Y', strtotime($info['start_date'])); ?></td>
+                        <td class="table_td nowrap"><?php echo date('d/m/Y', strtotime($info['end_date'])); ?></td>
                         <td class="table_td">
                         <?php if ($info['status'] == 'Ongoing'): ?>
                             <span class="status-badge ongoing"><?= htmlspecialchars($L['ongoing']) ?></span>
@@ -129,7 +129,7 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                         </td>
                         <td>
                             <div class="action-icons">
-                                <a href="#" class="icon-edit open-modal" data-modal-target="studentDetailsModal"
+                                <a href="#" class="icon-edit open-modal" data-modal-target="studentDetailsModal" title="<?= htmlspecialchars($L['view']) ?>" aria-label="<?= htmlspecialchars($L['view']) ?>"
                                     data-name="<?php echo htmlspecialchars($info['name']); ?>"
                                     data-student_no="<?php echo htmlspecialchars($info['student_no']); ?>"
                                     data-ic_no="<?php echo htmlspecialchars($info['ic_no']); ?>"
@@ -143,7 +143,7 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                                     data-end_date="<?php echo htmlspecialchars($info['end_date']); ?>"
                                     data-status="<?php echo htmlspecialchars($info['status']); ?>"
                                     data-photo="<?php echo htmlspecialchars($info['photo'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"><i class="fa-solid fa-eye" style="color: rgb(147, 156, 151);"></i></a>
-                                <a href="#" class="icon-edit open-modal" data-modal-target="studentEditModal" aria-label="Edit <?php echo htmlspecialchars($info['name']); ?>"
+                                <a href="#" class="icon-edit open-modal" data-modal-target="studentEditModal" title="<?= htmlspecialchars($L['edit']) ?>" aria-label="Edit <?php echo htmlspecialchars($info['name']); ?>"
                                     data-student_id="<?php echo (int)$info['student_id']; ?>"
                                     data-name="<?php echo htmlspecialchars($info['name']); ?>"
                                     data-ic_no="<?php echo htmlspecialchars($info['ic_no']); ?>"
@@ -164,7 +164,7 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                                 data-no="<?= htmlspecialchars($L['cancel']) ?>">
                                     <?= csrf_field() ?>
                                     <input type="hidden" name="delete" value="<?php echo $info['student_id']; ?>">
-                                    <button type="submit" class="icon-delete" aria-label="Delete"><i class="fa-solid fa-trash" style="color: rgb(250, 1, 1);"></i></button>
+                                    <button type="submit" class="icon-delete" title="<?= htmlspecialchars($L['delete']) ?>" aria-label="Delete"><i class="fa-solid fa-trash" style="color: rgb(250, 1, 1);"></i></button>
                                 </form>
                             </div>
                         </td>
@@ -179,9 +179,9 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                         <h1><?= htmlspecialchars($L['add student']) ?></h1>
                         <form method="POST" action="action.php" enctype="multipart/form-data">
                             <?= csrf_field() ?>
-                            <button type="button" class="photo-preview-button" aria-label="Adjust student photo crop" hidden>
-                                <img class="photo-preview" alt="Selected student photo">
-                                <span>Click photo to adjust crop</span>
+                                <button type="button" class="photo-preview-button" aria-label="<?= htmlspecialchars($L['crop_adjust']) ?>" hidden>
+                                <img class="photo-preview" alt="<?= htmlspecialchars($L['photo']) ?>">
+                                <span><?= htmlspecialchars($L['crop_click']) ?></span>
                             </button>
                             <label class="field">
                                 <span><?= htmlspecialchars($L['name']) ?></span>
@@ -261,16 +261,16 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
 
             <div id="profilePhotoCropModal" class="photo-crop-modal" role="dialog" aria-modal="true" aria-labelledby="profilePhotoCropTitle" hidden>
                 <div class="photo-crop-dialog">
-                    <h2 id="profilePhotoCropTitle">Adjust profile photo</h2>
-                    <p>Drag the photo to choose which part appears in the square profile picture.</p>
-                    <canvas class="photo-crop-canvas" width="320" height="320" aria-label="Photo crop area"></canvas>
+                    <h2 id="profilePhotoCropTitle"><?= htmlspecialchars($L['crop_title']) ?></h2>
+                    <p><?= htmlspecialchars($L['crop_help']) ?></p>
+                    <canvas class="photo-crop-canvas" width="320" height="320" aria-label="<?= htmlspecialchars($L['crop_area']) ?>"></canvas>
                     <label class="photo-crop-zoom" for="profilePhotoZoom">
-                        Zoom
+                        <?= htmlspecialchars($L['crop_zoom']) ?>
                         <input id="profilePhotoZoom" type="range" min="1" max="3" step="0.01" value="1">
                     </label>
                     <div class="photo-crop-actions">
-                        <button type="button" class="btncancel" data-crop-cancel>Cancel</button>
-                        <button type="button" class="btnadd2" data-crop-apply>Apply crop</button>
+                        <button type="button" class="btncancel" data-crop-cancel><?= htmlspecialchars($L['cancel']) ?></button>
+                        <button type="button" class="btnadd2" data-crop-apply><?= htmlspecialchars($L['crop_apply']) ?></button>
                     </div>
                 </div>
             </div>
@@ -342,9 +342,9 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                     <form method="POST" action="action.php" enctype="multipart/form-data">
                     <?= csrf_field() ?>
                     <input type="hidden" name="student_id" data-field="student_id">
-                    <button type="button" class="photo-preview-button" aria-label="Adjust student photo crop" hidden>
-                        <img class="photo-preview" alt="Selected student photo">
-                        <span>Click photo to adjust crop</span>
+                        <button type="button" class="photo-preview-button" aria-label="<?= htmlspecialchars($L['crop_adjust']) ?>" hidden>
+                        <img class="photo-preview" alt="<?= htmlspecialchars($L['photo']) ?>">
+                        <span><?= htmlspecialchars($L['crop_click']) ?></span>
                     </button>
                     <label class="field">
                         <span><?= htmlspecialchars($L['name']) ?></span>

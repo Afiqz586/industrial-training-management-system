@@ -21,7 +21,7 @@ if (!in_array($activity, ['', 'Add', 'Update', 'Delete', 'Create'], true)) {
 $like = "%$search%";
 
 $from  = "FROM activity_logs a";
-$where = "WHERE CONCAT_WS(' ', a.log_id, a.worker_id, a.username, a.role, a.activity, a.description, a.created_at) LIKE ?
+$where = "WHERE CONCAT_WS(' ', a.log_id, a.worker_id, a.username, a.role, a.activity, a.description, DATE_FORMAT(a.created_at, '%d/%m/%Y %H:%i')) LIKE ?
           AND (? = '' OR a.role = ?)
           AND (? = '' OR a.activity LIKE CONCAT('%', ?, '%'))";
 // If activity column stores e.g. "Add Student", use this line instead:
@@ -155,7 +155,7 @@ $url = function (array $changes) use ($search, $role, $activity) {
                             <td class="table_td"><?= htmlspecialchars($info['username']) ?></td>
                             <td class="table_td"><?= htmlspecialchars($info['role']) ?></td>
                             <td class="table_td"><?= $description ?></td>
-                            <td class="table_td"><?= htmlspecialchars($info['created_at']) ?></td>
+                            <td class="table_td"><?= date('d/m/Y H:i', strtotime($info['created_at'])) ?></td>
                         </tr>
                         <?php } ?>
                     </tbody>

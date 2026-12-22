@@ -2,6 +2,15 @@
 
 $lang = [
     'en' => [
+        'view' => 'View',
+        'edit' => 'Edit',
+        'crop_adjust' => 'Adjust photo crop',
+        'crop_click' => 'Click photo to adjust crop',
+        'crop_title' => 'Adjust profile photo',
+        'crop_help' => 'Drag the photo to choose which part appears in the square profile picture.',
+        'crop_area' => 'Photo crop area',
+        'crop_zoom' => 'Zoom',
+        'crop_apply' => 'Apply crop',
         'dashboard' => 'Dashboard',
         'student' => 'Student',
         'photo' => 'Photo',
@@ -157,6 +166,15 @@ $lang = [
     ],
 
     'bm' => [
+        'view' => 'Lihat',
+        'edit' => 'Sunting',
+        'crop_adjust' => 'Laraskan potongan gambar',
+        'crop_click' => 'Klik gambar untuk laraskan potongan',
+        'crop_title' => 'Laraskan gambar profil',
+        'crop_help' => 'Seret gambar untuk pilih bahagian yang dipaparkan dalam gambar profil.',
+        'crop_area' => 'Kawasan potongan gambar',
+        'crop_zoom' => 'Zum',
+        'crop_apply' => 'Guna potongan',
         'dashboard' => 'Papan Pemuka',
         'student' => 'Pelajar',
         'photo' => 'Gambar',

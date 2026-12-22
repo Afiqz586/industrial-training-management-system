@@ -29,20 +29,29 @@ $totalStudents = (int) mysqli_fetch_assoc($studentCountResult)['total_students']
 
 // today's attendance for ongoing students only (not marked is counted in neither)
 $stmt = mysqli_prepare($dbconn,
-    "SELECT COALESCE(SUM(a.status = 'Present'), 0) AS present,
-            COALESCE(SUM(a.status = 'Absent' AND NOT EXISTS (SELECT 1 FROM leave_mc l
-            WHERE l.student_id = s.student_id AND a.date BETWEEN l.start_date AND l.end_date)), 0) AS absent
-     FROM students s
-     LEFT JOIN attendance a ON a.student_id = s.student_id AND a.date = ?
-     WHERE s.status = 'Ongoing'");
-mysqli_stmt_bind_param($stmt, "s", $today);
+        "SELECT COALESCE(SUM(t.state = 'Present'), 0) AS present,
+            COALESCE(SUM(t.state = 'Absent'), 0) AS absent,
+            COALESCE(SUM(t.state = 'MC'), 0) AS mc,
+            COALESCE(SUM(t.state = 'Leave'), 0) AS on_leave,
+            COALESCE(SUM(t.state = 'NotMarked'), 0) AS not_marked
+     FROM (SELECT CASE WHEN a.status = 'Present' THEN 'Present'
+                  ELSE COALESCE((SELECT l.type FROM leave_mc l
+                       WHERE l.student_id = s.student_id AND ? BETWEEN l.start_date AND l.end_date LIMIT 1),
+                       a.status, 'NotMarked') END AS state
+           FROM students s
+           LEFT JOIN attendance a ON a.student_id = s.student_id AND a.date = ?
+           WHERE s.status = 'Ongoing') t");
+mysqli_stmt_bind_param($stmt, "ss", $today, $today);
 mysqli_stmt_execute($stmt);
 $attendanceToday = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
-$studentPresentCount = (int) $attendanceToday['present'];
-$studentAbsentCount  = (int) $attendanceToday['absent'];
+$studentPresentCount   = (int) $attendanceToday['present'];
+$studentAbsentCount    = (int) $attendanceToday['absent'];
+$studentMcCount        = (int) $attendanceToday['mc'];
+$studentLeaveCount     = (int) $attendanceToday['on_leave'];
+$studentNotMarkedCount = (int) $attendanceToday['not_marked'];
 
 $from  = "FROM leave_mc l JOIN students s ON s.student_id = l.student_id";
-$where = "WHERE CONCAT_WS(' ', l.leave_mc_id, s.student_no, s.name, s.department, l.type, l.start_date, l.end_date, l.remarks) LIKE ?";
+$where = "WHERE CONCAT_WS(' ', l.leave_mc_id, s.student_no, s.name, s.department, l.type, DATE_FORMAT(l.start_date, '%d/%m/%Y'), DATE_FORMAT(l.end_date, '%d/%m/%Y'), l.remarks) LIKE ?";
 
 $stmt = mysqli_prepare($dbconn, "SELECT COUNT(*) $from $where");
 mysqli_stmt_bind_param($stmt, "s", $like);
@@ -81,6 +90,7 @@ $result = mysqli_stmt_get_result($stmt);
     
         
         <h1><?= htmlspecialchars($L['dashboard']) ?></h1>
+        <p class="dash-date"><?= htmlspecialchars($L['today']) ?>: <?= date('d/m/Y') ?></p>
 
         <div class="cards">
             <div class="dash-card total">
@@ -97,6 +107,21 @@ $result = mysqli_stmt_get_result($stmt);
                 <i class="fa-solid fa-user-xmark"></i>
                 <h2><?= $studentAbsentCount ?></h2>
                 <h5><?= htmlspecialchars($L['absent']) ?></h5>
+            </div>
+            <div class="dash-card mc">
+                <i class="fa-solid fa-notes-medical"></i>
+                <h2><?= $studentMcCount ?></h2>
+                <h5><?= htmlspecialchars($L['mc']) ?></h5>
+            </div>
+            <div class="dash-card onleave">
+                <i class="fa-solid fa-calendar-minus"></i>
+                <h2><?= $studentLeaveCount ?></h2>
+                <h5><?= htmlspecialchars($L['leave']) ?></h5>
+            </div>
+            <div class="dash-card notmarked">
+                <i class="fa-solid fa-circle-question"></i>
+                <h2><?= $studentNotMarkedCount ?></h2>
+                <h5><?= htmlspecialchars($L['not marked']) ?></h5>
             </div>
         </div>
         <h2 class="table-title"><?= htmlspecialchars($L['recent leave mc']) ?></h2>
@@ -129,8 +154,8 @@ $result = mysqli_stmt_get_result($stmt);
                         <?php elseif ($info['type'] == 'Leave'): ?>
                             <span class="status-badge leave"><?= htmlspecialchars($L['leave']) ?></span>
                         <?php endif; ?></td>
-                        <td class="table_td"><?php echo htmlspecialchars($info['start_date']); ?></td>
-                        <td class="table_td"><?php echo htmlspecialchars($info['end_date']); ?></td>
+                        <td class="table_td"><?php echo date('d/m/Y', strtotime($info['start_date'])); ?></td>
+                        <td class="table_td"><?php echo date('d/m/Y', strtotime($info['end_date'])); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($info['remarks']); ?></td>
                     </tr>
                     <?php } ?>
