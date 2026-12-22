@@ -84,7 +84,7 @@ unset($_SESSION['toast_flash']);
             ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
         </script>
         <div class="notification">
-            <button id="notif-btn" class="notification-button" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notificationDropdown">
+            <button id="notif-btn" class="notification-button" type="button" aria-label="<?= htmlspecialchars($L['notifications']) ?>" aria-expanded="false" aria-controls="notificationDropdown">
              <i class="fa-regular fa-bell" style="color: rgb(101, 97, 97);"></i>
             </button>
             <span id="notif-badge" class="notification-badge" <?= $unreadNotificationCount === 0 ? 'hidden' : '' ?>>
@@ -93,7 +93,7 @@ unset($_SESSION['toast_flash']);
             <div id="notificationDropdown" class="dropdown-content notification-dropdown">
                 <div class="notification-heading">
                     <strong>Notifications</strong>
-                    <button id="clear-btn" type="button">Clear all</button>
+                   <button id="clear-btn" type="button"><?= htmlspecialchars($L['clear all']) ?></button>
                 </div>
                 <ul id="notif-list" aria-live="polite">
                     <?php foreach ($notifications as $notification): ?>

@@ -3,6 +3,10 @@
 $lang = [
     'en' => [
         'view' => 'View',
+        'notifications' => 'Notifications',
+        'clear all' => 'Clear all',
+        'choose student' => 'Search student...',
+        'all roles' => 'All Roles',
         'edit' => 'Edit',
         'crop_adjust' => 'Adjust photo crop',
         'crop_click' => 'Click photo to adjust crop',
@@ -167,6 +171,10 @@ $lang = [
 
     'bm' => [
         'view' => 'Lihat',
+        'notifications' => 'Pemberitahuan',
+        'clear all' => 'Kosongkan semua',
+        'choose student' => 'Cari pelajar...',
+        'all roles' => 'Semua Peranan',
         'edit' => 'Sunting',
         'crop_adjust' => 'Laraskan potongan gambar',
         'crop_click' => 'Klik gambar untuk laraskan potongan',

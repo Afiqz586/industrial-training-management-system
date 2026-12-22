@@ -199,7 +199,7 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                                 <div class="field">
                                     <label for="studentSelect"><?= htmlspecialchars($L['student']) ?></label>
                                     <select name="student_id" id="studentSelect" required>
-                                        <option value="">Search student...</option>
+                                        <option value=""><?= htmlspecialchars($L['choose student']) ?></option>
                                         <?php while ($st = mysqli_fetch_assoc($students)) { ?>
                                         <option value="<?php echo (int)$st['student_id']; ?>">
                                             <?php echo htmlspecialchars($st['student_no'] . ' - ' . $st['name']); ?>
