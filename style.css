@@ -1754,3 +1754,30 @@ button.btnadd {
     .id-under { display: block; color: #52525b; }
     .status-btn { white-space: nowrap; padding: 5px 8px; }
 }
+
+/* bigger click area for row actions */
+.action-icons { gap: 4px; }
+.action-icons a,
+.action-icons button.icon-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    min-height: 32px;
+}
+
+@media (max-width: 600px) {
+    /* stop names breaking one word per line */
+    .table-list td:nth-child(2) { min-width: 130px; }
+
+    /* keep Actions visible while the table scrolls sideways */
+    .table-list table:has(.action-icons) tr > :last-child {
+        position: sticky;
+        right: 0;
+        box-shadow: -4px 0 6px rgba(0, 0, 0, 0.08);
+    }
+    .table-list table:has(.action-icons) td:last-child { background: #fff; }
+    .action-icons { flex-direction: column; }
+    .action-icons a,
+    .action-icons button.icon-delete { min-width: 44px; min-height: 40px; }
+}

@@ -77,17 +77,17 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
         </div>
 
         <div class="cards">
-            <div class="dash-card">
+            <div class="dash-card total">
                 <i class="fa-solid fa-users"></i>
                 <h2><?php echo (int)$counts['total']; ?></h2>
                 <h5><?= htmlspecialchars($L['total records']) ?></h5>
             </div>
-            <div class="dash-card">
+            <div class="dash-card mc">
                 <i class="fa-solid fa-user-doctor"></i>
                 <h2><?php echo (int)$counts['mc']; ?></h2>
                 <h5><?= htmlspecialchars($L['mc']) ?></h5>
             </div>
-            <div class="dash-card">
+            <div class="dash-card onleave">
                 <i class="fa-solid fa-user-xmark"></i>
                 <h2><?php echo (int)$counts['leave_count']; ?></h2>
                 <h5><?= htmlspecialchars($L['leave']) ?></h5>

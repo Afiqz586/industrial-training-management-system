@@ -3,7 +3,7 @@
 <aside class="sidebar">
     <div class="sidebar-header">
         <img src="images/MPSLogo.png" class="header-logo" alt="MPS Logo">
-        <button class="sidebar-toggle" id="sidebarToggle">
+        <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Toggle menu"></button>
             <i class="fa-solid fa-bars"></i>
         </button>
     </div>
@@ -11,19 +11,19 @@
     <div class="sidebar-content">
         <ul class="menu-list">
             <li class="menu-item">
-                <a href="adminindex.php" class="menu-link <?= $current == 'adminindex.php' ? 'active' : '' ?>">
+                <a href="adminindex.php" class="menu-link <?= $current == 'adminindex.php' ? 'active' : '' ?>" title="<?= htmlspecialchars($L['dashboard']) ?>"></a>
                     <i class="fa-solid fa-house"></i>
                     <span class="menu-text"><?= htmlspecialchars($L['dashboard']) ?></span>
                 </a>
             </li>
             <li class="menu-item">
-                <a href="students.php" class="menu-link <?= $current == 'students.php' ? 'active' : '' ?>">
+                <a href="students.php" class="menu-link <?= $current == 'students.php' ? 'active' : '' ?>" title="<?= htmlspecialchars($L['students']) ?>"></a>
                     <i class="fa-solid fa-user-graduate"></i>
                     <span class="menu-text"><?= htmlspecialchars($L['students']) ?></span>
                 </a>
             </li>
             <li class="menu-item">
-                <a href="user.php" class="menu-link <?= $current == 'user.php' ? 'active' : '' ?>">
+                <a href="user.php" class="menu-link <?= $current == 'user.php' ? 'active' : '' ?>" title="<?= htmlspecialchars($L['users']) ?>"></a>
                     <i class="fa-solid fa-users"></i>
                     <span class="menu-text"><?= htmlspecialchars($L['users']) ?></span>
                 </a>
