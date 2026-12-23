@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600&display=swap');
+
 /* ========== VARIABLES ========== */
 :root {
     --color-bg-sidebar: #ffffff;
@@ -1787,3 +1789,61 @@ button.btnadd {
     .action-icons a,
     .action-icons button.icon-delete { min-width: 44px; min-height: 40px; }
 }
+
+/* ========== NEW LOOK (MYDS style) ========== */
+:root {
+    --color-border-hr: #e4e4e7;
+    --color-text--primary: #18181b;
+    --color-bg-secondary: #f4f4f5;
+    --color-scrollbar-thumb: #d4d4d8;
+}
+
+body { font-family: 'Inter', sans-serif; color: #18181b; }
+h1, h2, h3, .table-title { font-family: 'Poppins', sans-serif; font-weight: 600; }
+
+/* cards: thin border, soft shadow */
+.dash-card, .form-wrapper {
+    border: 1px solid #e4e4e7;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.07);
+}
+
+/* buttons and fields: same corner size */
+.btnadd, .btnadd2, .btnedit, .btnsubmit,
+.form-wrapper .btncancel, .photo-crop-actions button { border-radius: 8px; }
+.search-bar input,
+.form-wrapper input, .form-wrapper select,
+.form-wrapper .file-upload, .form-wrapper .ts-control,
+.login .input-box { border: 1px solid #d4d4d8; border-radius: 8px; }
+.form-wrapper .file-upload input[type="file"] { border: none; }
+
+/* blue ring on the active field */
+.search-bar input:focus,
+.form-wrapper input:focus, .form-wrapper select:focus,
+.login .input-box:focus-within {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(150, 183, 255, 0.5);
+}
+
+/* tables: grey header, thin row lines */
+.table-list th, .table_th {
+    background: #fafafa;
+    color: #3f3f46;
+    font-weight: 600;
+    border-bottom: 1px solid #e4e4e7;
+}
+.table-list td { border-bottom: 1px solid #f4f4f5; }
+.table-list tr:hover td { background: #fafafa; }
+
+/* login box */
+.login .wrapper {
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+}
+
+.search-bar input { border-radius: 8px 0 0 8px; }
+.btnsearch { border-radius: 0 8px 8px 0; }
+.form-wrapper .btnadd2, .form-wrapper .btnedit, .form-wrapper .btncancel { border-radius: 8px; }
+.form-wrapper .btncancel { background: #fff; border: 1px solid #d4d4d8; }
+.form-wrapper select { background: #fff; }
