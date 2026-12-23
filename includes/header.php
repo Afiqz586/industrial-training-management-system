@@ -92,7 +92,7 @@ unset($_SESSION['toast_flash']);
             </span>
             <div id="notificationDropdown" class="dropdown-content notification-dropdown">
                 <div class="notification-heading">
-                    <strong>Notifications</strong>
+                    <strong><?= htmlspecialchars($L['notifications']) ?></strong>
                    <button id="clear-btn" type="button"><?= htmlspecialchars($L['clear all']) ?></button>
                 </div>
                 <ul id="notif-list" aria-live="polite">

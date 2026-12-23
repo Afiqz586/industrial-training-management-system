@@ -1,3 +1,4 @@
+<?php /** @var array $L */ ?>
 <?php $current = basename($_SERVER['PHP_SELF']); ?>
 
 <aside class="sidebar">
