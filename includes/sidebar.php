@@ -38,7 +38,7 @@
 
         <ul class="menu-list logout-list">
             <li class="menu-item">
-                <a href="logout.php" class="menu-link" title="<?= htmlspecialchars($L['logout']) ?>"></a>
+                <a href="logout.php" class="menu-link" title="<?= htmlspecialchars($L['logout']) ?>">
                     <i class="fa-solid fa-right-from-bracket" style="color: rgb(250, 1, 1);"></i>
                     <span class="menu-text"><?= htmlspecialchars($L['logout']) ?></span>
                 </a>
