@@ -29,7 +29,7 @@
                 </a>
             </li>
             <li class="menu-item">
-                <a href="activity.php" class="menu-link <?= $current == 'activity.php' ? 'active' : '' ?>" title="<?= htmlspecialchars($L['activity logs']) ?>"></a>
+                <a href="activity.php" class="menu-link <?= $current == 'activity.php' ? 'active' : '' ?>" title="<?= htmlspecialchars($L['activity logs']) ?>">
                     <i class="fa-solid fa-clipboard-list"></i>
                     <span class="menu-text"><?= htmlspecialchars($L['activity logs']) ?></span>
                 </a>
@@ -38,7 +38,7 @@
 
         <ul class="menu-list logout-list">
             <li class="menu-item">
-                <a href="logout.php" class="menu-link" title="<?= htmlspecialchars($L['logout']) ?>"></a>
+                <a href="logout.php" class="menu-link" title="<?= htmlspecialchars($L['logout']) ?>">
                     <i class="fa-solid fa-right-from-bracket" style="color: rgb(250, 1, 1);"></i>
                     <span class="menu-text"><?= htmlspecialchars($L['logout']) ?></span>
                 </a>
