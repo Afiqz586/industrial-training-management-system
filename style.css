@@ -1110,6 +1110,11 @@ a.dropdown-item:hover {
     border-radius: 6px;
 }
 
+.login .input-box:focus-within {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 2px;
+}
+
 .login .input-box input {
     flex: 1;
     padding: 12px 0;
@@ -1128,6 +1133,7 @@ a.dropdown-item:hover {
 }
 
 .login .form-box .outer-placeholder {
+    display: block;
     position: static;
     margin: 0;
     padding-bottom: 4px;

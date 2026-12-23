@@ -21,6 +21,7 @@ $htmlLang = $currentLang === 'bm' ? 'ms' : 'en';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($L['log in'], ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
@@ -51,12 +52,12 @@ $htmlLang = $currentLang === 'bm' ? 'ms' : 'en';
             <h1><?= htmlspecialchars($L['log in'], ENT_QUOTES, 'UTF-8') ?></h1>
             <p><?= htmlspecialchars($L['use the form below to log in'], ENT_QUOTES, 'UTF-8') ?></p>
             <form name="form" method="post" action="loginProcess.php">
-                <p class="outer-placeholder"><?= htmlspecialchars($L['username'], ENT_QUOTES, 'UTF-8') ?></p>
+                <label class="outer-placeholder" for="username"><?= htmlspecialchars($L['username'], ENT_QUOTES, 'UTF-8') ?></label>
                 <div class="input-box">
                     <i class="fa-solid fa-user" style="color: rgb(0, 0, 0)"></i>
-                    <input type="text" name="username" placeholder="" required>
+                    <input type="text" id="username" name="username" placeholder="" required>
                 </div>
-                <p class="outer-placeholder"><?= htmlspecialchars($L['password'], ENT_QUOTES, 'UTF-8') ?></p>
+                <label class="outer-placeholder" for="myPassword"><?= htmlspecialchars($L['password'], ENT_QUOTES, 'UTF-8') ?></label>
                 <div class="input-box">
                     <i class="fa-solid fa-lock" style="color: rgb(0, 0, 0)"></i>
                     <input type="password" id="myPassword" name="password" placeholder="" required>

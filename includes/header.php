@@ -54,7 +54,7 @@ while ($notification = mysqli_fetch_assoc($notificationResult)) {
     }
 }
 mysqli_stmt_close($notificationStmt);
-?>
+?><script>document.documentElement.lang = "<?= $currentLang === 'bm' ? 'ms' : 'en' ?>";</script>
 
 <?php $current = basename($_SERVER['PHP_SELF']); ?>
 <?php
