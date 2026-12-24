@@ -282,9 +282,6 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                                     <span><?= htmlspecialchars($L['remarks']) ?></span>
                                     <input type="text" name="remarks" data-field="remarks" placeholder="<?= htmlspecialchars($L['remarks']) ?>" required>
                                 </label>
-                                <div class="field doc-upload" data-too-big="<?= htmlspecialchars($L['file_too_big']) ?>"
-                                data-wrong-type="<?= htmlspecialchars($L['file_wrong_type']) ?>">
-                                <span><?= htmlspecialchars($L['document']) ?></span>
                                 <div class="field doc-upload" data-too-big="<?= htmlspecialchars($L['file_too_big']) ?>" data-wrong-type="<?= htmlspecialchars($L['file_wrong_type']) ?>">
                                 <span><?= htmlspecialchars($L['document']) ?></span>
                                     <div class="doc-upload-row">

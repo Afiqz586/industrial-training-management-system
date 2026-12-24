@@ -92,7 +92,7 @@ $url = function (array $changes) use ($search, $role, $activity) {
             <div class="toolbar">
                 <div class="filter">
                     <button class="filter-button" type="button" aria-label="Filter" aria-expanded="false" aria-controls="filterDropdown">
-                        <i class="fa-solid fa-sliders" style="color: #6b6b74);"></i>
+                        <i class="fa-solid fa-sliders" style="color: #6b6b74;"></i>
                     </button>
                     <div id="filterDropdown" class="dropdown-content filter-dropdown">
 
