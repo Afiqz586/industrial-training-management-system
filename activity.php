@@ -60,7 +60,6 @@ $url = function (array $changes) use ($search, $role, $activity) {
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>ITMS</title>
-        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
         <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css" rel="stylesheet">
         <link rel="stylesheet" href="style.css">
@@ -85,13 +84,13 @@ $url = function (array $changes) use ($search, $role, $activity) {
     'Super Admin' => 'Super Admin',
     ];
     ?>
-        <main class="main-content">
+        <main class="main-content" id="main" tabindex="-1">
             <div class="page-heading">
                 <h1><?= htmlspecialchars($L['activity logs']) ?></h1>
             </div>
             <div class="toolbar">
                 <div class="filter">
-                    <button class="filter-button" type="button" aria-label="Filter" aria-expanded="false" aria-controls="filterDropdown">
+                    <button class="filter-button" type="button" aria-label="<?= htmlspecialchars($L['filter_label']) ?>" aria-expanded="false" aria-controls="filterDropdown">
                         <i class="fa-solid fa-sliders" style="color: #6b6b74;"></i>
                     </button>
                     <div id="filterDropdown" class="dropdown-content filter-dropdown">
@@ -120,22 +119,23 @@ $url = function (array $changes) use ($search, $role, $activity) {
                 <form method="get" class="search-bar">
                     <input type="hidden" name="role" value="<?= htmlspecialchars($role) ?>">
                     <input type="hidden" name="activity" value="<?= htmlspecialchars($activity) ?>">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" name="search" placeholder="<?= htmlspecialchars($L['search']) ?>"
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <input type="search" name="search" aria-label="<?= htmlspecialchars($L['search']) ?>" placeholder="<?= htmlspecialchars($L['search']) ?>"
                         value="<?= htmlspecialchars($search) ?>">
                     <button type="submit" class="btnsearch"><?= htmlspecialchars($L['search']) ?></button>
                 </form>
             </div>
             <div class="table-list" id="activityList">
-                <table border="1">
+                <table>
+                <caption class="sr-only"><?= htmlspecialchars($L['activity logs']) ?></caption>
                     <thead>
                         <tr>
-                            <th class="table_th"><?= htmlspecialchars($L['activity ID']) ?></th>
-                            <th class="table_th"><?= htmlspecialchars($L['worker ID']) ?></th>
-                            <th class="table_th"><?= htmlspecialchars($L['username']) ?></th>
-                            <th class="table_th"><?= htmlspecialchars($L['role']) ?></th>
-                            <th class="table_th"><?= htmlspecialchars($L['description']) ?></th>
-                            <th class="table_th"><?= htmlspecialchars($L['date']) ?></th>
+                            <th scope="col" class="table_th"><?= htmlspecialchars($L['activity ID']) ?></th>
+                            <th scope="col" class="table_th"><?= htmlspecialchars($L['worker ID']) ?></th>
+                            <th scope="col" class="table_th"><?= htmlspecialchars($L['username']) ?></th>
+                            <th scope="col" class="table_th"><?= htmlspecialchars($L['role']) ?></th>
+                            <th scope="col" class="table_th"><?= htmlspecialchars($L['description']) ?></th>
+                            <th scope="col" class="table_th"><?= htmlspecialchars($L['date']) ?></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -161,19 +161,19 @@ $url = function (array $changes) use ($search, $role, $activity) {
                     </tbody>
                 </table>
 
-                <div class="pagination">
+                <nav class="pagination" aria-label="Pagination">
                     <ul>
                     <?php if ($page > 1) { ?>
                         <li><a href="<?= htmlspecialchars($url(['page' => $page - 1])) ?>">&laquo; <?= htmlspecialchars($L['previous']) ?></a></li>
                     <?php } ?>
                     <?php for ($i = 1; $i <= $total_pages; $i++) { ?>
-                        <li class="<?= $i == $page ? 'active' : '' ?>"><a href="<?= htmlspecialchars($url(['page' => $i])) ?>"><?= $i ?></a></li>
+                        <li class="<?= $i == $page ? 'active' : '' ?>"><a <?= $i == $page ? 'aria-current="page"' : '' ?> href="<?= htmlspecialchars($url(['page' => $i])) ?>"><?= $i ?></a></li>
                     <?php } ?>
                     <?php if ($page < $total_pages) { ?>
                         <li><a href="<?= htmlspecialchars($url(['page' => $page + 1])) ?>"><?= htmlspecialchars($L['next']) ?> &raquo;</a></li>
                     <?php } ?>
                     </ul>
-                </div>
+                </nav>
             </div>
         </main>
 

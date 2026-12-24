@@ -54,7 +54,8 @@ while ($notification = mysqli_fetch_assoc($notificationResult)) {
     }
 }
 mysqli_stmt_close($notificationStmt);
-?><script>document.documentElement.lang = "<?= $currentLang === 'bm' ? 'ms' : 'en' ?>";</script>
+?><a class="skip-link" href="#main"><?= htmlspecialchars($L['skip_content']) ?></a>
+<script>document.documentElement.lang = "<?= $currentLang === 'bm' ? 'ms' : 'en' ?>";</script>
 
 <?php $current = basename($_SERVER['PHP_SELF']); ?>
 <?php
@@ -85,7 +86,7 @@ unset($_SESSION['toast_flash']);
         </script>
         <div class="notification">
             <button id="notif-btn" class="notification-button" type="button" aria-label="<?= htmlspecialchars($L['notifications']) ?>" aria-expanded="false" aria-controls="notificationDropdown">
-             <i class="fa-regular fa-bell" style="color: #52525b;"></i>
+             <i aria-hidden="true" class="fa-regular fa-bell" style="color: #52525b;"></i>
             </button>
             <span id="notif-badge" class="notification-badge" <?= $unreadNotificationCount === 0 ? 'hidden' : '' ?>>
                 <?= $unreadNotificationCount ?>
@@ -95,7 +96,7 @@ unset($_SESSION['toast_flash']);
                     <strong><?= htmlspecialchars($L['notifications']) ?></strong>
                    <button id="clear-btn" type="button"><?= htmlspecialchars($L['clear all']) ?></button>
                 </div>
-                <ul id="notif-list" aria-live="polite">
+                <ul id="notif-list" aria-live="polite" data-empty="<?= htmlspecialchars($L['no_notifications']) ?>">
                     <?php foreach ($notifications as $notification): ?>
                         <li data-notification-id="<?= (int) $notification['notification_id'] ?>"
                             class="<?= (int) $notification['is_read'] ? '' : 'unread' ?>">
@@ -129,7 +130,7 @@ unset($_SESSION['toast_flash']);
             </script>
         <?php endif; ?>
         <div class="profile">
-            <button id="profile-btn" class="drop-btn" type="button" aria-label="Open profile menu" aria-expanded="false" aria-controls="dropDown">
+            <button id="profile-btn" class="drop-btn" type="button" aria-label="<?= htmlspecialchars($L['profile_menu']) ?>" aria-expanded="false" aria-controls="dropDown">
                 <span class="profile-avatar">
                     <?php if (!empty($headerPhoto)): ?>
                         <img src="<?= htmlspecialchars($headerPhoto, ENT_QUOTES, 'UTF-8') ?>" alt="">

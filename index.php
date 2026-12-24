@@ -69,7 +69,6 @@ $result = mysqli_stmt_get_result($stmt);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ITMS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -79,57 +78,56 @@ $result = mysqli_stmt_get_result($stmt);
     <?php include 'includes/header.php';?>
      <?php include 'includes/sidebar.php';?>
      
-    <main class="main-content">
+    <main class="main-content" id="main" tabindex="-1">
         
         
-        <div class="welcome page-heading">
-            <h1><?= htmlspecialchars($L['welcome']) ?>, <?php echo htmlspecialchars($username); ?>!</h1>
+        <div class="page-heading">
+            <p class="welcome-text"><?= htmlspecialchars($L['welcome']) ?>, <?php echo htmlspecialchars($username); ?>!</p>
+            <h1><?= htmlspecialchars($L['dashboard']) ?></h1>
         </div>
-    
-        
-        <h1><?= htmlspecialchars($L['dashboard']) ?></h1>
         <p class="dash-date"><?= htmlspecialchars($L['today']) ?>: <?= date('d/m/Y') ?></p>
 
         <div class="cards">
             <div class="dash-card total">
-                <i class="fa-solid fa-users"></i>
+                <i aria-hidden="true" class="fa-solid fa-users"></i>
                 <h2><?= $totalStudents ?></h2>
                 <h5><?= htmlspecialchars($L['total students']) ?></h5>
             </div>
             <div class="dash-card present">
-                <i class="fa-solid fa-user-check"></i>
+                <i aria-hidden="true" class="fa-solid fa-user-check"></i>
                 <h2><?= $studentPresentCount ?></h2>
                 <h5><?= htmlspecialchars($L['present']) ?></h5>
             </div>
             <div class="dash-card absent">
-                <i class="fa-solid fa-user-xmark"></i>
+                <i aria-hidden="true" class="fa-solid fa-user-xmark"></i>
                 <h2><?= $studentAbsentCount ?></h2>
                 <h5><?= htmlspecialchars($L['absent']) ?></h5>
             </div>
             <div class="dash-card mc">
-                <i class="fa-solid fa-notes-medical"></i>
+                <i aria-hidden="true" class="fa-solid fa-notes-medical"></i>
                 <h2><?= $studentMcCount ?></h2>
                 <h5><?= htmlspecialchars($L['mc']) ?></h5>
             </div>
             <div class="dash-card notmarked">
-                <i class="fa-solid fa-circle-question"></i>
+                <i aria-hidden="true" class="fa-solid fa-circle-question"></i>
                 <h2><?= $studentNotMarkedCount ?></h2>
                 <h5><?= htmlspecialchars($L['not marked']) ?></h5>
             </div>
         </div>
         <h2 class="table-title"><?= htmlspecialchars($L['recent leave mc']) ?></h2>
-        <a href="leave.php" class="view-all"><?= htmlspecialchars($L['view all']) ?> <i class="fa-solid fa-arrow-right-long"></i></a>
+        <a href="leave.php" class="view-all"><?= htmlspecialchars($L['view all']) ?> <i aria-hidden="true" class="fa-solid fa-arrow-right-long"></i></a>
         <div class="table-list" id="studentList">
-            <table border="1">
+            <table>
+                <caption class="sr-only"><?= htmlspecialchars($L['recent leave mc']) ?></caption>
                 <thead>
                     <tr>
-                        <th class="table_th"><?= htmlspecialchars($L['student ID']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['name']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['department']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['leave type']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['start date']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['end date']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['remarks']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['student ID']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['name']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['department']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['leave type']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['start date']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['end date']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['remarks']) ?></th>
                     </tr>
                 </thead>
                 <tbody>

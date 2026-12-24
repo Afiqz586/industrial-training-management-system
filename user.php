@@ -53,7 +53,6 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ITMS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -63,13 +62,13 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
     <?php include 'includes/header.php';?>
     <?php include 'includes/adminsidebar.php';?>
 
-    <main class="main-content">
+    <main class="main-content" id="main" tabindex="-1">
         <div id="liststudents">
         <h1><?= htmlspecialchars($L['user list']) ?></h1>
         </div>
         <div class="toolbar">
             <div class="filter">
-            <button class="filter-button" type="button" aria-label="Filter" aria-expanded="false" aria-controls="filterDropdown">
+            <button class="filter-button" type="button" aria-label="<?= htmlspecialchars($L['filter_label']) ?>" aria-expanded="false" aria-controls="filterDropdown">
             <i class="fa-solid fa-sliders" style="color: #6b6b74;"></i>
             </button>
             <div id="filterDropdown" class="dropdown-content filter-dropdown">
@@ -89,22 +88,23 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
             </details>
             <form method="get" class="search-bar">
             <input type="hidden" name="role" value="<?php echo htmlspecialchars($role); ?>">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" name="search" placeholder="<?= htmlspecialchars($L['search']) ?>"
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" name="search" aria-label="<?= htmlspecialchars($L['search']) ?>" placeholder="<?= htmlspecialchars($L['search']) ?>"
                 value="<?php echo htmlspecialchars($search); ?>">
             <button type="submit" class="btnsearch"><?= htmlspecialchars($L['search']) ?></button>
             </form>
         </div>
         
         <div class="table-list" id="studentList">
-            <table border="1">
+            <table>
+                <caption class="sr-only"><?= htmlspecialchars($L['user list']) ?></caption>
                 <thead>
                     <tr>
-                        <th class="table_th"><?= htmlspecialchars($L['worker ID']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['username']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['role']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['status']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['actions']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['worker ID']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['username']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['role']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['status']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['actions']) ?></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -132,7 +132,7 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                         </td>
                         <td>
                             <div class="action-icons">
-                                <a href="#" class="icon-edit open-modal" data-modal-target="userDetailsModal" title="<?= htmlspecialchars($L['view']) ?>" aria-label="<?= htmlspecialchars($L['view']) ?>"
+                                <a href="#" class="icon-edit open-modal" data-modal-target="userDetailsModal" title="<?= htmlspecialchars($L['view']) ?>" aria-label="<?= htmlspecialchars($L['view']) ?> <?= htmlspecialchars($info['username']) ?>"
                                     data-username="<?php echo htmlspecialchars($info['username']); ?>"
                                     data-worker_id="<?php echo htmlspecialchars((int)$info['worker_id']); ?>"
                                     data-role="<?php echo htmlspecialchars($info['role']); ?>"
@@ -141,7 +141,7 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                                     data-status="<?php echo htmlspecialchars($info['status']); ?>"
                                     data-status_display="<?php echo htmlspecialchars($info['status'] === 'Active' ? $L['active'] : $L['inactive']); ?>"
                                     data-photo="<?php echo htmlspecialchars($info['photo'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"><i class="fa-solid fa-eye" style="color: #6b6b74;"></i></a>
-                                <a href="#" class="icon-edit open-modal" data-modal-target="userEditModal" title="<?= htmlspecialchars($L['edit']) ?>" aria-label="Edit <?php echo htmlspecialchars($info['username']); ?>"
+                                <a href="#" class="icon-edit open-modal" data-modal-target="userEditModal" title="<?= htmlspecialchars($L['edit']) ?>" aria-label="<?= htmlspecialchars($L['edit']) ?> <?= htmlspecialchars($info['username']) ?>"
                                     data-user_id="<?php echo (int)$info['user_id']; ?>"
                                     data-username="<?php echo htmlspecialchars($info['username']); ?>"
                                     data-worker_id="<?php echo (int)$info['worker_id']; ?>"
@@ -156,7 +156,7 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                                 data-no="<?= htmlspecialchars($L['cancel']) ?>">
                                     <?= csrf_field() ?>
                                     <input type="hidden" name="delete_user" value="<?php echo (int)$info['user_id']; ?>">
-                                    <button type="submit" class="icon-delete" title="<?= htmlspecialchars($L['delete']) ?>" aria-label="Delete user"><i class="fa-solid fa-trash" style="color: #dc2626;"></i></button>
+                                    <button type="submit" class="icon-delete" title="<?= htmlspecialchars($L['delete']) ?>" aria-label="<?= htmlspecialchars($L['delete']) ?> <?= htmlspecialchars($info['username']) ?>"><i class="fa-solid fa-trash" style="color: #dc2626;"></i></button>
                                 </form>
                             </div>
                         </td>
@@ -165,10 +165,10 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                 </tbody>
             </table>
             
-            <div id="addUserModal" class="modal">
+            <div id="addUserModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="addUserModalTitle">
                 <div class ="wrapper">
                     <div class="form-wrapper">
-                        <h1><?= htmlspecialchars($L['add user']) ?></h1>
+                        <h2 class="dialog-title" id="addUserModalTitle"><?= htmlspecialchars($L['add user']) ?></h2>
                         <form method="POST" action="action.php" enctype="multipart/form-data" autocomplete="off">
                             <?= csrf_field() ?>
                             <button type="button" class="photo-preview-button" aria-label="<?= htmlspecialchars($L['crop_adjust']) ?>" hidden>
@@ -207,7 +207,7 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                             <div class="field">
                                 <span><?= htmlspecialchars($L['photo']) ?></span>
                                 <div class="file-upload">
-                                    <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-label="Choose a user photo" onchange="previewImage(event)">
+                                    <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-label="<?= htmlspecialchars($L['choose_photo']) ?>" onchange="previewImage(event)">
                                     <span class="file-upload-content">
                                     <span class="file-upload-button"><?= htmlspecialchars($L['choose file']) ?></span>
                                     <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
@@ -239,12 +239,12 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                 </div>
             </div>
 
-             <div id="userDetailsModal" class="modal">
+             <div id="userDetailsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="userDetailsModalTitle">
                 <div class="modal-content">
-                    <span class="close">&times;</span>
+                    <button type="button" class="close" aria-label="<?= htmlspecialchars($L['close_dialog']) ?>">&times;</button>
                     <div class="wrapper">
                         <div class="form-wrapper">
-                            <h1><?= htmlspecialchars($L['user details']) ?></h1>
+                            <h2 class="dialog-title" id="userDetailsModalTitle"><?= htmlspecialchars($L['user details']) ?></h2>
                             <div class="user-details-profile">
                                 <div class="user-details-avatar" aria-hidden="true">
                                     <img data-field="photo" alt="" hidden>
@@ -280,12 +280,12 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                 </div>
             </div>
 
-        <div id="userEditModal" class="modal">
+        <div id="userEditModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="userEditModalTitle">
             <div class="modal-content">
-            <span class="close">&times;</span>
+            <button type="button" class="close" aria-label="<?= htmlspecialchars($L['close_dialog']) ?>">&times;</button>
             <div class="wrapper">
             <div class="form-wrapper">
-                <h1><?= htmlspecialchars($L['edit user']) ?></h1>
+                <h2 class="dialog-title" id="userEditModalTitle"><?= htmlspecialchars($L['edit user']) ?></h2>
                     <form method="POST" action="action.php" enctype="multipart/form-data">
                     <?= csrf_field() ?>
                     <input type="hidden" name="user_id" data-field="user_id">
@@ -327,7 +327,7 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                     <div class="field">
                         <span><?= htmlspecialchars($L['photo']) ?></span>
                         <div class="file-upload">
-                        <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-label="Choose a new user photo" onchange="previewImage(event)">
+                        <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-label="<?= htmlspecialchars($L['choose_photo']) ?>" onchange="previewImage(event)">
                         <span class="file-upload-content">
                             <span class="file-upload-button"><?= htmlspecialchars($L['choose file']) ?></span>
                             <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
@@ -347,19 +347,19 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
         </div>
         </div>
 
-            <div class="pagination">
+            <nav class="pagination" aria-label="Pagination">
                 <ul>
                     <?php if ($page > 1) { ?>
                          <li><a href="<?php echo htmlspecialchars($pageUrl($page - 1)); ?>">&laquo; <?= htmlspecialchars($L['previous']) ?></a></li>
                     <?php } ?>
                     <?php for ($i = 1; $i <= $total_pages; $i++) { ?>
-                        <li class="<?php echo $i == $page ? 'active' : ''; ?>"><a href="<?php echo htmlspecialchars($pageUrl($i)); ?>"><?php echo $i; ?></a></li>
+                        <li class="<?php echo $i == $page ? 'active' : ''; ?>"><a <?= $i == $page ? 'aria-current="page"' : '' ?> href="<?php echo htmlspecialchars($pageUrl($i)); ?>"><?php echo $i; ?></a></li>
                     <?php } ?>
                     <?php if ($page < $total_pages) { ?>
                         <li><a href="<?php echo htmlspecialchars($pageUrl($page + 1)); ?>"><?= htmlspecialchars($L['next']) ?> &raquo;</a></li>
                     <?php } ?>
                 </ul>
-            </div>
+            </nav>
         </div>
     </main>
     </div>

@@ -59,7 +59,6 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ITMS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
@@ -70,7 +69,7 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
     <?php include 'includes/header.php';?>
     <?php include 'includes/sidebar.php'; ?>
 
-    <main class="main-content">
+    <main class="main-content" id="main" tabindex="-1">
 
         <div class="page-heading">
             <h1><?= htmlspecialchars($L['leave_mc record']) ?></h1>
@@ -96,7 +95,7 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
 
         <div class="toolbar">
             <div class="filter">
-            <button class="filter-button" type="button" aria-label="Filter" aria-expanded="false" aria-controls="filterDropdown">
+            <button class="filter-button" type="button" aria-label="<?= htmlspecialchars($L['filter_label']) ?>" aria-expanded="false" aria-controls="filterDropdown">
             <i class="fa-solid fa-sliders" style="color: #6b6b74;"></i>
             </button>
             <div id="filterDropdown" class="dropdown-content filter-dropdown">
@@ -115,8 +114,8 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
             </details>
             <form method="get" class="search-bar">
                 <input type="hidden" name="type" value="<?php echo htmlspecialchars($type); ?>">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" name="search" placeholder="<?= htmlspecialchars($L['search']) ?>"
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" name="search" aria-label="<?= htmlspecialchars($L['search']) ?>" placeholder="<?= htmlspecialchars($L['search']) ?>"
                     value="<?php echo htmlspecialchars($search); ?>">
                 <button type="submit" class="btnsearch"><?= htmlspecialchars($L['search']) ?></button>
             </form>
@@ -124,18 +123,19 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
 
 
         <div class="table-list" id="studentList">
-            <table border="1">
+            <table>
+                <caption class="sr-only"><?= htmlspecialchars($L['leave_mc record']) ?></caption>
                 <thead>
                     <tr>
-                        <th class="table_th"><?= htmlspecialchars($L['student ID']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['name']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['department']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['leave type']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['start date']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['end date']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['remarks']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['Document']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['actions']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['student ID']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['name']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['department']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['leave type']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['start date']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['end date']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['remarks']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['Document']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['actions']) ?></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -167,7 +167,7 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                         </td>
                         <td class="table_td">
                             <div class="action-icons">
-                                <a href="#" class="icon-edit open-modal" data-modal-target="leaveEditModal" title="<?= htmlspecialchars($L['edit']) ?>" aria-label="Edit leave record for <?php echo htmlspecialchars($info['name'], ENT_QUOTES, 'UTF-8'); ?>"
+                                <a href="#" class="icon-edit open-modal" data-modal-target="leaveEditModal" title="<?= htmlspecialchars($L['edit']) ?>" aria-label="<?= htmlspecialchars($L['edit']) ?> <?= htmlspecialchars($info['name']) ?>"
                                     data-leave_mc_id="<?php echo (int)$info['leave_mc_id']; ?>"
                                     data-type="<?php echo htmlspecialchars($info['type']); ?>"
                                     data-start_date="<?php echo htmlspecialchars($info['start_date']); ?>"
@@ -179,7 +179,7 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                                 data-no="<?= htmlspecialchars($L['cancel']) ?>">
                                 <?= csrf_field() ?>
                                 <input type="hidden" name="delete_leave" value="<?php echo (int)$info['leave_mc_id']; ?>">
-                                <button type="submit" class="icon-delete" title="<?= htmlspecialchars($L['delete']) ?>" aria-label="Delete leave record"><i class="fa-solid fa-trash" style="color: #dc2626;"></i></button>
+                                <button type="submit" class="icon-delete" title="<?= htmlspecialchars($L['delete']) ?>" aria-label="<?= htmlspecialchars($L['delete']) ?> <?= htmlspecialchars($info['name']) ?>"><i class="fa-solid fa-trash" style="color: #dc2626;"></i></button>
                                 </form>
                             </div>
                         </td>
@@ -188,12 +188,12 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                 </tbody>
             </table>
 
-            <div id="myModal" class="modal">
+            <div id="myModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="myModalTitle">
                 <div class="modal-content">
-                    <span class="close">&times;</span>
+                    <button type="button" class="close" aria-label="<?= htmlspecialchars($L['close_dialog']) ?>">&times;</button>
                     <div class="wrapper">
                         <div class="form-wrapper">
-                            <h1><?= htmlspecialchars($L['add student mc_leave']) ?></h1>
+                            <h2 class="dialog-title" id="myModalTitle"><?= htmlspecialchars($L['add student mc_leave']) ?></h2>
                             <form method="POST" action="action.php" enctype="multipart/form-data">
                                 <?= csrf_field() ?>
                                 <div class="field">
@@ -254,12 +254,12 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                 </div>
             </div>
 
-            <div id="leaveEditModal" class="modal">
+            <div id="leaveEditModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="leaveEditModalTitle">
                 <div class="modal-content">
-                    <span class="close">&times;</span>
+                    <button type="button" class="close" aria-label="<?= htmlspecialchars($L['close_dialog']) ?>">&times;</button>
                     <div class="wrapper">
                         <div class="form-wrapper">
-                            <h1><?= htmlspecialchars($L['edit leave_mc record']) ?></h1>
+                            <h2 class="dialog-title" id="leaveEditModalTitle"><?= htmlspecialchars($L['edit leave_mc record']) ?></h2>
                             <form method="POST" action="action.php" enctype="multipart/form-data">
                                 <?= csrf_field() ?>
                                 <input type="hidden" name="leave_mc_id" data-field="leave_mc_id">
@@ -309,19 +309,19 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                 </div>
             </div>
 
-            <div class="pagination">
+            <nav class="pagination" aria-label="Pagination">
                 <ul>
                     <?php if ($page > 1) { ?>
                         <li><a href="<?php echo htmlspecialchars($pageUrl($page - 1)); ?>">&laquo; <?= htmlspecialchars($L['previous']) ?></a></li>
                     <?php } ?>
                     <?php for ($i = 1; $i <= $total_pages; $i++) { ?>
-                        <li class="<?php echo $i == $page ? 'active' : ''; ?>"><a href="<?php echo htmlspecialchars($pageUrl($i)); ?>"><?php echo $i; ?></a></li>
+                        <li class="<?php echo $i == $page ? 'active' : ''; ?>"><a <?= $i == $page ? 'aria-current="page"' : '' ?> href="<?php echo htmlspecialchars($pageUrl($i)); ?>"><?php echo $i; ?></a></li>
                     <?php } ?>
                     <?php if ($page < $total_pages) { ?>
                         <li><a href="<?php echo htmlspecialchars($pageUrl($page + 1)); ?>"><?= htmlspecialchars($L['next']) ?> &raquo;</a></li>
                     <?php } ?>
                 </ul>
-            </div>
+            </nav>
         </div>
     </main>
 </div>

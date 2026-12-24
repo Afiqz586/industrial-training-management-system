@@ -21,13 +21,12 @@ $htmlLang = $currentLang === 'bm' ? 'ms' : 'en';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($L['log in'], ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body class="login">
     <div class="filter login-language-selector">
-        <button class="filter-button" type="button" aria-label="Choose language" aria-expanded="false" aria-controls="filterDropdown">
+        <button class="filter-button" type="button" aria-label="<?= htmlspecialchars($L['choose_language']) ?>" aria-expanded="false" aria-controls="filterDropdown">
             <i class="fa-solid fa-globe" aria-hidden="true"></i>
             <span><?= htmlspecialchars($languageLabel, ENT_QUOTES, 'UTF-8') ?></span>
             <i class="fa-solid fa-chevron-down language-chevron" aria-hidden="true"></i>
@@ -37,12 +36,12 @@ $htmlLang = $currentLang === 'bm' ? 'ms' : 'en';
             <a class="dropdown-item" href="?lang=bm" lang="ms">Malay</a>
         </div>
     </div>
-    <div class="wrapper">
+    <main class="wrapper">
         <div class="login-side">
             <img src="images/MPSLogo.png" class="login-logo" alt="MPS Logo">
             <div class="login-side-text">
-                <h1><?= htmlspecialchars($L['industrial training management system'], ENT_QUOTES, 'UTF-8') ?></h1>
-                <h2><?= htmlspecialchars($L['ITMS'], ENT_QUOTES, 'UTF-8') ?></h2>
+                <p class="system-name"><?= htmlspecialchars($L['industrial training management system'], ENT_QUOTES, 'UTF-8') ?></p>
+                <p class="system-short"><?= htmlspecialchars($L['ITMS'], ENT_QUOTES, 'UTF-8') ?></p>
             </div>
             <div class="description">
                 <p><?= htmlspecialchars($L['system_description'], ENT_QUOTES, 'UTF-8') ?></p>
@@ -54,14 +53,14 @@ $htmlLang = $currentLang === 'bm' ? 'ms' : 'en';
             <form name="form" method="post" action="loginProcess.php">
                 <label class="outer-placeholder" for="username"><?= htmlspecialchars($L['username'], ENT_QUOTES, 'UTF-8') ?></label>
                 <div class="input-box">
-                    <i class="fa-solid fa-user" style="color: rgb(0, 0, 0)"></i>
-                    <input type="text" id="username" name="username" placeholder="" required>
+                    <i class="fa-solid fa-user" aria-hidden="true"></i>
+                    <input type="text" id="username" name="username" autocomplete="username" required>
                 </div>
                 <label class="outer-placeholder" for="myPassword"><?= htmlspecialchars($L['password'], ENT_QUOTES, 'UTF-8') ?></label>
                 <div class="input-box">
-                    <i class="fa-solid fa-lock" style="color: rgb(0, 0, 0)"></i>
-                    <input type="password" id="myPassword" name="password" placeholder="" required>
-                    <button type="button" class="toggle-password" onclick="showPassword(this)" aria-label="Show password" aria-pressed="false">
+                    <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                    <input type="password" id="myPassword" name="password" autocomplete="current-password" required>
+                    <button type="button" class="toggle-password" onclick="showPassword(this)" aria-label="<?= htmlspecialchars($L['show_password']) ?>" aria-pressed="false">
                         <i class="fa-regular fa-eye" aria-hidden="true"></i>
                     </button>
                 </div>
@@ -83,7 +82,7 @@ $htmlLang = $currentLang === 'bm' ? 'ms' : 'en';
                 <p><?= htmlspecialchars($L['login security note'], ENT_QUOTES, 'UTF-8') ?></p>
             </div>
         </div>
-    </div>
+    </main>
     <footer class="login-footer">
         <p>&copy; 2026 Hak Cipta Terpelihara Majlis Perbandaran Selayang (MPS)</p>
     </footer>

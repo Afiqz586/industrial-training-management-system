@@ -20,7 +20,6 @@ function showPassword(button) {
             icon.classList.toggle("fa-eye", !isVisible);
             icon.classList.toggle("fa-eye-slash", isVisible);
         }
-        button.setAttribute("aria-label", isVisible ? "Hide password" : "Show password");
         button.setAttribute("aria-pressed", String(isVisible));
     }
 }
@@ -417,7 +416,25 @@ const modals = document.querySelectorAll(".modal");
 const openBtns = document.querySelectorAll("#modalBtn, .open-modal");
 
 if (modals.length && openBtns.length) {
-    const closeModal = modal => { modal.style.display = "none"; };
+    let lastTrigger = null;
+    const closeModal = modal => {
+        if (modal.style.display !== "block") return;
+        modal.style.display = "none";
+        lastTrigger?.focus();   // MYDS dialog: focus returns to the opener
+    };
+    const focusable = modal => [...modal.querySelectorAll("button, input, select, textarea, a[href]")]
+        .filter(el => !el.disabled && el.type !== "hidden" && el.getClientRects().length);
+
+    // keep Tab inside the open dialog
+    document.addEventListener("keydown", e => {
+        if (e.key !== "Tab") return;
+        const modal = [...modals].find(m => m.style.display === "block" && m.contains(e.target));
+        if (!modal) return;
+        const items = focusable(modal);
+        const first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && e.target === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && e.target === last) { e.preventDefault(); first.focus(); }
+    });
 
     openBtns.forEach(btn => {
         btn.addEventListener("click", e => {
@@ -449,7 +466,9 @@ if (modals.length && openBtns.length) {
                     el.textContent = value.replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3/$2/$1");
                 }
             });
+            lastTrigger = btn;
             modal.style.display = "block";
+            focusable(modal)[0]?.focus();
         });
     });
 
@@ -531,3 +550,7 @@ document.querySelectorAll(".doc-upload").forEach(box => {
     // forget the old choice each time a pop-up is opened
     document.querySelectorAll("#modalBtn, .open-modal").forEach(btn => btn.addEventListener("click", clear));
 });
+
+// ===== Page title follows the page heading =====
+const heading = document.querySelector(".main-content h1");
+if (heading) document.title = heading.textContent.trim() + " - ITMS";

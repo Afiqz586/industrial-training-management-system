@@ -63,7 +63,6 @@ $result = mysqli_stmt_get_result($stmt);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ITMS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -73,43 +72,43 @@ $result = mysqli_stmt_get_result($stmt);
     <?php include 'includes/header.php';?>
      <?php include 'includes/adminsidebar.php';?>
      
-    <main class="main-content">
+    <main class="main-content" id="main" tabindex="-1">
         
-        <div class="welcome page-heading">
-            <h1><?= htmlspecialchars($L['welcome']) ?>, <?php echo htmlspecialchars($username); ?>!</h1>
+        <div class="page-heading">
+            <p class="welcome-text"><?= htmlspecialchars($L['welcome']) ?>, <?php echo htmlspecialchars($username); ?>!</p>
+            <h1><?= htmlspecialchars($L['dashboard']) ?></h1>
         </div>
-        
-        <h1><?= htmlspecialchars($L['dashboard']) ?></h1>
 
         <div class="cards">
             <div class="dash-card total">
-                <i class="fa-solid fa-user-tie"></i>
+                <i aria-hidden="true" class="fa-solid fa-user-tie"></i>
                 <h2><?= $totalUsers ?></h2>
                 <h5><?= htmlspecialchars($L['total users']) ?></h5>
             </div>
             <div class="dash-card total">
-                <i class="fa-solid fa-user-check"></i>
+                <i aria-hidden="true" class="fa-solid fa-user-check"></i>
                 <h2><?= $totalactiveUsers ?></h2>
                 <h5><?= htmlspecialchars($L['total active users']) ?></h5>
             </div>
             <div class="dash-card total">
-                <i class="fa-solid fa-user-graduate"></i>
+                <i aria-hidden="true" class="fa-solid fa-user-graduate"></i>
                 <h2><?= $totalStudents?></h2>
                 <h5><?= htmlspecialchars($L['total students']) ?></h5>
             </div>
         </div>
         <h2 class="table-title"><?= htmlspecialchars($L['recent activity']) ?></h2>
-        <a href="activity.php" class="view-all"><?= htmlspecialchars($L['view all']) ?><i class="fa-solid fa-arrow-right-long"></i></a>
+        <a href="activity.php" class="view-all"><?= htmlspecialchars($L['view all']) ?><i aria-hidden="true" class="fa-solid fa-arrow-right-long"></i></a>
         <div class="table-list" id="studentList">
-            <table border="1">
+            <table>
+                <caption class="sr-only"><?= htmlspecialchars($L['recent activity']) ?></caption>
                 <thead>
                     <tr>
-                        <th class="table_th"><?= htmlspecialchars($L['activity ID']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['worker ID']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['username']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['role']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['activity']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['description']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['activity ID']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['worker ID']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['username']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['role']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['activity']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['description']) ?></th>
                     </tr>
                 </thead>
                 <tbody>

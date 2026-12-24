@@ -61,7 +61,6 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ITMS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -69,13 +68,13 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
      <div class="layout">
      <?php include 'includes/header.php';?>
      <?php include 'includes/sidebar.php';?>
-     <main class="main-content">
+     <main class="main-content" id="main" tabindex="-1">
         <div id="liststudents">
         <h1><?= htmlspecialchars($L['student attendance']) ?>: <?php echo date('d/m/Y'); ?> </h1>
         </div>
         <div class="toolbar">
             <div class="filter">
-            <button class="filter-button" type="button" aria-label="Filter" aria-expanded="false" aria-controls="filterDropdown">
+            <button class="filter-button" type="button" aria-label="<?= htmlspecialchars($L['filter_label']) ?>" aria-expanded="false" aria-controls="filterDropdown">
             <i class="fa-solid fa-sliders" style="color: #6b6b74;"></i>
             </button>
             <div id="filterDropdown" class="dropdown-content filter-dropdown">
@@ -94,21 +93,22 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
             </details>
                 <form method="get" class="search-bar">
                     <input type="hidden" name="status" value="<?php echo htmlspecialchars($status); ?>">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" name="search" placeholder="<?= htmlspecialchars($L['search']) ?>"
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <input type="search" name="search" aria-label="<?= htmlspecialchars($L['search']) ?>" placeholder="<?= htmlspecialchars($L['search']) ?>"
                         value="<?php echo htmlspecialchars($search); ?>">
                     <button type="submit" class="btnsearch"><?= htmlspecialchars($L['search']) ?></button>
                 </form>
         </div>
         
             <div class="table-list" id="studentList" data-present="<?= htmlspecialchars($L['present']) ?>" data-absent="<?= htmlspecialchars($L['absent']) ?>" data-notmarked="<?= htmlspecialchars($L['not marked']) ?>">
-            <table border="1">
+            <table>
+                <caption class="sr-only"><?= htmlspecialchars($L['student attendance']) ?></caption>
                 <thead>
                     <tr>
-                        <th class="table_th col-id"><?= htmlspecialchars($L['student ID']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['name']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['department']) ?></th>
-                        <th class="table_th"><?= htmlspecialchars($L['attendance']) ?></th>
+                        <th scope="col" class="table_th col-id"><?= htmlspecialchars($L['student ID']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['name']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['department']) ?></th>
+                        <th scope="col" class="table_th"><?= htmlspecialchars($L['attendance']) ?></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -118,36 +118,36 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                     <?php while($info = $result->fetch_assoc()) { ?>
                     <tr>
                         <td class="table_td col-id"><?php echo htmlspecialchars($info['student_no']); ?></td>
-                        <td class="table_td"><?php echo htmlspecialchars($info['name']); ?><small class="id-under"><?php echo htmlspecialchars($info['student_no']); ?></small></td>
+                        <td class="table_td" id="student-<?= (int)$info['student_id'] ?>"><?php echo htmlspecialchars($info['name']); ?><small class="id-under"><?php echo htmlspecialchars($info['student_no']); ?></small></td>
                         <td class="table_td"><?php echo htmlspecialchars($L[$info['department']] ?? $info['department']); ?></td>
                         <td class="table_td">
                         <?php if ($info['status'] === 'Present'): ?>
-                            <span button class="status-btn present" data-id="<?php echo (int)$info['student_id']; ?>" onclick="toggleStatus(this)">&#10003; <?= htmlspecialchars($L['present']) ?></span>
+                            <button type="button" class="status-btn present" data-id="<?php echo (int)$info['student_id']; ?>" aria-describedby="student-<?= (int)$info['student_id'] ?>" onclick="toggleStatus(this)">&#10003; <?= htmlspecialchars($L['present']) ?></button>
                             <?php elseif ($info['leave_type'] !== null): ?>
-                            <span button class="status-btn <?= htmlspecialchars($info['leave_type']) ?>" data-leave="<?= htmlspecialchars($info['leave_type']) ?>" data-label="<?= htmlspecialchars($L[$info['leave_type']]) ?>" data-id="<?php echo (int)$info['student_id']; ?>" onclick="toggleStatus(this)"><?= htmlspecialchars($L[$info['leave_type']]) ?></span>
+                            <button type="button" class="status-btn <?= htmlspecialchars($info['leave_type']) ?>" data-leave="<?= htmlspecialchars($info['leave_type']) ?>" data-label="<?= htmlspecialchars($L[$info['leave_type']]) ?>" data-id="<?php echo (int)$info['student_id']; ?>" aria-describedby="student-<?= (int)$info['student_id'] ?>" onclick="toggleStatus(this)"><?= htmlspecialchars($L[$info['leave_type']]) ?></button>
                             <?php elseif ($info['status'] === null): ?>
-                            <span button class="status-btn notmarked" data-id="<?php echo (int)$info['student_id']; ?>" onclick="toggleStatus(this)"><?= htmlspecialchars($L['not marked']) ?></span>
+                            <button type="button" class="status-btn notmarked" data-id="<?php echo (int)$info['student_id']; ?>" aria-describedby="student-<?= (int)$info['student_id'] ?>" onclick="toggleStatus(this)"><?= htmlspecialchars($L['not marked']) ?></button>
                             <?php else: ?>
-                            <span button class="status-btn absent" data-id="<?php echo (int)$info['student_id']; ?>" onclick="toggleStatus(this)">&#10005; <?= htmlspecialchars($L['absent']) ?></span>
+                            <button type="button" class="status-btn absent" data-id="<?php echo (int)$info['student_id']; ?>" aria-describedby="student-<?= (int)$info['student_id'] ?>" onclick="toggleStatus(this)">&#10005; <?= htmlspecialchars($L['absent']) ?></button>
                         <?php endif; ?>
                         </td>
                     </tr>
                     <?php } ?>
                 </tbody>
             </table>
-            <div class="pagination">
+            <nav class="pagination" aria-label="Pagination">
                 <ul>
                     <?php if ($page > 1) { ?>
                         <li><a href="<?php echo htmlspecialchars($pageUrl($page - 1)); ?>">&laquo; <?= htmlspecialchars($L['previous']) ?></a></li>
                     <?php } ?>
                     <?php for ($i = 1; $i <= $total_pages; $i++) { ?>
-                        <li class="<?php echo $i == $page ? 'active' : ''; ?>"><a href="<?php echo htmlspecialchars($pageUrl($i)); ?>"><?php echo $i; ?></a></li>
+                        <li class="<?php echo $i == $page ? 'active' : ''; ?>"><a <?= $i == $page ? 'aria-current="page"' : '' ?> href="<?php echo htmlspecialchars($pageUrl($i)); ?>"><?php echo $i; ?></a></li>
                     <?php } ?>
                     <?php if ($page < $total_pages) { ?>
                         <li><a href="<?php echo htmlspecialchars($pageUrl($page + 1)); ?>"><?= htmlspecialchars($L['next']) ?> &raquo;</a></li>
                     <?php } ?>
                 </ul>
-            </div>
+            </nav>
         </div>
     </main>
     </div>
