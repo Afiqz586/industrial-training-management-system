@@ -85,7 +85,7 @@ unset($_SESSION['toast_flash']);
         </script>
         <div class="notification">
             <button id="notif-btn" class="notification-button" type="button" aria-label="<?= htmlspecialchars($L['notifications']) ?>" aria-expanded="false" aria-controls="notificationDropdown">
-             <i class="fa-regular fa-bell" style="color: rgb(101, 97, 97);"></i>
+             <i class="fa-regular fa-bell" style="color: #52525b;"></i>
             </button>
             <span id="notif-badge" class="notification-badge" <?= $unreadNotificationCount === 0 ? 'hidden' : '' ?>>
                 <?= $unreadNotificationCount ?>
@@ -142,7 +142,7 @@ unset($_SESSION['toast_flash']);
                 <span class="dropdown-item"><?php echo htmlspecialchars($headerUsername);?></span>
                 <span class="dropdown-item"><?php echo htmlspecialchars($headerRole);?></span>
                 <a class="dropdown-item" href="logout.php">
-                    <i class="fa-solid fa-right-from-bracket" style="color: rgb(250, 1, 1);" aria-hidden="true"></i>
+                    <i class="fa-solid fa-right-from-bracket" style="color: #dc2626;" aria-hidden="true"></i>
                     <?php echo htmlspecialchars($L['logout']);?>
                 </a>
             </div>

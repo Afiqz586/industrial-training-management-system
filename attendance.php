@@ -76,7 +76,7 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
         <div class="toolbar">
             <div class="filter">
             <button class="filter-button" type="button" aria-label="Filter" aria-expanded="false" aria-controls="filterDropdown">
-            <i class="fa-solid fa-sliders" style="color: rgb(124, 117, 117);"></i>
+            <i class="fa-solid fa-sliders" style="color: #6b6b74;"></i>
             </button>
             <div id="filterDropdown" class="dropdown-content filter-dropdown">
             <a class="dropdown-item" href="<?php echo htmlspecialchars($filterUrl('')); ?>"><?= htmlspecialchars($L['all status']) ?></a>

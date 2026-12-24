@@ -170,7 +170,7 @@ function toggleStatus(button) {
         }
     }
     unsaved = true;
-    setSaveStatus("Unsaved changes", "#d97706");
+    setSaveStatus("Unsaved changes", "#a16207");
 }
 
 
@@ -231,7 +231,7 @@ function saveAll() {
     }));
     const btn = document.getElementById("saveAllBtn");
     btn.disabled = true;
-    setSaveStatus("Saving...", "#6b7280");
+    setSaveStatus("Saving...", "#6b6b74");
 
     fetch("updateAttendance.php", {
         method: "POST",
@@ -244,7 +244,7 @@ function saveAll() {
         document.querySelectorAll(".status-btn.notmarked").forEach(toggleStatusAbsent);
         unsaved = false;
         const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-        setSaveStatus("✓ Saved at " + t, "#16a34a");
+        setSaveStatus("✓ Saved at " + t, "#15803d");
         // FIX: replaced alert() with the toast, called only AFTER save succeeds
         showToast(attsavedMsg);
     })
@@ -495,4 +495,39 @@ document.addEventListener('submit', function (e) {
     }).then(result => {
         if (result.isConfirmed) form.submit();
     });
+})
+
+// ===== Document upload box =====
+document.querySelectorAll(".doc-upload").forEach(box => {
+    const input = box.querySelector("input[type=file]");
+    const chip = box.querySelector(".doc-upload-file");
+
+    const clear = () => { input.value = ""; chip.hidden = true; };
+
+    input.addEventListener("change", () => {
+        const file = input.files[0];
+        if (!file) return clear();
+
+        let problem = "";
+        if (!/\.(jpe?g|png|webp|pdf)$/i.test(file.name)) problem = box.dataset.wrongType;
+        else if (file.size > 5 * 1024 * 1024) problem = box.dataset.tooBig;
+        if (problem) {
+            clear();
+            Swal.fire({ icon: "error", text: problem, confirmButtonColor: "#1d4ed8" });
+            return;
+        }
+
+        const isPdf = /\.pdf$/i.test(file.name);
+        chip.querySelector("i").className = "fa-solid " + (isPdf ? "fa-file-pdf" : "fa-file-image");
+        chip.querySelector("b").textContent = file.name;
+        chip.querySelector("small").textContent = file.size < 1024 * 1024
+            ? Math.max(1, Math.round(file.size / 1024)) + " KB"
+            : (file.size / 1024 / 1024).toFixed(1) + " MB";
+        chip.hidden = false;
+    });
+
+    chip.querySelector("button").addEventListener("click", clear);
+
+    // forget the old choice each time a pop-up is opened
+    document.querySelectorAll("#modalBtn, .open-modal").forEach(btn => btn.addEventListener("click", clear));
 });

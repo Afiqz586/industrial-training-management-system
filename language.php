@@ -3,6 +3,12 @@
 $lang = [
     'en' => [
         'view' => 'View',
+        'upload' => 'Upload',
+        'file_types' => 'File types: JPG, PNG, WEBP & PDF',
+        'file_max' => 'Max file size: 5MB',
+        'file_too_big' => 'The file must be 5MB or smaller.',
+        'file_wrong_type' => 'Only JPG, PNG, WEBP or PDF files are allowed.',
+        'remove_file' => 'Remove file',
         'notifications' => 'Notifications',
         'clear all' => 'Clear all',
         'choose student' => 'Search student...',
@@ -171,6 +177,12 @@ $lang = [
 
     'bm' => [
         'view' => 'Lihat',
+        'upload' => 'Muat Naik',
+        'file_types' => 'Jenis fail: JPG, PNG, WEBP & PDF',
+        'file_max' => 'Saiz fail maksimum: 5MB',
+        'file_too_big' => 'Fail mestilah 5MB atau lebih kecil.',
+        'file_wrong_type' => 'Hanya fail JPG, PNG, WEBP atau PDF dibenarkan.',
+        'remove_file' => 'Buang fail',
         'notifications' => 'Pemberitahuan',
         'clear all' => 'Kosongkan semua',
         'choose student' => 'Cari pelajar...',

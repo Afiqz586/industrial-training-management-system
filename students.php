@@ -70,7 +70,7 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
         <div class="toolbar">
             <div class="filter">
             <button class="filter-button" type="button" aria-label="Filter" aria-expanded="false" aria-controls="filterDropdown">
-            <i class="fa-solid fa-sliders" style="color: rgb(124, 117, 117);"></i>
+            <i class="fa-solid fa-sliders" style="color: #6b6b74;"></i>
             </button>
             <div id="filterDropdown" class="dropdown-content filter-dropdown">
             <a class="dropdown-item" href="<?php echo htmlspecialchars($filterUrl('')); ?>"><?= htmlspecialchars($L['all status']) ?></a>
@@ -144,7 +144,7 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                                     data-start_date="<?php echo htmlspecialchars($info['start_date']); ?>"
                                     data-end_date="<?php echo htmlspecialchars($info['end_date']); ?>"
                                     data-status="<?php echo htmlspecialchars($info['status']); ?>"
-                                    data-photo="<?php echo htmlspecialchars($info['photo'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"><i class="fa-solid fa-eye" style="color: rgb(147, 156, 151);"></i></a>
+                                    data-photo="<?php echo htmlspecialchars($info['photo'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"><i class="fa-solid fa-eye" style="color: #6b6b74;"></i></a>
                                 <a href="#" class="icon-edit open-modal" data-modal-target="studentEditModal" title="<?= htmlspecialchars($L['edit']) ?>" aria-label="Edit <?php echo htmlspecialchars($info['name']); ?>"
                                     data-student_id="<?php echo (int)$info['student_id']; ?>"
                                     data-name="<?php echo htmlspecialchars($info['name']); ?>"
@@ -159,14 +159,14 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                                     data-end_date="<?php echo htmlspecialchars($info['end_date']); ?>"
                                     data-status="<?php echo htmlspecialchars($info['status']); ?>"
                                     data-photo="<?php echo htmlspecialchars($info['photo'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
-                                    data-department="<?php echo htmlspecialchars($info['department']); ?>"><i class="fa-solid fa-pencil" style="color: rgb(53, 157, 232);"></i></a>
+                                    data-department="<?php echo htmlspecialchars($info['department']); ?>"><i class="fa-solid fa-pencil" style="color: #2563eb;"></i></a>
                                 <form method="POST" action="action.php"
                                 data-confirm="<?= htmlspecialchars(sprintf($L['confirm delete student'], $info['name'])) ?>"
                                 data-yes="<?= htmlspecialchars($L['delete']) ?>"
                                 data-no="<?= htmlspecialchars($L['cancel']) ?>">
                                     <?= csrf_field() ?>
                                     <input type="hidden" name="delete" value="<?php echo $info['student_id']; ?>">
-                                    <button type="submit" class="icon-delete" title="<?= htmlspecialchars($L['delete']) ?>" aria-label="Delete"><i class="fa-solid fa-trash" style="color: rgb(250, 1, 1);"></i></button>
+                                    <button type="submit" class="icon-delete" title="<?= htmlspecialchars($L['delete']) ?>" aria-label="Delete"><i class="fa-solid fa-trash" style="color: #dc2626;"></i></button>
                                 </form>
                             </div>
                         </td>

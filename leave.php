@@ -97,7 +97,7 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
         <div class="toolbar">
             <div class="filter">
             <button class="filter-button" type="button" aria-label="Filter" aria-expanded="false" aria-controls="filterDropdown">
-            <i class="fa-solid fa-sliders" style="color: rgb(124, 117, 117);"></i>
+            <i class="fa-solid fa-sliders" style="color: #6b6b74;"></i>
             </button>
             <div id="filterDropdown" class="dropdown-content filter-dropdown">
             <a class="dropdown-item" href="<?php echo htmlspecialchars($filterUrl('')); ?>"><?= htmlspecialchars($L['all leave types']) ?></a>
@@ -172,14 +172,14 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                                     data-type="<?php echo htmlspecialchars($info['type']); ?>"
                                     data-start_date="<?php echo htmlspecialchars($info['start_date']); ?>"
                                     data-end_date="<?php echo htmlspecialchars($info['end_date']); ?>"
-                                    data-remarks="<?php echo htmlspecialchars($info['remarks'], ENT_QUOTES, 'UTF-8'); ?>"><i class="fa-solid fa-pencil" style="color: rgb(53, 157, 232);"></i></a>
+                                    data-remarks="<?php echo htmlspecialchars($info['remarks'], ENT_QUOTES, 'UTF-8'); ?>"><i class="fa-solid fa-pencil" style="color: #2563eb;"></i></a>
                                 <form method="POST" action="action.php"
                                 data-confirm="<?= htmlspecialchars(sprintf($L['confirm delete leave'], $info['name'])) ?>"
                                 data-yes="<?= htmlspecialchars($L['delete']) ?>"
                                 data-no="<?= htmlspecialchars($L['cancel']) ?>">
                                 <?= csrf_field() ?>
                                 <input type="hidden" name="delete_leave" value="<?php echo (int)$info['leave_mc_id']; ?>">
-                                <button type="submit" class="icon-delete" title="<?= htmlspecialchars($L['delete']) ?>" aria-label="Delete leave record"><i class="fa-solid fa-trash" style="color: rgb(250, 1, 1);"></i></button>
+                                <button type="submit" class="icon-delete" title="<?= htmlspecialchars($L['delete']) ?>" aria-label="Delete leave record"><i class="fa-solid fa-trash" style="color: #dc2626;"></i></button>
                                 </form>
                             </div>
                         </td>
@@ -227,15 +227,22 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                                     <span><?= htmlspecialchars($L['remarks']) ?></span>
                                     <input type="text" name="remarks" placeholder="<?= htmlspecialchars($L['remarks']) ?>" required>
                                 </label>
-                                <div class="field">
-                                    <span><?= htmlspecialchars($L['document']) ?></span>
-                                    <div class="file-upload">
-                                    <input type="file" name="document" id="photo-upload" accept="image/*,.pdf" aria-label="Choose a file" onchange="previewImage(event)">
-                                    <span class="file-upload-content">
-                                        <span class="file-upload-button"><?= htmlspecialchars($L['choose file']) ?></span>
-                                        <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
-                                    </span>
-                                </div>
+                                <div class="field doc-upload" data-too-big="<?= htmlspecialchars($L['file_too_big']) ?>" data-wrong-type="<?= htmlspecialchars($L['file_wrong_type']) ?>">
+                                <span><?= htmlspecialchars($L['document']) ?></span>
+                                    <div class="doc-upload-row">
+                                        <label class="doc-upload-button">
+                                            <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+                                            <?= htmlspecialchars($L['upload']) ?>
+                                            <input type="file" name="document" accept=".jpg,.jpeg,.png,.webp,.pdf">
+                                        </label>
+                                        <div class="doc-upload-file" hidden>
+                                            <i aria-hidden="true"></i>
+                                            <b></b>
+                                            <small></small>
+                                            <button type="button" aria-label="<?= htmlspecialchars($L['remove_file']) ?>">&#10005;</button>
+                                        </div>
+                                    </div>
+                                    <small class="doc-upload-hint"><?= htmlspecialchars($L['file_types']) ?>. <?= htmlspecialchars($L['file_max']) ?></small>
                                 </div>
                                 <div class="form-buttons">
                                     <button type="button" class="btncancel" id="cancelModalBtn"><?= htmlspecialchars($L['cancel']) ?></button>
@@ -275,15 +282,25 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                                     <span><?= htmlspecialchars($L['remarks']) ?></span>
                                     <input type="text" name="remarks" data-field="remarks" placeholder="<?= htmlspecialchars($L['remarks']) ?>" required>
                                 </label>
-                                <div class="field">
-                                    <span><?= htmlspecialchars($L['document']) ?></span>
-                                    <div class="file-upload">
-                                        <input type="file" name="document" id="edit-photo-upload" accept="image/*,.pdf" aria-label="Choose a new file" onchange="previewImage(event)">
-                                        <span class="file-upload-content">
-                                            <span class="file-upload-button"><?= htmlspecialchars($L['choose file']) ?></span>
-                                            <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
-                                        </span>
+                                <div class="field doc-upload" data-too-big="<?= htmlspecialchars($L['file_too_big']) ?>"
+                                data-wrong-type="<?= htmlspecialchars($L['file_wrong_type']) ?>">
+                                <span><?= htmlspecialchars($L['document']) ?></span>
+                                <div class="field doc-upload" data-too-big="<?= htmlspecialchars($L['file_too_big']) ?>" data-wrong-type="<?= htmlspecialchars($L['file_wrong_type']) ?>">
+                                <span><?= htmlspecialchars($L['document']) ?></span>
+                                    <div class="doc-upload-row">
+                                        <label class="doc-upload-button">
+                                            <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+                                            <?= htmlspecialchars($L['upload']) ?>
+                                            <input type="file" name="document" accept=".jpg,.jpeg,.png,.webp,.pdf">
+                                        </label>
+                                        <div class="doc-upload-file" hidden>
+                                            <i aria-hidden="true"></i>
+                                            <b></b>
+                                            <small></small>
+                                            <button type="button" aria-label="<?= htmlspecialchars($L['remove_file']) ?>">&#10005;</button>
+                                        </div>
                                     </div>
+                                    <small class="doc-upload-hint"><?= htmlspecialchars($L['file_types']) ?>. <?= htmlspecialchars($L['file_max']) ?></small>
                                 </div>
                                 <div class="form-buttons">
                                     <button type="button" class="btncancel" id="cancelEditModalBtn"><?= htmlspecialchars($L['cancel']) ?></button>
