@@ -176,7 +176,9 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
             </table>
             
             <div id="addStudentModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="addStudentModalTitle">
-                <div class ="wrapper">
+                <div class="modal-content">
+                <button type="button" class="close" aria-label="<?= htmlspecialchars($L['close_dialog']) ?>">&times;</button>
+                <div class="wrapper">
                     <div class="form-wrapper">
                         <h2 class="dialog-title" id="addStudentModalTitle"><?= htmlspecialchars($L['add student']) ?></h2>
                         <form method="POST" action="action.php" enctype="multipart/form-data">
@@ -242,21 +244,29 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                                     <?php } ?>
                                 </select>
                             </label>
-                            <div class="field">
+                            <div class="field doc-upload" data-too-big="<?= htmlspecialchars($L['file_too_big']) ?>" data-wrong-type="<?= htmlspecialchars($L['photo_wrong_type']) ?>">
                                 <span><?= htmlspecialchars($L['photo']) ?></span>
-                                <div class="file-upload">
-                                    <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-label="<?= htmlspecialchars($L['choose_photo']) ?>" onchange="previewImage(event)">
-                                    <span class="file-upload-content">
-                                        <span class="file-upload-button"><?= htmlspecialchars($L['choose file']) ?></span>
-                                        <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
-                                    </span>
+                                <div class="doc-upload-row">
+                                    <label class="doc-upload-button">
+                                        <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+                                        <?= htmlspecialchars($L['upload']) ?>
+                                        <input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp" aria-label="<?= htmlspecialchars($L['choose_photo']) ?>">
+                                    </label>
+                                    <div class="doc-upload-file" hidden>
+                                        <i aria-hidden="true"></i>
+                                        <b></b>
+                                        <small></small>
+                                        <button type="button" aria-label="<?= htmlspecialchars($L['remove_file']) ?>">&#10005;</button>
+                                    </div>
                                 </div>
+                                <small class="doc-upload-hint"><?= htmlspecialchars($L['photo_types']) ?>. <?= htmlspecialchars($L['file_max']) ?></small>
                             </div>
                             <div class="form-buttons">
                                 <button type="button" onclick="showToast(addcancelMsg)" class="btncancel" id="cancelModalBtn"><?= htmlspecialchars($L['cancel']) ?></button>
                                 <button type="submit" class="btnadd2" name="add"><?= htmlspecialchars($L['add']) ?></button>
                             </div>
                         </form>
+                </div>
                     </div>
                 </div>
             </div>
@@ -405,19 +415,26 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                             <?php } ?>
                         </select>
                     </label>
-                <div class="field">
+                <div class="field doc-upload" data-too-big="<?= htmlspecialchars($L['file_too_big']) ?>" data-wrong-type="<?= htmlspecialchars($L['photo_wrong_type']) ?>">
                     <span><?= htmlspecialchars($L['photo']) ?></span>
-                    <div class="file-upload">
-                        <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-label="<?= htmlspecialchars($L['choose_photo']) ?>" onchange="previewImage(event)">
-                        <span class="file-upload-content">
-                            <span class="file-upload-button"><?= htmlspecialchars($L['choose file']) ?></span>
-                            <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
-                        </span>
+                    <div class="doc-upload-row">
+                        <label class="doc-upload-button">
+                            <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+                            <?= htmlspecialchars($L['upload']) ?>
+                            <input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp" aria-label="<?= htmlspecialchars($L['choose_photo']) ?>">
+                        </label>
+                        <div class="doc-upload-file" hidden>
+                            <i aria-hidden="true"></i>
+                            <b></b>
+                            <small></small>
+                            <button type="button" aria-label="<?= htmlspecialchars($L['remove_file']) ?>">&#10005;</button>
+                        </div>
                     </div>
+                    <small class="doc-upload-hint"><?= htmlspecialchars($L['photo_types']) ?>. <?= htmlspecialchars($L['file_max']) ?></small>
                 </div>
             <div class="form-buttons">
                 <button type="submit" class="btnedit" name="update"><?= htmlspecialchars($L['update']) ?></button>
-                <button type="button" onclick="showToast(editcancelMsg, true); setTimeout(() => { window.location.href = 'students.php'; }, 1500);" class="btncancel"><?= htmlspecialchars($L['cancel']) ?></button>
+                <button type="button" onclick="showToast(editcancelMsg, true)" class="btncancel" id="cancelEditModalBtn"><?= htmlspecialchars($L['cancel']) ?></button>
         </div>
             </form>
         </div>

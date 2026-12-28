@@ -166,7 +166,9 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
             </table>
             
             <div id="addUserModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="addUserModalTitle">
-                <div class ="wrapper">
+                <div class="modal-content">
+                <button type="button" class="close" aria-label="<?= htmlspecialchars($L['close_dialog']) ?>">&times;</button>
+                <div class="wrapper">
                     <div class="form-wrapper">
                         <h2 class="dialog-title" id="addUserModalTitle"><?= htmlspecialchars($L['add user']) ?></h2>
                         <form method="POST" action="action.php" enctype="multipart/form-data" autocomplete="off">
@@ -204,21 +206,29 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                                     <option value="Super Admin"><?= htmlspecialchars($L['super admin']) ?></option>
                                 </select>
                             </label>
-                            <div class="field">
+                            <div class="field doc-upload" data-too-big="<?= htmlspecialchars($L['file_too_big']) ?>" data-wrong-type="<?= htmlspecialchars($L['photo_wrong_type']) ?>">
                                 <span><?= htmlspecialchars($L['photo']) ?></span>
-                                <div class="file-upload">
-                                    <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-label="<?= htmlspecialchars($L['choose_photo']) ?>" onchange="previewImage(event)">
-                                    <span class="file-upload-content">
-                                    <span class="file-upload-button"><?= htmlspecialchars($L['choose file']) ?></span>
-                                    <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
-                                    </span>
+                                <div class="doc-upload-row">
+                                    <label class="doc-upload-button">
+                                        <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+                                        <?= htmlspecialchars($L['upload']) ?>
+                                        <input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp" aria-label="<?= htmlspecialchars($L['choose_photo']) ?>">
+                                    </label>
+                                    <div class="doc-upload-file" hidden>
+                                        <i aria-hidden="true"></i>
+                                        <b></b>
+                                        <small></small>
+                                        <button type="button" aria-label="<?= htmlspecialchars($L['remove_file']) ?>">&#10005;</button>
+                                    </div>
                                 </div>
+                                <small class="doc-upload-hint"><?= htmlspecialchars($L['photo_types']) ?>. <?= htmlspecialchars($L['file_max']) ?></small>
                             </div>
                             <div class="form-buttons">
                                 <button type="button" class="btncancel" id="cancelModalBtn"><?= htmlspecialchars($L['cancel']) ?></button>
                                 <button type="submit" class="btnadd2" name="add_user"><?= htmlspecialchars($L['add']) ?></button>
                             </div>
                         </form>
+                </div>
                     </div>
                 </div>
             </div>
@@ -324,15 +334,22 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                             <option value="Inactive"><?= htmlspecialchars($L['inactive']) ?></option>
                         </select>
                     </label>
-                    <div class="field">
+                    <div class="field doc-upload" data-too-big="<?= htmlspecialchars($L['file_too_big']) ?>" data-wrong-type="<?= htmlspecialchars($L['photo_wrong_type']) ?>">
                         <span><?= htmlspecialchars($L['photo']) ?></span>
-                        <div class="file-upload">
-                        <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-label="<?= htmlspecialchars($L['choose_photo']) ?>" onchange="previewImage(event)">
-                        <span class="file-upload-content">
-                            <span class="file-upload-button"><?= htmlspecialchars($L['choose file']) ?></span>
-                            <span class="file-upload-name"><?= htmlspecialchars($L['no file chosen']) ?></span>
-                        </span>
-                    </div>
+                        <div class="doc-upload-row">
+                            <label class="doc-upload-button">
+                                <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+                                <?= htmlspecialchars($L['upload']) ?>
+                                <input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp" aria-label="<?= htmlspecialchars($L['choose_photo']) ?>">
+                            </label>
+                            <div class="doc-upload-file" hidden>
+                                <i aria-hidden="true"></i>
+                                <b></b>
+                                <small></small>
+                                <button type="button" aria-label="<?= htmlspecialchars($L['remove_file']) ?>">&#10005;</button>
+                            </div>
+                        </div>
+                        <small class="doc-upload-hint"><?= htmlspecialchars($L['photo_types']) ?>. <?= htmlspecialchars($L['file_max']) ?></small>
                     </div>
                 <label class="field">
                     <span><?= htmlspecialchars($L['worker ID']) ?></span>

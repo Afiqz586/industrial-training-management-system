@@ -260,23 +260,6 @@ window.addEventListener("beforeunload", e => {
     if (unsaved) { e.preventDefault(); e.returnValue = ""; }
 });
 
-function previewImage(event) {
-    const input = event.target;
-    const fileName = input.closest(".file-upload")?.querySelector(".file-upload-name");
-    const file = input.files?.[0];
-    if (fileName) fileName.textContent = file?.name || msgText.no_file;
-
-    const preview = input.form?.querySelector(".photo-preview");
-    if (preview && file) {
-        if (preview.dataset.previewUrl) URL.revokeObjectURL(preview.dataset.previewUrl);
-        preview.dataset.previewUrl = URL.createObjectURL(file);
-        preview.src = preview.dataset.previewUrl;
-        const previewButton = preview.closest(".photo-preview-button");
-        if (previewButton) previewButton.hidden = false;
-        else preview.hidden = false;
-    }
-}
-
 // ===== Photo Crop =====
 const photoCropModal = document.getElementById("profilePhotoCropModal");
 const photoCropButtons = document.querySelectorAll(".photo-preview-button");
@@ -395,13 +378,7 @@ if (photoCropModal && photoCropButtons.length && photoCropCanvas && photoCropZoo
             const transfer = new DataTransfer();
             transfer.items.add(croppedFile);
             activePhotoInput.files = transfer.files;
-            const fileName = activePhotoInput.closest(".file-upload")?.querySelector(".file-upload-name");
-            if (fileName) fileName.textContent = croppedFile.name;
-
-            const preview = activeCropButton.querySelector(".photo-preview");
-            if (preview.dataset.previewUrl) URL.revokeObjectURL(preview.dataset.previewUrl);
-            preview.dataset.previewUrl = URL.createObjectURL(croppedFile);
-            preview.src = preview.dataset.previewUrl;
+            activePhotoInput.dispatchEvent(new Event("change"));
             closeCropEditor();
         }, "image/jpeg", 0.92);
     });
@@ -420,6 +397,9 @@ if (modals.length && openBtns.length) {
     const closeModal = modal => {
         if (modal.style.display !== "block") return;
         modal.style.display = "none";
+        // forget anything typed or picked, so it is gone next time
+        modal.querySelectorAll("form").forEach(form => form.reset());
+        modal.querySelectorAll("select").forEach(select => select.tomselect?.clear());
         lastTrigger?.focus();   // MYDS dialog: focus returns to the opener
     };
     const focusable = modal => [...modal.querySelectorAll("button, input, select, textarea, a[href]")]
@@ -521,14 +501,26 @@ document.querySelectorAll(".doc-upload").forEach(box => {
     const input = box.querySelector("input[type=file]");
     const chip = box.querySelector(".doc-upload-file");
 
-    const clear = () => { input.value = ""; chip.hidden = true; };
+    // photo boxes also have a preview at the top of the form
+    const preview = input.name === "photo" ? input.form.querySelector(".photo-preview") : null;
+    const hide = () => {
+        chip.hidden = true;
+        if (!preview) return;
+        if (preview.dataset.previewUrl) URL.revokeObjectURL(preview.dataset.previewUrl);
+        delete preview.dataset.previewUrl;
+        preview.removeAttribute("src");
+        preview.closest(".photo-preview-button").hidden = true;
+    };
+    const clear = () => { input.value = ""; hide(); };
+    input.form.addEventListener("reset", hide);
 
     input.addEventListener("change", () => {
         const file = input.files[0];
         if (!file) return clear();
 
         let problem = "";
-        if (!/\.(jpe?g|png|webp|pdf)$/i.test(file.name)) problem = box.dataset.wrongType;
+        const allowed = input.accept.split(",");
+        if (!allowed.some(ext => file.name.toLowerCase().endsWith(ext))) problem = box.dataset.wrongType;
         else if (file.size > 5 * 1024 * 1024) problem = box.dataset.tooBig;
         if (problem) {
             clear();
@@ -543,6 +535,13 @@ document.querySelectorAll(".doc-upload").forEach(box => {
             ? Math.max(1, Math.round(file.size / 1024)) + " KB"
             : (file.size / 1024 / 1024).toFixed(1) + " MB";
         chip.hidden = false;
+
+        if (preview) {
+            if (preview.dataset.previewUrl) URL.revokeObjectURL(preview.dataset.previewUrl);
+            preview.dataset.previewUrl = URL.createObjectURL(file);
+            preview.src = preview.dataset.previewUrl;
+            preview.closest(".photo-preview-button").hidden = false;
+        }
     });
 
     chip.querySelector("button").addEventListener("click", clear);

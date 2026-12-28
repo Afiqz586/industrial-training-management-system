@@ -72,6 +72,7 @@ unset($_SESSION['toast_flash']);
                 'student_added' => $L['msg_student_added'],
                 'record_deleted' => $L['msg_record_deleted'],
                 'add_cancel' => $L['msg_add_cancel'],
+                'leave_cancel' => $L['msg_leave_cancel'],
                 'student_updated' => $L['msg_student_updated'],
                 'edit_cancel' => $L['msg_edit_cancel'],
                 'notif_fail' => $L['msg_notif_fail'],

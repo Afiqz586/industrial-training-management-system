@@ -245,7 +245,7 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                                     <small class="doc-upload-hint"><?= htmlspecialchars($L['file_types']) ?>. <?= htmlspecialchars($L['file_max']) ?></small>
                                 </div>
                                 <div class="form-buttons">
-                                    <button type="button" class="btncancel" id="cancelModalBtn"><?= htmlspecialchars($L['cancel']) ?></button>
+                                    <button type="button" class="btncancel" id="cancelModalBtn" onclick="showToast(msgText.leave_cancel)"><?= htmlspecialchars($L['cancel']) ?></button>
                                     <button type="submit" class="btnadd2" name="add_leave"><?= htmlspecialchars($L['add']) ?></button>
                                 </div>
                             </form>
@@ -300,7 +300,7 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                                     <small class="doc-upload-hint"><?= htmlspecialchars($L['file_types']) ?>. <?= htmlspecialchars($L['file_max']) ?></small>
                                 </div>
                                 <div class="form-buttons">
-                                    <button type="button" class="btncancel" id="cancelEditModalBtn"><?= htmlspecialchars($L['cancel']) ?></button>
+                                    <button type="button" class="btncancel" id="cancelEditModalBtn" onclick="showToast(editcancelMsg, true)"><?= htmlspecialchars($L['cancel']) ?></button>
                                     <button type="submit" class="btnadd2" name="update_leave"><?= htmlspecialchars($L['save']) ?></button>
                                 </div>
                             </form>
