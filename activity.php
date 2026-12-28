@@ -130,12 +130,12 @@ $url = function (array $changes) use ($search, $role, $activity) {
                 <caption class="sr-only"><?= htmlspecialchars($L['activity logs']) ?></caption>
                     <thead>
                         <tr>
-                            <th scope="col" class="table_th"><?= htmlspecialchars($L['activity ID']) ?></th>
-                            <th scope="col" class="table_th"><?= htmlspecialchars($L['worker ID']) ?></th>
+                            <th scope="col" class="table_th center"><?= htmlspecialchars($L['activity ID']) ?></th>
+                            <th scope="col" class="table_th center"><?= htmlspecialchars($L['worker ID']) ?></th>
                             <th scope="col" class="table_th"><?= htmlspecialchars($L['username']) ?></th>
-                            <th scope="col" class="table_th"><?= htmlspecialchars($L['role']) ?></th>
+                            <th scope="col" class="table_th center"><?= htmlspecialchars($L['role']) ?></th>
                             <th scope="col" class="table_th"><?= htmlspecialchars($L['description']) ?></th>
-                            <th scope="col" class="table_th"><?= htmlspecialchars($L['date']) ?></th>
+                            <th scope="col" class="table_th center"><?= htmlspecialchars($L['date']) ?></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -150,12 +150,12 @@ $url = function (array $changes) use ($search, $role, $activity) {
                         }, $description);
                         ?>
                         <tr>
-                            <td class="table_td"><?= htmlspecialchars($info['log_id']) ?></td>
-                            <td class="table_td"><?= htmlspecialchars($info['worker_id']) ?></td>
+                            <td class="table_td center"><?= htmlspecialchars($info['log_id']) ?></td>
+                            <td class="table_td center"><?= htmlspecialchars($info['worker_id']) ?></td>
                             <td class="table_td"><?= htmlspecialchars($info['username']) ?></td>
-                            <td class="table_td"><?= htmlspecialchars($info['role']) ?></td>
+                            <td class="table_td center"><?= htmlspecialchars($info['role']) ?></td>
                             <td class="table_td"><?= $description ?></td>
-                            <td class="table_td"><?= date('d/m/Y H:i', strtotime($info['created_at'])) ?></td>
+                            <td class="table_td center"><?= date('d/m/Y H:i', strtotime($info['created_at'])) ?></td>
                         </tr>
                         <?php } ?>
                     </tbody>

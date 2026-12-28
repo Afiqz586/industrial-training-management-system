@@ -1846,3 +1846,8 @@ a:focus-visible, summary:focus-visible, button:not(.swal2-styled):focus-visible 
     position: static;
     margin: 0;
 }
+
+
+/* short data: centred */
+.table-list th.center, .table-list td.center { text-align: center; }
+.table-list td.center .action-icons { justify-content: center; align-items: center; }

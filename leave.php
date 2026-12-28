@@ -127,15 +127,15 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                 <caption class="sr-only"><?= htmlspecialchars($L['leave_mc record']) ?></caption>
                 <thead>
                     <tr>
-                        <th scope="col" class="table_th"><?= htmlspecialchars($L['student ID']) ?></th>
+                        <th scope="col" class="table_th center"><?= htmlspecialchars($L['student ID']) ?></th>
                         <th scope="col" class="table_th"><?= htmlspecialchars($L['name']) ?></th>
                         <th scope="col" class="table_th"><?= htmlspecialchars($L['department']) ?></th>
-                        <th scope="col" class="table_th"><?= htmlspecialchars($L['leave type']) ?></th>
-                        <th scope="col" class="table_th"><?= htmlspecialchars($L['start date']) ?></th>
-                        <th scope="col" class="table_th"><?= htmlspecialchars($L['end date']) ?></th>
+                        <th scope="col" class="table_th center"><?= htmlspecialchars($L['leave type']) ?></th>
+                        <th scope="col" class="table_th center"><?= htmlspecialchars($L['start date']) ?></th>
+                        <th scope="col" class="table_th center"><?= htmlspecialchars($L['end date']) ?></th>
                         <th scope="col" class="table_th"><?= htmlspecialchars($L['remarks']) ?></th>
-                        <th scope="col" class="table_th"><?= htmlspecialchars($L['Document']) ?></th>
-                        <th scope="col" class="table_th"><?= htmlspecialchars($L['actions']) ?></th>
+                        <th scope="col" class="table_th center"><?= htmlspecialchars($L['Document']) ?></th>
+                        <th scope="col" class="table_th center"><?= htmlspecialchars($L['actions']) ?></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -144,19 +144,19 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                     <?php } ?>
                     <?php while ($info = $result->fetch_assoc()) { ?>
                     <tr>
-                        <td class="table_td"><?php echo htmlspecialchars($info['student_no']); ?></td>
+                        <td class="table_td center"><?php echo htmlspecialchars($info['student_no']); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($info['name']); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($L[$info['department']] ?? $info['department']); ?></td>
-                        <td class="table_td">
+                        <td class="table_td center">
                         <?php if ($info['type'] == 'MC'): ?>
                             <span class="status-badge mc"><?= htmlspecialchars($L['mc']) ?></span>
                         <?php elseif ($info['type'] == 'Leave'): ?>
                             <span class="status-badge leave"><?= htmlspecialchars($L['leave']) ?></span>
                         <?php endif; ?></td>
-                        <td class="table_td"><?php echo date('d/m/Y', strtotime($info['start_date'])); ?></td>
-                        <td class="table_td"><?php echo date('d/m/Y', strtotime($info['end_date'])); ?></td>
+                        <td class="table_td center"><?php echo date('d/m/Y', strtotime($info['start_date'])); ?></td>
+                        <td class="table_td center"><?php echo date('d/m/Y', strtotime($info['end_date'])); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($info['remarks']); ?></td>
-                        <td class="table_td">
+                        <td class="table_td center">
                         <?php if (!empty($info['document'])): ?>
                            <a href="view_document.php?id=<?= (int)$info['leave_mc_id'] ?>" target="_blank">
                                 <i class="fa-solid fa-file"></i> <?= htmlspecialchars($L['view']) ?>
@@ -165,7 +165,7 @@ $pageUrl = function ($selectedPage) use ($search, $type) {
                             -
                         <?php endif; ?>
                         </td>
-                        <td class="table_td">
+                        <td class="table_td center">
                             <div class="action-icons">
                                 <a href="#" class="icon-edit open-modal" data-modal-target="leaveEditModal" title="<?= htmlspecialchars($L['edit']) ?>" aria-label="<?= htmlspecialchars($L['edit']) ?> <?= htmlspecialchars($info['name']) ?>"
                                     data-leave_mc_id="<?php echo (int)$info['leave_mc_id']; ?>"

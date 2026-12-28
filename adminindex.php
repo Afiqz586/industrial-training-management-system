@@ -103,10 +103,10 @@ $result = mysqli_stmt_get_result($stmt);
                 <caption class="sr-only"><?= htmlspecialchars($L['recent activity']) ?></caption>
                 <thead>
                     <tr>
-                        <th scope="col" class="table_th"><?= htmlspecialchars($L['activity ID']) ?></th>
-                        <th scope="col" class="table_th"><?= htmlspecialchars($L['worker ID']) ?></th>
+                        <th scope="col" class="table_th center"><?= htmlspecialchars($L['activity ID']) ?></th>
+                        <th scope="col" class="table_th center"><?= htmlspecialchars($L['worker ID']) ?></th>
                         <th scope="col" class="table_th"><?= htmlspecialchars($L['username']) ?></th>
-                        <th scope="col" class="table_th"><?= htmlspecialchars($L['role']) ?></th>
+                        <th scope="col" class="table_th center"><?= htmlspecialchars($L['role']) ?></th>
                         <th scope="col" class="table_th"><?= htmlspecialchars($L['activity']) ?></th>
                         <th scope="col" class="table_th"><?= htmlspecialchars($L['description']) ?></th>
                     </tr>
@@ -117,10 +117,10 @@ $result = mysqli_stmt_get_result($stmt);
                     <?php } ?>
                     <?php while ($info = $result->fetch_assoc()) { ?>
                     <tr>
-                        <td class="table_td"><?php echo htmlspecialchars($info['log_id']); ?></td>
-                        <td class="table_td"><?php echo htmlspecialchars($info['worker_id']); ?></td>
+                        <td class="table_td center"><?php echo htmlspecialchars($info['log_id']); ?></td>
+                        <td class="table_td center"><?php echo htmlspecialchars($info['worker_id']); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($info['username']); ?></td>
-                        <td class="table_td"><?php echo htmlspecialchars($info['role']); ?></td>
+                        <td class="table_td center"><?php echo htmlspecialchars($info['role']); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($info['activity']); ?></td>
                         <td class="table_td"><?= preg_replace('/\[\[(.*?)\]\]/', '<strong>$1</strong>', htmlspecialchars($info['description'], ENT_QUOTES, 'UTF-8')) ?></td>
                     </tr>

@@ -100,14 +100,14 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                 <caption class="sr-only"><?= htmlspecialchars($L['student list']) ?></caption>
                 <thead>
                     <tr>
-                        <th scope="col" class="table_th"><?= htmlspecialchars($L['student no']) ?></th>
+                        <th scope="col" class="table_th center"><?= htmlspecialchars($L['student no']) ?></th>
                         <th scope="col" class="table_th"><?= htmlspecialchars($L['name']) ?></th>
                         <th scope="col" class="table_th"><?= htmlspecialchars($L['institution']) ?></th>
                         <th scope="col" class="table_th"><?= htmlspecialchars($L['department']) ?></th>
-                        <th scope="col" class="table_th"><?= htmlspecialchars($L['start date']) ?></th>
-                        <th scope="col" class="table_th"><?= htmlspecialchars($L['end date']) ?></th>
-                        <th scope="col" class="table_th"><?= htmlspecialchars($L['status']) ?></th>
-                        <th scope="col" class="table_th"><?= htmlspecialchars($L['actions']) ?></th>
+                        <th scope="col" class="table_th center"><?= htmlspecialchars($L['start date']) ?></th>
+                        <th scope="col" class="table_th center"><?= htmlspecialchars($L['end date']) ?></th>
+                        <th scope="col" class="table_th center"><?= htmlspecialchars($L['status']) ?></th>
+                        <th scope="col" class="table_th center"><?= htmlspecialchars($L['actions']) ?></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -116,20 +116,20 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                     <?php } ?>
                     <?php while($info = $result->fetch_assoc()) { ?>
                     <tr>
-                        <td class="table_td"><?php echo htmlspecialchars($info['student_no']); ?></td>
+                        <td class="table_td center"><?php echo htmlspecialchars($info['student_no']); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($info['name']); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($info['institution']); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($L[$info['department']] ?? $info['department']); ?></td>
-                        <td class="table_td nowrap"><?php echo date('d/m/Y', strtotime($info['start_date'])); ?></td>
-                        <td class="table_td nowrap"><?php echo date('d/m/Y', strtotime($info['end_date'])); ?></td>
-                        <td class="table_td">
+                        <td class="table_td nowrap center"><?php echo date('d/m/Y', strtotime($info['start_date'])); ?></td>
+                        <td class="table_td nowrap center"><?php echo date('d/m/Y', strtotime($info['end_date'])); ?></td>
+                        <td class="table_td center">
                         <?php if ($info['status'] == 'Ongoing'): ?>
                             <span class="status-badge ongoing"><?= htmlspecialchars($L['ongoing']) ?></span>
                         <?php elseif ($info['status'] == 'Completed'): ?>
                             <span class="status-badge completed"><?= htmlspecialchars($L['completed']) ?></span>
                         <?php endif; ?>
                         </td>
-                        <td>
+                        <td class="center">
                             <div class="action-icons">
                                 <a href="#" class="icon-edit open-modal" data-modal-target="studentDetailsModal" title="<?= htmlspecialchars($L['view']) ?>" aria-label="<?= htmlspecialchars($L['view']) ?> <?= htmlspecialchars($info['name']) ?>"
                                     data-name="<?php echo htmlspecialchars($info['name']); ?>"

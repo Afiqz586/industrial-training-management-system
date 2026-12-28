@@ -100,11 +100,11 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                 <caption class="sr-only"><?= htmlspecialchars($L['user list']) ?></caption>
                 <thead>
                     <tr>
-                        <th scope="col" class="table_th"><?= htmlspecialchars($L['worker ID']) ?></th>
+                        <th scope="col" class="table_th center"><?= htmlspecialchars($L['worker ID']) ?></th>
                         <th scope="col" class="table_th"><?= htmlspecialchars($L['username']) ?></th>
-                        <th scope="col" class="table_th"><?= htmlspecialchars($L['role']) ?></th>
-                        <th scope="col" class="table_th"><?= htmlspecialchars($L['status']) ?></th>
-                        <th scope="col" class="table_th"><?= htmlspecialchars($L['actions']) ?></th>
+                        <th scope="col" class="table_th center"><?= htmlspecialchars($L['role']) ?></th>
+                        <th scope="col" class="table_th center"><?= htmlspecialchars($L['status']) ?></th>
+                        <th scope="col" class="table_th center"><?= htmlspecialchars($L['actions']) ?></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -113,9 +113,9 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                     <?php } ?>
                     <?php while($info = $result->fetch_assoc()) { ?>
                     <tr>
-                        <td class="table_td"><?php echo htmlspecialchars($info['worker_id']); ?></td>
+                        <td class="table_td center"><?php echo htmlspecialchars($info['worker_id']); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($info['username']); ?></td>
-                        <td class="table_td">
+                        <td class="table_td center">
                             <?php
                             $roleLabel = $info['role'] === 'Chief Clerk'
                                 ? $L['chief clerk']
@@ -123,14 +123,14 @@ $pageUrl = function ($selectedPage) use ($search, $role) {
                             echo htmlspecialchars($roleLabel);
                             ?>
                         </td>
-                        <td class="table_td">
+                        <td class="table_td center">
                         <?php if ($info['status'] == 'Active'): ?>
                             <span class="status-badge active"><?= htmlspecialchars($L['active']) ?></span>
                         <?php elseif ($info['status'] == 'Inactive'): ?>
                             <span class="status-badge inactive"><?= htmlspecialchars($L['inactive']) ?></span>
                         <?php endif; ?>
                         </td>
-                        <td>
+                        <td class="center">
                             <div class="action-icons">
                                 <a href="#" class="icon-edit open-modal" data-modal-target="userDetailsModal" title="<?= htmlspecialchars($L['view']) ?>" aria-label="<?= htmlspecialchars($L['view']) ?> <?= htmlspecialchars($info['username']) ?>"
                                     data-username="<?php echo htmlspecialchars($info['username']); ?>"

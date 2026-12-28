@@ -121,12 +121,12 @@ $result = mysqli_stmt_get_result($stmt);
                 <caption class="sr-only"><?= htmlspecialchars($L['recent leave mc']) ?></caption>
                 <thead>
                     <tr>
-                        <th scope="col" class="table_th"><?= htmlspecialchars($L['student ID']) ?></th>
+                        <th scope="col" class="table_th center"><?= htmlspecialchars($L['student ID']) ?></th>
                         <th scope="col" class="table_th"><?= htmlspecialchars($L['name']) ?></th>
                         <th scope="col" class="table_th"><?= htmlspecialchars($L['department']) ?></th>
-                        <th scope="col" class="table_th"><?= htmlspecialchars($L['leave type']) ?></th>
-                        <th scope="col" class="table_th"><?= htmlspecialchars($L['start date']) ?></th>
-                        <th scope="col" class="table_th"><?= htmlspecialchars($L['end date']) ?></th>
+                        <th scope="col" class="table_th center"><?= htmlspecialchars($L['leave type']) ?></th>
+                        <th scope="col" class="table_th center"><?= htmlspecialchars($L['start date']) ?></th>
+                        <th scope="col" class="table_th center"><?= htmlspecialchars($L['end date']) ?></th>
                         <th scope="col" class="table_th"><?= htmlspecialchars($L['remarks']) ?></th>
                     </tr>
                 </thead>
@@ -136,17 +136,17 @@ $result = mysqli_stmt_get_result($stmt);
                     <?php } ?>
                     <?php while ($info = $result->fetch_assoc()) { ?>
                     <tr>
-                        <td class="table_td"><?php echo htmlspecialchars($info['student_no']); ?></td>
+                        <td class="table_td center"><?php echo htmlspecialchars($info['student_no']); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($info['name']); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($L[$info['department']] ?? $info['department']); ?></td>
-                        <td class="table_td">
+                        <td class="table_td center">
                         <?php if ($info['type'] == 'MC'): ?>
                             <span class="status-badge mc"><?= htmlspecialchars($L['mc']) ?></span>
                         <?php elseif ($info['type'] == 'Leave'): ?>
                             <span class="status-badge leave"><?= htmlspecialchars($L['leave']) ?></span>
                         <?php endif; ?></td>
-                        <td class="table_td"><?php echo date('d/m/Y', strtotime($info['start_date'])); ?></td>
-                        <td class="table_td"><?php echo date('d/m/Y', strtotime($info['end_date'])); ?></td>
+                        <td class="table_td center"><?php echo date('d/m/Y', strtotime($info['start_date'])); ?></td>
+                        <td class="table_td center"><?php echo date('d/m/Y', strtotime($info['end_date'])); ?></td>
                         <td class="table_td"><?php echo htmlspecialchars($info['remarks']); ?></td>
                     </tr>
                     <?php } ?>

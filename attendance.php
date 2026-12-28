@@ -105,10 +105,10 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                 <caption class="sr-only"><?= htmlspecialchars($L['student attendance']) ?></caption>
                 <thead>
                     <tr>
-                        <th scope="col" class="table_th col-id"><?= htmlspecialchars($L['student ID']) ?></th>
+                        <th scope="col" class="table_th col-id center"><?= htmlspecialchars($L['student ID']) ?></th>
                         <th scope="col" class="table_th"><?= htmlspecialchars($L['name']) ?></th>
                         <th scope="col" class="table_th"><?= htmlspecialchars($L['department']) ?></th>
-                        <th scope="col" class="table_th"><?= htmlspecialchars($L['attendance']) ?></th>
+                        <th scope="col" class="table_th center"><?= htmlspecialchars($L['attendance']) ?></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -117,10 +117,10 @@ $pageUrl = function ($selectedPage) use ($search, $status) {
                     <?php } ?>
                     <?php while($info = $result->fetch_assoc()) { ?>
                     <tr>
-                        <td class="table_td col-id"><?php echo htmlspecialchars($info['student_no']); ?></td>
+                        <td class="table_td col-id center"><?php echo htmlspecialchars($info['student_no']); ?></td>
                         <td class="table_td" id="student-<?= (int)$info['student_id'] ?>"><?php echo htmlspecialchars($info['name']); ?><small class="id-under"><?php echo htmlspecialchars($info['student_no']); ?></small></td>
                         <td class="table_td"><?php echo htmlspecialchars($L[$info['department']] ?? $info['department']); ?></td>
-                        <td class="table_td">
+                        <td class="table_td center">
                         <?php if ($info['status'] === 'Present'): ?>
                             <button type="button" class="status-btn present" data-id="<?php echo (int)$info['student_id']; ?>" aria-describedby="student-<?= (int)$info['student_id'] ?>" onclick="toggleStatus(this)">&#10003; <?= htmlspecialchars($L['present']) ?></button>
                             <?php elseif ($info['leave_type'] !== null): ?>
