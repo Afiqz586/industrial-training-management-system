@@ -49,7 +49,7 @@ $htmlLang = $currentLang === 'bm' ? 'ms' : 'en';
         </div>
         <div class="form-box login-form">
             <h1><?= htmlspecialchars($L['log in'], ENT_QUOTES, 'UTF-8') ?></h1>
-            <p><?= htmlspecialchars($L['use the form below to log in'], ENT_QUOTES, 'UTF-8') ?></p>
+            <p><?= htmlspecialchars($L['please sign in to access your account'], ENT_QUOTES, 'UTF-8') ?></p>
             <form name="form" method="post" action="loginProcess.php">
                 <label class="outer-placeholder" for="username"><?= htmlspecialchars($L['username'], ENT_QUOTES, 'UTF-8') ?></label>
                 <div class="input-box">
