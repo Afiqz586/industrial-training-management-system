@@ -21,8 +21,8 @@ $htmlLang = $currentLang === 'bm' ? 'ms' : 'en';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($L['log in'], ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+    <script src="vendor/sweetalert2/sweetalert2.all.min.js"></script>
 </head>
 <body class="login">
     <div class="filter login-language-selector">

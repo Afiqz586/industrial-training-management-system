@@ -63,7 +63,7 @@ $toastFlash = $_SESSION['toast_flash'] ?? null;
 unset($_SESSION['toast_flash']);
 ?>
 
-        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="vendor/sweetalert2/sweetalert2.all.min.js"></script>
         <script>const csrfToken = "<?= $_SESSION['csrf_token'] ?>";</script>
         <script>
             window.msgText = <?= json_encode([
