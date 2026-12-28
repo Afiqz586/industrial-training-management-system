@@ -630,12 +630,17 @@ if (isset($_POST['delete'])) {
         exit;
     }
 
-        $stmt = mysqli_prepare($dbconn, "DELETE FROM students WHERE student_id=?");
+    $stmt = mysqli_prepare($dbconn, "DELETE FROM students WHERE student_id=?");
+    $photoStmt = mysqli_prepare($dbconn, "SELECT photo FROM students WHERE student_id = ?");
+    mysqli_stmt_bind_param($photoStmt, "i", $student_id);
+    mysqli_stmt_execute($photoStmt);
+    $studentPhoto = mysqli_fetch_assoc(mysqli_stmt_get_result($photoStmt));
     mysqli_stmt_bind_param($stmt, "i", $student_id);
 
     if (mysqli_stmt_execute($stmt)) {
         if (mysqli_stmt_affected_rows($stmt) > 0) {
             logActivity($dbconn, $_SESSION['user_id'], 'Delete Student', "Deleted a student [$studentName]");
+            removeUploadedPhoto($studentPhoto['photo'] ?? null, 'student_photos');
 
             $_SESSION['toast_flash'] = 'record_deleted';
             sendCrossNotification($dbconn, $_SESSION['role'], $_SESSION['username'], "deleted a student record");
