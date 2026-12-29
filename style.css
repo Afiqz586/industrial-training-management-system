@@ -631,7 +631,8 @@ a.dropdown-item:hover {
 .table-list td {
     text-align: left;
     border: none;
-    word-break: break-word;
+    word-break: normal;
+    overflow-wrap: break-word;
     border-bottom: 1px solid var(--gray-200);
 }
 
