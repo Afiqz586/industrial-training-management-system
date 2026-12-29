@@ -133,7 +133,6 @@ $result = mysqli_stmt_get_result($stmt);
 
 </div>
 
-
 <script src="script.js"></script>
 </body>
 </html>

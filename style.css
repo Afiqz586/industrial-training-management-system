@@ -1865,3 +1865,19 @@ a:focus-visible, summary:focus-visible, button:not(.swal2-styled):focus-visible 
     .login .login-side .description { font-size: 15px; }
     .login .login-side .description p { margin: 0; }
 }
+
+/* phone: shorter rows, clearer sideways scroll */
+@media (max-width: 600px) {
+    .table-list { overscroll-behavior-x: contain; }
+    .table-list::-webkit-scrollbar { height: 6px; }
+    .table-list::-webkit-scrollbar-thumb { background: #a1a1aa; border-radius: 3px; }
+    .table-list table:has(th:nth-child(6)) { min-width: 760px; }
+    .table-list table:has(th:nth-child(8)) { min-width: 920px; }
+    .table-list th, .table_th, .table-list td { font-size: 0.8125rem; padding: 8px 6px; }
+    .action-icons { flex-direction: row; gap: 0; }
+    .action-icons a,
+    .action-icons button.icon-delete { min-width: 32px; min-height: 40px; }
+    .table-list table:has(.status-btn) th,
+    .table-list table:has(.status-btn) td { padding: 8px 3px; }
+    .table-list .status-btn { white-space: normal; }
+}
